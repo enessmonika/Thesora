@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  /* System font stack eksplisit (tanpa font eksternal). */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-brand-50: #f3f7fb;
+  --color-brand-100: #e3edf6;
+  --color-brand-200: #c6d9ea;
+  --color-brand-300: #9bbcd8;
+  --color-brand-400: #6b98be;
+  --color-brand-500: #487ba3;
+  --color-brand-600: #356287;
+  --color-brand-700: #2b4f6d;
+  --color-brand-800: #1e3a52;
+  --color-brand-900: #0f2a43;
+  --color-brand-950: #091b2c;
+
+  --color-gold-50: #fbf7ec;
+  --color-gold-100: #f5ecd2;
+  --color-gold-200: #ecd9a4;
+  --color-gold-300: #e0c172;
+  --color-gold-400: #d4a244;
+  --color-gold-500: #c48f2f;
+  --color-gold-600: #a87325;
+  --color-gold-700: #855821;
+  --color-gold-800: #6a4622;
+  --color-gold-900: #573a20;
+
+  --shadow-soft: 0 1px 2px rgb(15 42 67 / 0.04), 0 12px 32px -12px rgb(15 42 67 / 0.14);
+  --shadow-card: 0 1px 3px rgb(15 42 67 / 0.06), 0 24px 48px -24px rgb(15 42 67 / 0.22);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-brand-50 font-sans text-brand-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-brand-950;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+}

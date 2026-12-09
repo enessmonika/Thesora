@@ -1,0 +1,1 @@
+"""Package schema Pydantic untuk API Thesora."""
