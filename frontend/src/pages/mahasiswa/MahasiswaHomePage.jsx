@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import { getMySubmissions } from '../../services/thesisSubmissionService.js'
 import { getAcademicCardImages } from '../../services/academicCardImageService.js'
-import { uploadMyProfilePhoto, fetchMyProfilePhotoBlob } from '../../services/profileService.js'
+import { fetchMyProfilePhotoBlob } from '../../services/profileService.js'
 import { API_BASE_URL } from '../../services/api.js'
 import { DocIcon, UsersIcon } from '../../components/common/icons.jsx'
 
@@ -18,102 +18,64 @@ const STATUS_STYLES = {
   ditetapkan: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
 }
 
+// Aset lokal terverifikasi (frontend/public/images). Digunakan sebagai gambar utama/fallback
+// agar kartu tidak bergantung pada metadata upload backend yang mungkin belum ada.
+const CARD_IMAGE_FALLBACKS = {
+  submission: '/images/submission-illustration.jpg', // close-up menulis/menyusun proposal penelitian
+  thesis: '/images/thesis-research.jpg', // buku akademik & referensi penelitian
+  supervisor: '/images/supervisor-guidance.jpg', // konsultasi/diskusi akademik
+  progress: '/images/thesis-progress.jpg', // menyusun catatan/memantau perkembangan
+}
 function formatDateTime(value) {
-  if (!value) return '-'
+  if (!value) return null
   const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return '-'
+  if (Number.isNaN(d.getTime())) return null
   return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d)
 }
 function formatDate(value) {
-  if (!value) return '-'
+  if (!value) return null
   const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return '-'
-  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)
+  if (Number.isNaN(d.getTime())) return null
+  return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }).format(d)
 }
+
 function initials(name) {
-  const parts = String(name || '').trim().split(/\s+/).filter(Boolean)
-  if (parts.length === 0) return '?'
-  return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('')
+  if (!name) return 'M'
+  const parts = String(name).trim().split(/\s+/).filter(Boolean)
+  return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'M'
 }
-function StatusBadge({ status, labelOverride }) {
-  const label = labelOverride ?? (STATUS_LABELS[status] ?? status ?? '-')
+
+function StatusBadge({ status }) {
+  const label = STATUS_LABELS[status] ?? status ?? '-'
   const style = STATUS_STYLES[status] ?? 'bg-brand-50 text-brand-700 ring-brand-200'
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${style}`}>{label}</span>
-}
-function Arrow({ className = 'size-4' }) {
-  return <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-}
-function ClockIcon({ className = 'size-5' }) {
-  return <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
-}
-function CameraIcon({ className = 'size-4' }) {
-  return <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-2h6.6L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="13" r="3" stroke="currentColor" strokeWidth="1.8"/></svg>
+  return <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${style}`}>{label}</span>
 }
 
-function EmptyIllustration() {
-  return (
-    <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
-      <circle cx="58" cy="58" r="42" fill="#F3F7FB"/>
-      <rect x="38" y="30" width="34" height="46" rx="5" fill="white" stroke="#9BB8D8" strokeWidth="2"/>
-      <path d="M46 42h18M46 50h14M46 58h10" stroke="#C6D9EA" strokeWidth="2" strokeLinecap="round"/>
-      <circle cx="74" cy="72" r="12" fill="#FBF7EC" stroke="#C48F2F" strokeWidth="2"/>
-      <path d="M83 81l8 8" stroke="#C48F2F" strokeWidth="2.4" strokeLinecap="round"/>
-    </svg>
-  )
-}
-
-function SummaryCard({ title, status, description, imageSrc, imageAlt, to }) {
-  const content = (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card">
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-100">
-        <img src={imageSrc} alt={imageAlt} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-brand-950/20 to-transparent"></div>
-      </div>
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-3">
-          <p className="min-w-0 flex-1 text-[15px] font-semibold leading-5 text-brand-900">{title}</p>
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-400 group-hover:text-brand-700">
-            <Arrow />
-          </span>
-        </div>
-        <div className="mt-2.5">
-          <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-100">{status}</span>
-        </div>
-        {description ? <p className="mt-2.5 text-[11px] leading-4 text-brand-500">{description}</p> : null}
-      </div>
-    </div>
-  )
-  return to ? <Link to={to} className="block h-full min-w-0">{content}</Link> : <div className="min-w-0">{content}</div>
+function activityMeta(status) {
+  if (status === 'ditetapkan') {
+    return { title: 'Pengajuan disetujui', icon: CheckCircleIcon, tone: 'bg-emerald-50 text-emerald-700 ring-emerald-100' }
+  }
+  if (status === 'ditolak') {
+    return { title: 'Pengajuan ditolak', icon: AlertIcon, tone: 'bg-red-50 text-red-700 ring-red-100' }
+  }
+  return { title: 'Pengajuan judul dibuat', icon: DocIcon, tone: 'bg-brand-50 text-brand-700 ring-brand-100' }
 }
 
 export default function MahasiswaHomePage() {
+  const { user, logout, refreshMe, profilePhotoVersion } = useAuth()
   const navigate = useNavigate()
-  const { user, logout, refreshMe } = useAuth()
   const [submissions, setSubmissions] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
-  const [savedPhotoUrl, setSavedPhotoUrl] = useState(null)
-  const [savedPhotoVersion, setSavedPhotoVersion] = useState(0)
-  const [photoUploading, setPhotoUploading] = useState(false)
-  const [photoMessage, setPhotoMessage] = useState('')
-  const [photoMessageType, setPhotoMessageType] = useState('success')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [photoViewOpen, setPhotoViewOpen] = useState(false)
   const [cardImages, setCardImages] = useState({})
-  const fileRef = useRef(null)
-  const photoUploadingRef = useRef(false)
-  const photoMessageTimeoutRef = useRef(null)
+  const [savedPhotoUrl, setSavedPhotoUrl] = useState(null)
 
-  const defaultCardImages = {
-    submission: '/images/submission-illustration.jpg',
-    thesis: '/images/thesis-research.jpg',
-    supervisor: '/images/supervisor-guidance.jpg',
-    progress: '/images/thesis-progress.jpg',
-  }
-  function cardImageSrc(key) {
-    const row = cardImages[key]
-    if (row && row.image_url) return API_BASE_URL + row.image_url
-    return defaultCardImages[key]
+  function cardImageSrc(cardKey) {
+    const image = cardImages[cardKey]
+    // Gunakan file yang disajikan backend hanya jika metadata aktif ada.
+    // Fallback utama: aset lokal statis terverifikasi di frontend/public/images.
+    if (image?.image_path) return `${API_BASE_URL}/api/academic-card-images/${cardKey}/file`
+    return CARD_IMAGE_FALLBACKS[cardKey] || CARD_IMAGE_FALLBACKS.submission
   }
 
   useEffect(() => {
@@ -137,25 +99,33 @@ export default function MahasiswaHomePage() {
     if (savedPhotoUrl) { try { URL.revokeObjectURL(savedPhotoUrl) } catch { /* ignore */ } }
   }, [savedPhotoUrl])
 
-  useEffect(() => () => {
-    if (photoMessageTimeoutRef.current) clearTimeout(photoMessageTimeoutRef.current)
-  }, [])
 
   // Muat foto profil tersimpan dari backend (auth) sebagai object URL lokal.
   useEffect(() => {
     let active = true
     async function loadSavedPhoto() {
-      if (!user?.profilePhotoUrl) { if (active) setSavedPhotoUrl(null); return }
+      if (!user?.profilePhotoUrl) {
+        if (active) setSavedPhotoUrl(null)
+        return
+      }
       try {
-        const blob = await fetchMyProfilePhotoBlob()
+        const blob = await fetchMyProfilePhotoBlob(`${profilePhotoVersion || 0}-${Date.now()}`)
         if (!active) return
-        const objUrl = URL.createObjectURL(blob)
-        if (active) setSavedPhotoUrl(objUrl)
-      } catch { /* pertahankan foto profil lama jika pengambilan ulang gagal */ }
+        const nextObjectUrl = URL.createObjectURL(blob)
+        // Set URL baru; URL lama di-revoke oleh cleanup effect pada perubahan savedPhotoUrl.
+        setSavedPhotoUrl(nextObjectUrl)
+      } catch (err) {
+        console.warn('[profile-photo] Gagal memuat foto profil terbaru.', {
+          status: err?.response?.status ?? null,
+          hasProfilePhotoUrl: Boolean(user?.profilePhotoUrl),
+        })
+      }
     }
     loadSavedPhoto()
-    return () => { active = false }
-  }, [user?.profilePhotoUrl, savedPhotoVersion])
+    return () => {
+      active = false
+    }
+  }, [user?.profilePhotoUrl, profilePhotoVersion])
 
   useEffect(() => {
     let active = true
@@ -173,6 +143,9 @@ export default function MahasiswaHomePage() {
     loadCardImages()
     return () => { active = false }
   }, [])
+
+  const CROP_SIZE = 280
+  const OUTPUT_SIZE = 512
 
   useEffect(() => {
     let active = true
@@ -199,179 +172,115 @@ export default function MahasiswaHomePage() {
   const latest = submissions[0] ?? null
   const latestStatus = latest ? (STATUS_LABELS[latest.status] ?? latest.status ?? '-') : 'Belum diajukan'
   const hasSubmission = submissions.length > 0
-  const activities = useMemo(() => submissions.slice(0, 5).map((s) => ({ id: s.id, title: 'Pengajuan judul dibuat', detail: s.title, time: s.submitted_at, status: s.status })), [submissions])
+  const latestSubmittedDate = formatDate(latest?.submitted_at)
 
-  function clearPhotoMessage() {
-    if (photoMessageTimeoutRef.current) {
-      clearTimeout(photoMessageTimeoutRef.current)
-      photoMessageTimeoutRef.current = null
-    }
-    setPhotoMessage('')
-  }
-  function showPhotoMessage(message, type = 'success') {
-    if (photoMessageTimeoutRef.current) clearTimeout(photoMessageTimeoutRef.current)
-    setPhotoMessage(message)
-    setPhotoMessageType(type)
-    photoMessageTimeoutRef.current = setTimeout(() => {
-      setPhotoMessage('')
-      photoMessageTimeoutRef.current = null
-    }, 5500)
-  }
+  const supervisors = useMemo(() => {
+    const s1Name = latest?.supervisor_1_name?.trim() || ''
+    const s2Name = latest?.supervisor_2_name?.trim() || ''
+    return [
+      { label: 'Pembimbing 1', name: s1Name, assigned: Boolean(s1Name) },
+      { label: 'Pembimbing 2', name: s2Name, assigned: Boolean(s2Name) },
+    ]
+  }, [latest])
+  const assignedSupervisorCount = supervisors.filter((s) => s.assigned).length
+  const hasBothSupervisors = assignedSupervisorCount === 2
 
-  function handlePhotoPick() {
-    if (photoUploadingRef.current) return
-    setMenuOpen((v) => !v)
-  }
-  function handleUploadPick() {
-    if (photoUploadingRef.current) return
-    setMenuOpen(false)
-    clearPhotoMessage()
-    fileRef.current?.click()
-  }
-  function handlePhotoView() {
-    if (!savedPhotoUrl) return
-    setMenuOpen(false)
-    setPhotoViewOpen(true)
-  }
-  async function handlePhotoChange(e) {
-    const file = e.target.files?.[0]
-    e.target.value = ''
-    if (!file || photoUploadingRef.current) return
+  const activities = useMemo(() => {
+    const items = []
+    for (const s of submissions) {
+      if (s?.submitted_at) {
+        items.push({
+          id: `submitted-${s.id}`,
+          title: 'Pengajuan judul dibuat',
+          detail: s.title || 'Judul tugas akhir diajukan.',
+          time: s.submitted_at,
+          status: 'menunggu_peninjauan',
+          icon: DocIcon,
+          tone: 'bg-brand-50 text-brand-700 ring-brand-100',
+          badgeStatus: null,
+        })
+      }
 
-    const allowed = ['image/jpeg', 'image/png', 'image/webp']
-    if (!allowed.includes(file.type)) {
-      showPhotoMessage('Format tidak didukung. Gunakan JPG, PNG, atau WebP.', 'error')
-      return
-    }
-    if (file.size > 2 * 1024 * 1024) {
-      showPhotoMessage('Ukuran foto melebihi 2 MB. Pilih file yang lebih kecil.', 'error')
-      return
+      const hasDecision = s?.status === 'ditetapkan' || s?.status === 'ditolak'
+      if (hasDecision) {
+        const meta = activityMeta(s.status)
+        const supervisorNames = [s.supervisor_1_name, s.supervisor_2_name].filter((n) => typeof n === 'string' && n.trim())
+        const detailParts = []
+        if (s.title) detailParts.push(s.title)
+        if (s.status === 'ditetapkan' && supervisorNames.length > 0) {
+          detailParts.push(`Pembimbing: ${supervisorNames.join(', ')}`)
+        }
+        if (s.decision_note) detailParts.push(`Catatan: ${s.decision_note}`)
+        items.push({
+          id: `decision-${s.id}`,
+          title: s.status === 'ditetapkan' ? 'Pengajuan disetujui dan pembimbing ditetapkan' : meta.title,
+          detail: detailParts.join(' • ') || (s.status === 'ditetapkan' ? 'Pengajuan disetujui.' : 'Pengajuan ditolak.'),
+          time: s.reviewed_at || s.submitted_at,
+          status: s.status,
+          icon: meta.icon,
+          tone: meta.tone,
+          badgeStatus: s.status,
+        })
+      }
     }
 
-    photoUploadingRef.current = true
-    setPhotoUploading(true)
-    setMenuOpen(false)
-    clearPhotoMessage()
-    try {
-      await uploadMyProfilePhoto(file) // endpoint permanen yang sudah ada
-      try { await refreshMe() } catch { /* upload sudah tersimpan; saved photo dimuat dari backend */ }
-      setSavedPhotoVersion((v) => v + 1)
-      showPhotoMessage('Foto profil berhasil diperbarui.', 'success')
-    } catch (err) {
-      const detail = err?.response?.data?.detail
-      let msg = 'Gagal menyimpan foto profil. Foto lama tetap tersimpan. Silakan coba lagi.'
-      if (typeof detail === 'string' && detail.trim()) msg = detail
-      else if (!err?.response) msg = 'Server tidak dapat dihubungi. Foto lama tetap tersimpan. Silakan coba lagi.'
-      // Foto lama tidak dibersihkan; pengguna dapat memilih foto baru untuk mencoba lagi.
-      showPhotoMessage(msg, 'error')
-    } finally {
-      photoUploadingRef.current = false
-      setPhotoUploading(false)
-      setMenuOpen(false)
-    }
-  }
+    return items
+      .filter((item) => item.time)
+      .sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime())
+      .slice(0, 6)
+  }, [submissions])
+
 
   return (
     <div className="space-y-6 overflow-x-hidden">
       {errorMessage ? <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{errorMessage}</div> : null}
 
-      {/* Row 2: Profil Mahasiswa (full/proportional width) */}
+      {/* Row 2: Profil Mahasiswa (compact horizontal) */}
       <section className="rounded-2xl border border-brand-100 bg-white shadow-soft">
-        <div className="border-b border-brand-100 px-5 py-4 sm:px-6">
+        <div className="border-b border-brand-100 px-4 py-2 sm:px-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Profil Mahasiswa</p>
         </div>
-        <div className="p-5 sm:p-6">
-          <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start">
-            <div className="flex justify-center sm:justify-start">
-              <div>
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={handlePhotoPick}
-                    disabled={photoUploading}
-                    aria-label="Foto profil"
-                    aria-haspopup="menu"
-                    aria-expanded={menuOpen}
-                    className="block h-[120px] w-[96px] overflow-hidden rounded-xl border border-brand-100 bg-brand-50 ring-1 ring-brand-100 disabled:cursor-wait sm:h-[124px] sm:w-[100px]"
-                  >
-                    {savedPhotoUrl ? (
-                      <img src={savedPhotoUrl} alt="Foto profil mahasiswa" className="h-full w-full object-cover" />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-brand-100 to-brand-50 text-brand-500">
-                        <div className="flex size-11 items-center justify-center rounded-full bg-white text-base font-bold text-brand-700 ring-1 ring-brand-100">{initials(user?.name)}</div>
-                        <span className="mt-2 px-1 text-center text-[10px] font-medium leading-3">Foto belum tersedia</span>
-                      </div>
-                    )}
-                    {photoUploading ? (
-                      <span className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-[1px]" role="status" aria-live="polite">
-                        <span className="size-5 animate-spin rounded-full border-2 border-brand-200 border-t-brand-800" aria-hidden="true"></span>
-                        <span className="sr-only">Mengunggah foto...</span>
-                      </span>
-                    ) : null}
-                  </button>
-
-                  {menuOpen && !photoUploading ? (
-                    <div role="menu" aria-label="Menu foto profil" className="absolute left-1/2 top-full z-30 mt-3 w-36 -translate-x-1/2 rounded-xl border border-[#DDD0BE] bg-white p-1.5 shadow-card">
-                      <button type="button" role="menuitem" onClick={handleUploadPick} className="flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold text-brand-800 hover:bg-[#F7F2EA]">
-                        Unggah Foto
-                      </button>
-                      {savedPhotoUrl ? (
-                        <button type="button" role="menuitem" onClick={handlePhotoView} disabled={photoUploading} className="mt-1 flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold text-brand-800 hover:bg-[#F7F2EA] disabled:cursor-not-allowed disabled:opacity-50">
-                          Lihat Foto
-                        </button>
-                      ) : null}
-                    </div>
-                  ) : null}
-
-                  <button
-                    type="button"
-                    onClick={handlePhotoPick}
-                    disabled={photoUploading}
-                    className="absolute -bottom-2 -right-2 inline-flex size-9 items-center justify-center rounded-full bg-brand-900 text-white shadow-card ring-4 ring-white hover:bg-brand-800 disabled:cursor-wait disabled:opacity-70"
-                    aria-label="Menu foto profil"
-                    aria-haspopup="menu"
-                    aria-expanded={menuOpen}
-                  >
-                    <CameraIcon className="size-4" />
-                  </button>
-                  <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handlePhotoChange} />
-                </div>
+        <div className="px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 sm:gap-[68px]">
+            <div className="relative shrink-0 self-start">
+              <div className="block size-[104px] overflow-hidden rounded-xl border border-brand-100 bg-brand-50 ring-1 ring-brand-100 sm:size-[110px]">
+                {savedPhotoUrl ? (
+                  <img src={savedPhotoUrl} alt="Foto profil mahasiswa" className="h-full w-full object-cover object-center bg-brand-50" />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-brand-100 to-brand-50 text-brand-500">
+                    <div className="flex size-9 items-center justify-center rounded-full bg-white text-sm font-bold text-brand-700 ring-1 ring-brand-100">{initials(user?.name)}</div>
+                    <span className="mt-1 px-1 text-center text-[9px] font-medium leading-tight">Foto belum tersedia</span>
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="min-w-0">
-              <h2 className="min-w-0 max-w-full font-serif text-lg font-semibold tracking-tight text-brand-900 sm:text-xl">{user?.name || 'Belum tersedia'}</h2>
-              <div className="mt-5 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">NIM</p>
-                    <p className="mt-1.5 text-sm font-medium text-brand-900 break-words">{user?.studentNumber || 'Belum tersedia'}</p>
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">Fakultas</p>
-                    <p className="mt-1.5 text-sm font-medium text-brand-900">Belum tersedia</p>
-                  </div>
+            <div className="min-w-0 self-start py-0.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Mahasiswa</p>
+              <div className="mt-2 grid max-w-3xl grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Nama</p>
+                  <p className="mt-0.5 text-sm leading-5 font-semibold text-brand-900 break-words">{user?.fullName || 'Belum tersedia'}</p>
                 </div>
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">Program Studi</p>
-                    <p className="mt-1.5 text-sm font-medium text-brand-900 break-words">{user?.studyProgram || 'Belum tersedia'}</p>
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">Angkatan</p>
-                    <p className="mt-1.5 text-sm font-medium text-brand-900">Belum tersedia</p>
-                  </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">NIM</p>
+                  <p className="mt-0.5 text-sm leading-5 font-medium text-brand-900 break-words">{user?.studentNumber || 'Belum tersedia'}</p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Fakultas</p>
+                  <p className="mt-0.5 text-sm leading-5 font-medium text-brand-900 break-words">{user?.faculty || 'Belum tersedia'}</p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Prodi</p>
+                  <p className="mt-0.5 text-sm leading-5 font-medium text-brand-900 break-words">{user?.studyProgram || 'Belum tersedia'}</p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Angkatan</p>
+                  <p className="mt-0.5 text-sm leading-5 font-medium text-brand-900 break-words">{user?.cohortYear || 'Belum tersedia'}</p>
                 </div>
               </div>
 
-              {photoMessage ? (
-                <div key={`${photoMessageType}-${photoMessage}`} className={`mt-5 w-full min-w-0 overflow-hidden rounded-lg border px-3 py-2 text-xs leading-5 ${photoMessageType === 'error' ? 'border-red-200 bg-red-50 text-red-700' : 'border-[#DDD0BE] bg-[#F7F2EA] text-brand-700'}`} role={photoMessageType === 'error' ? 'alert' : 'status'} aria-live={photoMessageType === 'error' ? 'assertive' : 'polite'}>
-                  <style>{`@keyframes thesora-photo-toast { from { transform: translateX(100%); } to { transform: translateX(-100%); } }`}</style>
-                  <span className="inline-block w-full whitespace-nowrap font-medium" style={{ animation: 'thesora-photo-toast 5.5s linear forwards' }}>
-                    {photoMessage}
-                  </span>
-                </div>
-              ) : null}
+
             </div>
           </div>
         </div>
@@ -390,7 +299,7 @@ export default function MahasiswaHomePage() {
         <SummaryCard
           title="Pengajuan Judul"
           status={isLoading ? 'Memuat...' : latestStatus}
-          description={hasSubmission ? `Diajukan ${formatDate(latest?.submitted_at)}` : ''}
+          description={hasSubmission ? `Diajukan ${latestSubmittedDate || '-'}` : ''}
           imageSrc={cardImageSrc('submission')}
           imageAlt="Dokumen dan aktivitas penyusunan proposal penelitian"
           to="/mahasiswa/ajukan-judul"
@@ -405,15 +314,15 @@ export default function MahasiswaHomePage() {
         />
         <SummaryCard
           title="Dosen Pembimbing"
-          status="0 dari 2"
-          description=""
+          status={isLoading ? 'Memuat...' : `${assignedSupervisorCount} dari 2`}
+          description={assignedSupervisorCount > 0 ? `${assignedSupervisorCount} pembimbing sudah ditetapkan.` : ''}
           imageSrc={cardImageSrc('supervisor')}
           imageAlt="Kegiatan diskusi dan bimbingan akademik"
           to="/mahasiswa/pembimbing"
         />
         <SummaryCard
           title="Progres Bimbingan"
-          status={isLoading ? 'Memuat...' : (hasSubmission ? 'Tercatat' : 'Belum dimulai')}
+          status={isLoading ? 'Memuat...' : (hasBothSupervisors ? 'Siap dimulai' : (hasSubmission ? 'Menunggu penetapan' : 'Belum dimulai'))}
           description=""
           imageSrc={cardImageSrc('progress')}
           imageAlt="Catatan perencanaan dan pemantauan progres tugas akhir"
@@ -426,30 +335,46 @@ export default function MahasiswaHomePage() {
         <section className="min-w-0 rounded-2xl border border-brand-100 bg-white shadow-soft">
           <div className="flex items-center justify-between gap-3 border-b border-brand-100 px-5 py-4 sm:px-6">
             <h3 className="font-serif text-lg font-semibold text-brand-900">Informasi Pembimbing</h3>
-            <span className="text-xs font-semibold text-brand-500">0/2 ditetapkan</span>
+            <span className="text-xs font-semibold text-brand-500">{assignedSupervisorCount}/2 ditetapkan</span>
           </div>
           <div className="divide-y divide-brand-100">
-            {[{ label: 'Pembimbing 1' }, { label: 'Pembimbing 2' }].map((p) => (
+            {supervisors.map((p) => (
               <div key={p.label} className="flex items-center gap-4 px-5 py-4 sm:px-6">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-400 ring-1 ring-brand-200">
-                  <UsersIcon className="size-5" />
+                <div className={`flex size-12 shrink-0 items-center justify-center rounded-full ring-1 ${p.assigned ? 'bg-brand-900 text-white ring-brand-900' : 'bg-brand-100 text-brand-400 ring-brand-200'}`}>
+                  {p.assigned ? <span className="text-sm font-bold">{initials(p.name)}</span> : <UsersIcon className="size-5" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-brand-900">{p.label}</p>
-                  <p className="mt-1 text-sm text-brand-500">Belum ditetapkan</p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm font-semibold text-brand-900">{p.label}</p>
+                  </div>
+                  <p className={`mt-1 text-sm ${p.assigned ? 'font-medium text-brand-800' : 'text-brand-500'}`}>
+                    {p.assigned ? p.name : 'Belum ditetapkan'}
+                  </p>
+                  <p className="mt-1 text-xs text-brand-500">
+                    {p.assigned ? 'Dosen pembimbing telah ditetapkan oleh Kaprodi.' : 'Menunggu penetapan oleh Kaprodi.'}
+                  </p>
                 </div>
-                <span className="inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">Menunggu</span>
+                <span className={`inline-flex shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${p.assigned ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-amber-50 text-amber-800 ring-amber-200'}`}>
+                  {p.assigned ? 'Ditetapkan' : 'Menunggu'}
+                </span>
               </div>
             ))}
           </div>
           <div className="border-t border-brand-100 px-5 py-3 sm:px-6">
-            <p className="text-xs leading-5 text-brand-500">Foto dan identitas dosen akan ditampilkan setelah penetapan pembimbing berhasil sesuai data sistem.</p>
+            <p className="text-xs leading-5 text-brand-500">
+              {assignedSupervisorCount > 0
+                ? 'Identitas pembimbing ditampilkan berdasarkan data penetapan yang tersedia.'
+                : 'Foto dan identitas dosen akan ditampilkan setelah penetapan pembimbing berhasil sesuai data sistem.'}
+            </p>
           </div>
         </section>
 
         <section className="min-w-0 rounded-2xl border border-brand-100 bg-white shadow-soft">
           <div className="flex items-center justify-between gap-3 border-b border-brand-100 px-5 py-4 sm:px-6">
-            <h3 className="font-serif text-lg font-semibold text-brand-900">Aktivitas Terbaru</h3>
+            <div>
+              <h3 className="font-serif text-lg font-semibold text-brand-900">Aktivitas Terbaru</h3>
+              <p className="mt-1 text-xs text-brand-500">Riwayat terbaru dari pengajuan tugas akhir Anda.</p>
+            </div>
             <span className="text-brand-400"><ClockIcon className="size-5" /></span>
           </div>
           <div className="px-5 py-5 sm:px-6">
@@ -462,44 +387,106 @@ export default function MahasiswaHomePage() {
                 <p className="mt-2 max-w-sm text-sm leading-6 text-brand-500">Riwayat pengajuan, persetujuan, dan penetapan pembimbing akan tampil di sini.</p>
               </div>
             ) : (
-              <ul className="space-y-3">
-                {activities.map((a) => (
-                  <li key={a.id} className="flex gap-3 rounded-xl border border-brand-100 px-4 py-3">
-                    <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 ring-1 ring-brand-100">
-                      <DocIcon className="size-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-brand-900">{a.title}</p>
-                          <p className="mt-1 truncate text-sm text-brand-600">{a.detail}</p>
-                        </div>
-                        <div className="flex items-center gap-2 sm:shrink-0">
-                          <StatusBadge status={a.status} />
-                          <span className="text-xs text-brand-500">{formatDateTime(a.time)}</span>
-                        </div>
+              <ol className="space-y-4">
+                {activities.map((a, idx) => {
+                  const Icon = a.icon || DocIcon
+                  const isLast = idx === activities.length - 1
+                  return (
+                    <li key={a.id} className="relative flex gap-3">
+                      {!isLast ? <span className="absolute left-[17px] top-10 bottom-[-16px] w-px bg-brand-100" aria-hidden="true" /> : null}
+                      <div className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full ring-1 ${a.tone}`}>
+                        <Icon className="size-4" />
                       </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                      <div className="min-w-0 flex-1 pb-1">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-brand-900">{a.title}</p>
+                            <p className="mt-1 text-sm leading-5 text-brand-600 break-words">{a.detail}</p>
+                          </div>
+                          {a.badgeStatus ? <div className="sm:ml-3 sm:shrink-0"><StatusBadge status={a.badgeStatus} /></div> : null}
+                        </div>
+                        <p className="mt-2 text-xs text-brand-500">{formatDateTime(a.time) || 'Waktu belum tersedia'}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ol>
             )}
           </div>
         </section>
       </div>
 
-      {photoViewOpen && savedPhotoUrl ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f120b]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Lihat Foto" onClick={() => setPhotoViewOpen(false)}>
-          <div className="relative max-h-[90vh] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => setPhotoViewOpen(false)} className="absolute -right-3 -top-3 inline-flex size-9 items-center justify-center rounded-full bg-white text-lg font-semibold text-brand-900 shadow-card hover:bg-[#F7F2EA]" aria-label="Tutup foto">
-              ×
-            </button>
-            <img src={savedPhotoUrl} alt="Foto profil mahasiswa" className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain shadow-card" />
-          </div>
-        </div>
-      ) : null}
+
     </div>
   )
 }
+function ClockIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v5l3 2" />
+    </svg>
+  )
+}function CheckCircleIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="8" />
+      <path d="m9 12 2 2 4-5" />
+    </svg>
+  )
+}
+function AlertIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4" />
+      <path d="M12 16h.01" />
+    </svg>
+  )
+}
+function SummaryCard({ title, status, description, imageSrc, imageAlt, fallbackSrc, to }) {
+  const [src, setSrc] = useState(imageSrc)
 
+  useEffect(() => {
+    setSrc(imageSrc)
+  }, [imageSrc])
+
+  return (
+    <Link to={to} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-card focus-visible:outline-none">
+      <div className="relative aspect-[16/9] overflow-hidden bg-brand-100">
+        <img
+          src={src}
+          alt={imageAlt}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+          loading="lazy"
+          onError={() => {
+            if (fallbackSrc && src !== fallbackSrc) setSrc(fallbackSrc)
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/10 to-transparent"></div>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">{title}</p>
+        <p className="mt-2 text-base font-semibold text-brand-900">{status}</p>
+        {description ? <p className="mt-1 text-xs leading-5 text-brand-500 break-words">{description}</p> : <div className="mt-1 h-5" aria-hidden="true" />}
+      </div>
+    </Link>
+  )
+}
+
+function EmptyIllustration() {
+  return (
+    <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-auto w-full" aria-hidden="true">
+      <rect x="26" y="24" width="148" height="108" rx="10" fill="#F3F7FB" stroke="#C6D9EA" />
+      <rect x="42" y="40" width="52" height="6" rx="3" fill="#C6D9EA" />
+      <rect x="42" y="54" width="84" height="5" rx="2.5" fill="#DCE8F2" />
+      <rect x="42" y="64" width="76" height="5" rx="2.5" fill="#DCE8F2" />
+      <rect x="42" y="74" width="68" height="5" rx="2.5" fill="#DCE8F2" />
+      <circle cx="138" cy="92" r="26" fill="#FBF7EC" stroke="#E0C172" strokeWidth="1.5" />
+      <path d="M130 92l6 6 12-14" stroke="#C48F2F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M60 108h36" stroke="#D4A244" strokeWidth="2" strokeLinecap="round" />
+      <rect x="42" y="102" width="10" height="10" rx="2" fill="#F5ECD2" stroke="#E0C172" />
+    </svg>
+  )
+}
 

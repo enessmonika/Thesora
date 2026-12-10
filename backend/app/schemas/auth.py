@@ -1,4 +1,4 @@
-"""Schema autentikasi untuk request dan response API."""
+﻿"""Schema autentikasi untuk request dan response API."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 class LoginRequest(BaseModel):
     """Request login.
 
-    `identifier` adalah NIM untuk mahasiswa atau email untuk kaprodi.
+    `identifier` adalah NIM untuk mahasiswa atau NIP untuk kaprodi.
     """
 
     identifier: str = Field(min_length=1)
@@ -59,5 +59,9 @@ class UserProfileResponse(BaseModel):
     role: str
     must_change_password: bool
     student_number: str | None = None
+    full_name: str | None = None
     study_program: str | None = None
+    faculty: str | None = None
+    cohort_year: int | str | None = None
+    date_of_birth: str | None = None
     profile_photo_url: str | None = None

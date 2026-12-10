@@ -132,6 +132,7 @@ def make_user(
         password_hash=password_hash,
         email=email,
         student=student,
+        profile_photo_path=None,
     )
 
 
@@ -140,12 +141,21 @@ class FakeDB:
 
     def __init__(self, execute_result=None):
         self.execute_result = execute_result
+        self.execute_queue = []
         self.committed = False
         self.rolled_back = False
         self.closed = False
 
     def execute(self, *args, **kwargs):
+        if self.execute_queue:
+            return self.execute_queue.pop(0)
         return self.execute_result
+
+    def add(self, *args, **kwargs):
+        return None
+
+    def refresh(self, *args, **kwargs):
+        return None
 
     def commit(self):
         self.committed = True

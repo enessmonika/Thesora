@@ -10,10 +10,14 @@ function normalizeUser(profile) {
   return {
     id: profile.id,
     name: profile.name,
+    fullName: profile.full_name ?? profile.fullName ?? null,
     role: profile.role,
     mustChangePassword: Boolean(profile.must_change_password ?? profile.mustChangePassword),
     studentNumber: profile.student_number ?? profile.studentNumber ?? null,
     studyProgram: profile.study_program ?? profile.studyProgram ?? null,
+    faculty: profile.faculty ?? null,
+    cohortYear: profile.cohort_year ?? profile.cohortYear ?? null,
+    dateOfBirth: profile.date_of_birth ?? profile.dateOfBirth ?? null,
     profilePhotoUrl: profile.profile_photo_url ?? profile.profilePhotoUrl ?? null,
   }
 }
@@ -24,10 +28,14 @@ function profileFromLoginResponse(data) {
   return {
     id: user.id,
     name: user.name,
+    fullName: null,
     role: user.role,
     mustChangePassword: Boolean(data?.must_change_password),
     studentNumber: null,
     studyProgram: null,
+    faculty: null,
+    cohortYear: null,
+    dateOfBirth: null,
   }
 }
 
@@ -69,6 +77,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const [isInitializing, setIsInitializing] = useState(() => Boolean(getAuthToken()))
+  const [profilePhotoVersion, setProfilePhotoVersion] = useState(0)
 
   const logout = useCallback(() => {
     clearAuthToken()
@@ -142,9 +151,8 @@ export function AuthProvider({ children }) {
       }
 
       // Gunakan respons login untuk sesi awal.
-      // Jangan panggil /api/auth/me di sini: endpoint /me menolak user dengan
-      // must_change_password=true, sehingga user yang wajib ganti password
-      // tidak bisa masuk ke alur ganti password.
+      // Tidak perlu panggil /api/auth/me di sini; must_change_password
+      // tidak memblokir akses. Fitur ganti password tersedia di Profil Mahasiswa.
       const profile = profileFromLoginResponse(data)
       if (!profile?.id || !profile?.role) {
         throw new Error('Respons login tidak valid.')
@@ -175,16 +183,22 @@ export function AuthProvider({ children }) {
     return normalized
   }, [token])
 
+  const bumpProfilePhotoVersion = useCallback(() => {
+    setProfilePhotoVersion((v) => v + 1)
+  }, [])
+
   const value = useMemo(() => ({
     token,
     user,
     isAuthenticated: Boolean(token && user),
     isLoading,
     isInitializing,
+    profilePhotoVersion,
     login,
     logout,
     refreshMe,
-  }), [token, user, isLoading, isInitializing, login, logout, refreshMe])
+    bumpProfilePhotoVersion,
+  }), [token, user, isLoading, isInitializing, profilePhotoVersion, login, logout, refreshMe, bumpProfilePhotoVersion])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

@@ -1,4 +1,4 @@
-"""Service autentikasi pengguna Thesora."""
+﻿"""Service autentikasi pengguna Thesora."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from app.core.security import verify_password
 from app.models.student import Student
 from app.models.user import User
 
-EMAIL_LOGIN_ROLE = "kaprodi"
-NIM_LOGIN_ROLE = "mahasiswa"
+KAPRODI_LOGIN_ROLE = "kaprodi"
+MAHASISWA_LOGIN_ROLE = "mahasiswa"
 GENERIC_AUTH_ERROR_MESSAGE = "Identifier atau password tidak valid."
 
 
@@ -18,18 +18,8 @@ class AuthenticationError(ValueError):
     """Error autentikasi generik tanpa membocorkan detail sensitif."""
 
 
-def _is_email(identifier: str) -> bool:
-    """Deteksi sederhana apakah identifier berupa email."""
-    return "@" in identifier
-
-
-def _get_user_by_email(db: Session, email: str) -> User | None:
-    stmt = select(User).where(User.email == email)
-    return db.execute(stmt).scalar_one_or_none()
-
-
 def _get_user_by_nim(db: Session, nim: str) -> User | None:
-    """Cari User melalui Student.student_number (NIM) dan relasi Student.user."""
+    """Cari User mahasiswa melalui Student.student_number (NIM)."""
     stmt = (
         select(Student)
         .where(Student.student_number == nim)
@@ -39,12 +29,18 @@ def _get_user_by_nim(db: Session, nim: str) -> User | None:
     return student.user if student is not None else None
 
 
-def authenticate_user(db: Session, identifier: str, password: str) -> User:
-    """Autentikasi user berdasarkan identifier (NIM mahasiswa / email kaprodi) dan password.
+def _get_user_by_nip(db: Session, nip: str) -> User | None:
+    """Cari User kaprodi melalui User.nip."""
+    stmt = select(User).where(User.nip == nip)
+    return db.execute(stmt).scalar_one_or_none()
 
-    Mahasiswa: identifier harus cocok dengan students.student_number dan role user `mahasiswa`.
-    Kaprodi: identifier harus berupa email dan role user `kaprodi`.
-    Service tidak membuat JWT; hanya mengembalikan objek User yang valid.
+
+def authenticate_user(db: Session, identifier: str, password: str) -> User:
+    """Autentikasi user berdasarkan NIM (mahasiswa) atau NIP (kaprodi).
+
+    Identifier numerik bisa sama bentuknya, jadi lookup dilakukan ke kedua sumber.
+    Jika hasil resolve ambigu (lebih dari satu akun, atau satu akun tetapi cocok
+    ke dua jalur identitas berbeda), autentikasi ditolak dengan pesan generik.
     """
     if not isinstance(identifier, str) or not isinstance(password, str):
         raise AuthenticationError(GENERIC_AUTH_ERROR_MESSAGE)
@@ -53,18 +49,23 @@ def authenticate_user(db: Session, identifier: str, password: str) -> User:
     if normalized_identifier == "" or password == "":
         raise AuthenticationError(GENERIC_AUTH_ERROR_MESSAGE)
 
-    email_login = _is_email(normalized_identifier)
-    lookup_email = normalized_identifier.lower() if email_login else normalized_identifier
+    # Jangan gunakan email sebagai identitas login kaprodi.
+    student_user = _get_user_by_nim(db, normalized_identifier)
+    kaprodi_user = _get_user_by_nip(db, normalized_identifier)
 
-    user = (
-        _get_user_by_email(db, lookup_email)
-        if email_login
-        else _get_user_by_nim(db, lookup_email)
-    )
+    candidates: list[tuple[User, str]] = []
+    if student_user is not None:
+        candidates.append((student_user, MAHASISWA_LOGIN_ROLE))
+    if kaprodi_user is not None:
+        candidates.append((kaprodi_user, KAPRODI_LOGIN_ROLE))
 
-    # Pesan gagal generik agar tidak membocorkan keberadaan akun/identifier.
-    if user is None:
+    # Tolak jika tidak ada kandidat, ada lebih dari satu kandidat akun berbeda,
+    # atau identifier yang sama cocok ke dua jalur identitas sekaligus.
+    distinct_user_ids = {user.id for user, _ in candidates}
+    if len(candidates) != 1 or len(distinct_user_ids) != 1:
         raise AuthenticationError(GENERIC_AUTH_ERROR_MESSAGE)
+
+    user, expected_role = candidates[0]
 
     if not verify_password(password, user.password_hash):
         raise AuthenticationError(GENERIC_AUTH_ERROR_MESSAGE)
@@ -72,7 +73,6 @@ def authenticate_user(db: Session, identifier: str, password: str) -> User:
     if not bool(user.is_active):
         raise AuthenticationError(GENERIC_AUTH_ERROR_MESSAGE)
 
-    expected_role = EMAIL_LOGIN_ROLE if email_login else NIM_LOGIN_ROLE
     if user.role != expected_role:
         raise AuthenticationError(GENERIC_AUTH_ERROR_MESSAGE)
 

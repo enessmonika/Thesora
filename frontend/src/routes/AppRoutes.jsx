@@ -12,10 +12,19 @@ import ChangePasswordPage from '../pages/auth/ChangePasswordPage.jsx'
 import MahasiswaHomePage from '../pages/mahasiswa/MahasiswaHomePage.jsx'
 import AjukanJudulPage from '../pages/mahasiswa/AjukanJudulPage.jsx'
 import TugasAkhirPage from '../pages/mahasiswa/TugasAkhirPage.jsx'
+import DosenPembimbingPage from '../pages/mahasiswa/DosenPembimbingPage.jsx'
+import ProfilMahasiswaPage from '../pages/mahasiswa/ProfilMahasiswaPage.jsx'
+import ProgresBimbinganPage from '../pages/mahasiswa/ProgresBimbinganPage.jsx'
 import KaprodiHomePage from '../pages/kaprodi/KaprodiHomePage.jsx'
+import DataMahasiswaPage from '../pages/kaprodi/DataMahasiswaPage.jsx'
+import DataDosenPage from '../pages/kaprodi/DataDosenPage.jsx'
+import PeninjauanPengajuanPage from '../pages/kaprodi/PeninjauanPengajuanPage.jsx'
+import PenetapanDosenPembimbingPage from '../pages/kaprodi/PenetapanDosenPembimbingPage.jsx'
+import KuotaBimbinganPage from '../pages/kaprodi/KuotaBimbinganPage.jsx'
+import ProfilKaprodiPage from '../pages/kaprodi/ProfilKaprodiPage.jsx'
 import DashboardPlaceholderPage from '../pages/dashboard/DashboardPlaceholderPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
-import { BookIcon, ChartIcon, DocIcon, HomeIcon, UserIcon, UsersIcon } from '../components/common/icons.jsx'
+import { BookIcon, CapIcon, ChartIcon, CheckIcon, DocIcon, HomeIcon, UsersIcon } from '../components/common/icons.jsx'
 
 function ProtectedRoute({ allowedRole, children }) {
   const { isAuthenticated, user, isInitializing } = useAuth()
@@ -32,10 +41,6 @@ function ProtectedRoute({ allowedRole, children }) {
     return <Navigate to="/login" replace state={{ message: 'Silakan login terlebih dahulu.' }} />
   }
 
-  if (user.mustChangePassword) {
-    return <Navigate to="/change-password" replace />
-  }
-
   if (allowedRole && user.role !== allowedRole) {
     return <Navigate to="/login" replace state={{ message: 'Akses ditolak untuk peran ini.' }} />
   }
@@ -49,7 +54,15 @@ const mahasiswaItems = [
   { to: '/mahasiswa/tugas-akhir', label: 'Tugas Akhir', icon: BookIcon },
   { to: '/mahasiswa/pembimbing', label: 'Dosen Pembimbing', icon: UsersIcon },
   { to: '/mahasiswa/progres', label: 'Progres Bimbingan', icon: ChartIcon },
-  { to: '/mahasiswa/profil', label: 'Profil Mahasiswa', icon: UserIcon },
+]
+
+const kaprodiItems = [
+  { to: '/kaprodi', label: 'Dashboard', icon: HomeIcon, end: true },
+  { to: '/kaprodi/mahasiswa', label: 'Data Mahasiswa', icon: UsersIcon },
+  { to: '/kaprodi/dosen', label: 'Data Dosen', icon: CapIcon },
+  { to: '/kaprodi/pengajuan', label: 'Peninjauan Pengajuan', icon: DocIcon },
+  { to: '/kaprodi/penetapan', label: 'Penetapan Dosen Pembimbing', icon: CheckIcon },
+  { to: '/kaprodi/kuota', label: 'Kuota Bimbingan', icon: ChartIcon },
 ]
 
 export default function AppRoutes() {
@@ -64,15 +77,30 @@ export default function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/change-password" element={<ChangePasswordPage />} />
-        <Route
-          path="/kaprodi"
-          element={(
-            <ProtectedRoute allowedRole="kaprodi">
-              <KaprodiHomePage />
-            </ProtectedRoute>
-          )}
-        />
         <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      <Route
+        path="/kaprodi"
+        element={(
+          <ProtectedRoute allowedRole="kaprodi">
+            <DashboardLayout
+              sidebarItems={kaprodiItems}
+              eyebrow="Portal Kaprodi"
+              title="Dashboard Kaprodi"
+              subtitle="Ringkasan pengajuan tugas akhir mahasiswa."
+              profileTo="/kaprodi/profil"
+            />
+          </ProtectedRoute>
+        )}
+      >
+        <Route index element={<KaprodiHomePage />} />
+        <Route path="mahasiswa" element={<DataMahasiswaPage />} />
+        <Route path="dosen" element={<DataDosenPage />} />
+        <Route path="pengajuan" element={<PeninjauanPengajuanPage />} />
+        <Route path="penetapan" element={<PenetapanDosenPembimbingPage />} />
+        <Route path="kuota" element={<KuotaBimbinganPage />} />
+        <Route path="profil" element={<ProfilKaprodiPage />} />
       </Route>
 
       <Route
@@ -84,6 +112,7 @@ export default function AppRoutes() {
               eyebrow="Portal Mahasiswa"
               title="Dashboard"
               subtitle="Selamat datang kembali! Pantau perjalanan akademikmu melalui Thesora."
+              profileTo="/mahasiswa/profil"
             />
           </ProtectedRoute>
         )}
@@ -91,9 +120,9 @@ export default function AppRoutes() {
         <Route index element={<MahasiswaHomePage />} />
         <Route path="ajukan-judul" element={<AjukanJudulPage />} />
         <Route path="tugas-akhir" element={<TugasAkhirPage />} />
-        <Route path="pembimbing" element={<DashboardPlaceholderPage title="Dosen Pembimbing" description="Informasi dosen pembimbing belum dapat ditampilkan karena endpoint data pembimbing untuk mahasiswa belum tersedia." />} />
-        <Route path="progres" element={<DashboardPlaceholderPage title="Progres Bimbingan" description="Fitur progres bimbingan belum tersedia. Belum ada sumber data progres yang dapat ditampilkan secara valid." />} />
-        <Route path="profil" element={<DashboardPlaceholderPage title="Profil Mahasiswa" description="Halaman ubah profil belum tersedia sebagai halaman khusus. Data identitas dasar saat ini ditampilkan pada dashboard." />} />
+        <Route path="pembimbing" element={<DosenPembimbingPage />} />
+        <Route path="progres" element={<ProgresBimbinganPage />} />
+        <Route path="profil" element={<ProfilMahasiswaPage />} />
       </Route>
     </Routes>
   )

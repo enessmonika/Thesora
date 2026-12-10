@@ -51,3 +51,14 @@ class SupervisorAssignmentResponse(BaseModel):
     supervisor_2: SupervisorAssignmentLecturerResponse
     assigned_by_user_id: int
     assigned_at: datetime
+
+class MySupervisorAssignmentResponse(BaseModel):
+    """Penetapan pembimbing milik mahasiswa yang sedang login (read-only)."""
+
+    submission_id: int
+    submission_status: str
+    title: str
+    submitted_at: datetime
+    supervisor_1: SupervisorAssignmentLecturerResponse
+    supervisor_2: SupervisorAssignmentLecturerResponse
+    assigned_at: datetime

@@ -9,9 +9,11 @@ export async function uploadMyProfilePhoto(file) {
   return response.data
 }
 
-export async function fetchMyProfilePhotoBlob() {
+export async function fetchMyProfilePhotoBlob(version) {
   const response = await api.get('/api/profile/photo/me', {
     responseType: 'blob',
+    // Cache-busting: URL unik memastikan browser tidak memakai foto profil lama.
+    params: { v: version ?? Date.now() },
   })
   return response.data
 }

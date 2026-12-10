@@ -79,6 +79,8 @@ class KaprodiThesisSubmissionListItemResponse(BaseModel):
     student_number: str
     full_name: str
     study_program: str | None
+    student_id: int | None = None
+    profile_photo_url: str | None = None
 
 
 class KaprodiThesisSubmissionRejectRequest(BaseModel):

@@ -113,13 +113,6 @@ def _resolve_current_user(
             detail="Role token tidak sesuai dengan data pengguna.",
         )
 
-    if bool(user.must_change_password) and not allow_password_change:
-        _log_access_denied(request, "must_change_password", user_id=user.id, role=user.role)
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Pengguna wajib mengganti password terlebih dahulu.",
-        )
-
     return user
 
 
@@ -128,7 +121,7 @@ def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: Session = Depends(get_db),
 ) -> User:
-    """Dependency untuk endpoint umum: user aktif, role valid, password tidak wajib diganti."""
+    """Dependency untuk endpoint umum: user aktif, role valid, `must_change_password` tidak memblokir."""
     return _resolve_current_user(db, credentials, request, allow_password_change=False)
 
 
@@ -139,8 +132,8 @@ def get_current_user_for_password_change(
 ) -> User:
     """Dependency khusus endpoint perubahan password.
 
-    Tetap memvalidasi token, akun aktif, dan role, tetapi mengizinkan
-    must_change_password=True. Jangan gunakan dependency ini untuk endpoint umum.
+    Validasi token, akun aktif, dan role. Flag `must_change_password`
+    tidak memblokir akses; ini sama dengan dependency endpoint umum saat ini.
     """
     return _resolve_current_user(db, credentials, request, allow_password_change=True)
 

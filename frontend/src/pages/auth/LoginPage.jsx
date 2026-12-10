@@ -30,7 +30,6 @@ function getErrorMessage(error) {
 
 function destinationForUser(user) {
   if (!user) return '/login'
-  if (user.mustChangePassword) return '/change-password'
   if (user.role === 'mahasiswa') return '/mahasiswa'
   if (user.role === 'kaprodi') return '/kaprodi'
   return '/login'

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import PageHeader from '../../components/common/PageHeader.jsx'
+import StudentPhoto from '../../components/common/StudentPhoto.jsx'
+import { CalendarIcon } from '../../components/common/icons.jsx'
 import { useAuth } from '../../contexts/AuthContext.jsx'
-import { getKaprodiSubmissions } from '../../services/kaprodiService.js'
+import { fetchKaprodiProfilePhotoBlob, getKaprodiProfile, getKaprodiSubmissions } from '../../services/kaprodiService.js'
 import { getAcademicCardImages, uploadAcademicCardImage } from '../../services/academicCardImageService.js'
 import { API_BASE_URL } from '../../services/api.js'
 
@@ -12,10 +13,27 @@ const STATUS_LABELS = {
   ditetapkan: 'Ditetapkan',
 }
 
+// Selaras dengan badge status pada Dashboard Mahasiswa.
 const STATUS_STYLES = {
-  menunggu_peninjauan: 'border-amber-200 bg-amber-50 text-amber-800',
-  ditolak: 'border-red-200 bg-red-50 text-red-700',
-  ditetapkan: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  menunggu_peninjauan: 'bg-amber-50 text-amber-800 ring-amber-200',
+  ditolak: 'bg-red-50 text-red-700 ring-red-200',
+  ditetapkan: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+}
+
+function applyImageFallback(event, fallbackSrc) {
+  if (!fallbackSrc) return
+  const image = event.currentTarget
+  if (!image) return
+  let fallbackUrl
+  try { fallbackUrl = new URL(fallbackSrc, window.location.href).href } catch { fallbackUrl = fallbackSrc }
+  if (image.src === fallbackUrl) return
+  image.src = fallbackSrc
+}
+
+function initials(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return '?'
+  return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('')
 }
 
 function formatDate(value) {
@@ -33,30 +51,46 @@ function formatDate(value) {
 
 function StatusBadge({ status }) {
   const label = STATUS_LABELS[status] ?? status ?? '-'
-  const style = STATUS_STYLES[status] ?? 'border-brand-200 bg-brand-50 text-brand-700'
+  const style = STATUS_STYLES[status] ?? 'bg-brand-50 text-brand-700 ring-brand-200'
   return (
-    <span className={`inline-flex items-center border px-2.5 py-1 text-xs font-medium ${style}`}>
+    <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${style}`}>
       {label}
     </span>
   )
 }
 
+// Kartu ringkasan mengikuti pola kartu Ringkasan Akademik Dashboard Mahasiswa.
 function SummaryItem({ label, value, note }) {
   return (
-    <div className="border border-brand-200 bg-white px-5 py-4">
+    <div className="min-w-0 rounded-2xl border border-brand-100 bg-white p-4 shadow-soft">
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">{label}</p>
-      <p className="mt-2 font-serif text-2xl font-semibold text-brand-900">{value}</p>
+      <p className="mt-2 font-serif text-2xl font-semibold leading-none text-brand-900">{value}</p>
       {note ? <p className="mt-2 text-xs leading-5 text-brand-500">{note}</p> : null}
+    </div>
+  )
+}
+
+// Field identitas mengikuti tipografi kartu Profil Mahasiswa.
+function ProfileField({ label, value, strong = false }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">{label}</p>
+      <p className={`mt-0.5 text-sm leading-5 break-words ${strong ? 'font-semibold' : 'font-medium'} text-brand-900`}>
+        {value || 'Belum tersedia'}
+      </p>
     </div>
   )
 }
 
 export default function KaprodiHomePage() {
   const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user, logout, profilePhotoVersion } = useAuth()
   const [submissions, setSubmissions] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
+  const [photoUrl, setPhotoUrl] = useState(null)
+  const [kaprodiEmail, setKaprodiEmail] = useState('')
+  const [kaprodiProfilePhotoUrl, setKaprodiProfilePhotoUrl] = useState(null)
   const [cardImages, setCardImages] = useState({})
   const [cardLoading, setCardLoading] = useState(true)
   const [cardError, setCardError] = useState('')
@@ -129,6 +163,48 @@ export default function KaprodiHomePage() {
     }
   }
 
+  // Identitas Kaprodi dari profil Kaprodi existing; tidak mengubah data profil.
+  useEffect(() => {
+    let active = true
+    async function loadKaprodiProfile() {
+      try {
+        const profile = await getKaprodiProfile()
+        if (!active) return
+        setKaprodiEmail(profile?.email || '')
+        setKaprodiProfilePhotoUrl(profile?.profile_photo_url || null)
+      } catch {
+        if (active) { setKaprodiEmail(''); setKaprodiProfilePhotoUrl(null) }
+      }
+    }
+    loadKaprodiProfile()
+    return () => { active = false }
+  }, [profilePhotoVersion])
+
+  // Foto profil Kaprodi dari backend Kaprodi; fallback inisial jika belum tersedia/gagal.
+  useEffect(() => {
+    let active = true
+    let objectUrl = null
+    async function loadPhoto() {
+      if (!user?.profilePhotoUrl && !kaprodiProfilePhotoUrl) {
+        if (active) setPhotoUrl(null)
+        return
+      }
+      try {
+        const blob = await fetchKaprodiProfilePhotoBlob(`${profilePhotoVersion || 0}-${Date.now()}`)
+        if (!active) return
+        objectUrl = URL.createObjectURL(blob)
+        setPhotoUrl(objectUrl)
+      } catch {
+        if (active) setPhotoUrl(null)
+      }
+    }
+    loadPhoto()
+    return () => {
+      active = false
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [user?.profilePhotoUrl, kaprodiProfilePhotoUrl, profilePhotoVersion])
+
   useEffect(() => {
     let active = true
 
@@ -175,145 +251,149 @@ export default function KaprodiHomePage() {
   }, [submissions])
 
   return (
-    <div className="space-y-8">
-      <PageHeader
-        eyebrow="Portal Kaprodi"
-        title="Dashboard Kaprodi"
-        description="Ringkasan akun dan daftar pengajuan tugas akhir mahasiswa yang masuk ke program studi."
-      />
+    <div className="space-y-6 overflow-x-hidden">
+      {errorMessage ? <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{errorMessage}</div> : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1.35fr_0.95fr]">
-        <section className="border border-brand-200 bg-white">
-          <div className="border-b border-brand-100 px-6 py-5 sm:px-7">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Informasi Akun</p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-brand-900">{user?.name || '-'}</h2>
+      {/* Kartu identitas Kaprodi — pola kartu Profil Mahasiswa (layout disamakan dengan Mahasiswa). */}
+      <section className="rounded-2xl border border-brand-100 bg-white shadow-soft">
+        <div className="border-b border-brand-100 px-4 py-2 sm:px-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Informasi Akun</p>
+        </div>
+        <div className="px-4 py-3 sm:px-5 sm:py-3.5">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 sm:gap-[68px]">
+            <div className="relative shrink-0 self-start">
+              <div className="block size-[104px] overflow-hidden rounded-xl border border-brand-100 bg-brand-50 ring-1 ring-brand-100 sm:size-[110px]">
+                {photoUrl ? (
+                  <img
+                    src={photoUrl}
+                    alt="Foto profil Kaprodi"
+                    className="h-full w-full object-cover object-center bg-brand-50"
+                    onError={() => setPhotoUrl(null)}
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-brand-100 to-brand-50 text-brand-500">
+                    <div className="flex size-9 items-center justify-center rounded-full bg-white text-sm font-bold text-brand-700 ring-1 ring-brand-100">
+                      {initials(user?.name || user?.fullName)}
+                    </div>
+                    <span className="mt-1 px-1 text-center text-[9px] font-medium leading-tight">Foto belum tersedia</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="min-w-0 self-start py-0.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Kaprodi</p>
+              <div className="mt-2 grid max-w-3xl grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                <ProfileField label="Nama" value={user?.fullName || user?.name} strong />
+                <ProfileField label="Email" value={user?.email || kaprodiEmail} />
+                <ProfileField label="Peran" value="Ketua Program Studi" />
+              </div>
+            </div>
           </div>
-          <dl className="grid gap-px bg-brand-100 sm:grid-cols-2">
-            <div className="bg-white px-6 py-5 sm:px-7">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">Peran</dt>
-              <dd className="mt-2 text-sm font-medium text-brand-900">Ketua Program Studi</dd>
-            </div>
-            <div className="bg-white px-6 py-5 sm:px-7">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">Email</dt>
-              <dd className="mt-2 text-sm font-medium text-brand-900 break-words">{user?.email || '-'}</dd>
-            </div>
-          </dl>
-        </section>
+        </div>
+      </section>
 
-        <section className="border border-brand-200 bg-brand-50/50 px-6 py-6 sm:px-7">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Ruang Kerja</p>
-          <h2 className="mt-2 font-serif text-xl font-semibold text-brand-900">Pengajuan Mahasiswa</h2>
-          <p className="mt-3 text-sm leading-7 text-brand-600">
-            Halaman ini menampilkan pengajuan tugas akhir yang tercatat di sistem. Data diperbarui saat halaman dimuat.
-          </p>
-          <p className="mt-4 text-xs leading-5 text-brand-500">
-            Ringkasan dan daftar di bawah bersumber dari data pengajuan yang tersedia.
-          </p>
-        </section>
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h3 className="font-serif text-xl font-semibold text-brand-900">Ringkasan Akademik</h3>
+        </div>
+        <p className="text-sm text-brand-500">Status terkini pengajuan tugas akhir mahasiswa.</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryItem label="Total Pengajuan" value={isLoading ? '—' : stats.total} note="Seluruh pengajuan yang tercatat." />
         <SummaryItem label="Menunggu Peninjauan" value={isLoading ? '—' : stats.menunggu} note="Pengajuan yang belum diputuskan." />
         <SummaryItem label="Ditolak" value={isLoading ? '—' : stats.ditolak} note="Pengajuan dengan status ditolak." />
         <SummaryItem label="Ditetapkan" value={isLoading ? '—' : stats.ditetapkan} note="Pengajuan yang telah ditetapkan." />
       </div>
 
-      <section className="border border-brand-200 bg-white">
-        <div className="flex flex-col gap-2 border-b border-brand-100 px-6 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-7">
+      <section className="min-w-0 rounded-2xl border border-brand-100 bg-white shadow-soft">
+        <div className="flex flex-col gap-2 border-b border-brand-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Daftar Pengajuan</p>
-            <h2 className="mt-2 font-serif text-xl font-semibold text-brand-900">Pengajuan Tugas Akhir</h2>
+            <h3 className="font-serif text-lg font-semibold text-brand-900">Pengajuan Mahasiswa</h3>
+            <p className="mt-1 text-xs text-brand-500">Daftar pengajuan tugas akhir yang tercatat di sistem.</p>
           </div>
           {!isLoading && !errorMessage ? (
-            <p className="text-xs text-brand-500">{submissions.length} pengajuan</p>
+            <span className="text-xs font-semibold text-brand-500">{submissions.length} pengajuan</span>
           ) : null}
         </div>
 
-        <div className="px-6 py-6 sm:px-7">
-          {errorMessage ? (
-            <div className="border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert">
-              {errorMessage}
-            </div>
-          ) : null}
-
+        <div>
           {isLoading ? (
-            <div className="border border-brand-100 bg-brand-50/40 px-4 py-10 text-center text-sm text-brand-600">
-              Memuat data pengajuan...
+            <div className="px-5 py-5 sm:px-6">
+              <div className="rounded-xl border border-brand-100 bg-brand-50/40 px-4 py-10 text-center text-sm text-brand-600">Memuat data pengajuan...</div>
             </div>
           ) : null}
 
           {!isLoading && !errorMessage && submissions.length === 0 ? (
-            <div className="border border-dashed border-brand-200 bg-brand-50/30 px-4 py-10 text-center">
-              <p className="text-sm font-medium text-brand-800">Belum ada pengajuan masuk</p>
-              <p className="mt-2 text-sm leading-6 text-brand-500">
-                Saat mahasiswa mengajukan judul tugas akhir, data pengajuan akan muncul di sini.
-              </p>
+            <div className="px-5 py-5 sm:px-6">
+              <div className="rounded-xl border border-dashed border-brand-200 bg-brand-50/30 px-4 py-10 text-center">
+                <p className="text-sm font-semibold text-brand-900">Belum ada pengajuan masuk</p>
+                <p className="mt-2 text-sm leading-6 text-brand-500">Saat mahasiswa mengajukan judul tugas akhir, data pengajuan akan muncul di sini.</p>
+              </div>
             </div>
           ) : null}
 
           {!isLoading && !errorMessage && submissions.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="min-w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-brand-200 text-[11px] uppercase tracking-[0.12em] text-brand-500">
-                    <th className="px-3 py-3 font-semibold">Mahasiswa</th>
-                    <th className="px-3 py-3 font-semibold">Judul</th>
-                    <th className="px-3 py-3 font-semibold">Status</th>
-                    <th className="px-3 py-3 font-semibold">Tanggal Pengajuan</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-brand-100">
-                  {submissions.map((item) => (
-                    <tr key={item.id} className="align-top">
-                      <td className="px-3 py-4">
-                        <p className="font-medium text-brand-900">{item.full_name}</p>
-                        <p className="mt-1 text-xs text-brand-500">{item.student_number}</p>
-                        {item.study_program ? (
-                          <p className="mt-1 text-xs text-brand-500">{item.study_program}</p>
-                        ) : null}
-                      </td>
-                      <td className="px-3 py-4">
-                        <p className="font-medium leading-6 text-brand-900">{item.title}</p>
-                        {item.research_description ? (
-                          <p className="mt-1 max-w-2xl text-xs leading-5 text-brand-500 line-clamp-2">
-                            {item.research_description}
-                          </p>
-                        ) : null}
-                      </td>
-                      <td className="px-3 py-4">
+            <ul className="divide-y divide-brand-100">
+              {submissions.map((item) => (
+                <li key={item.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-6">
+                  <StudentPhoto studentId={item.student_id} photoUrl={item.profile_photo_url} name={item.full_name} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-brand-900 break-words">{item.full_name || 'Belum tersedia'}</p>
+                        <p className="mt-1 text-xs text-brand-500">{item.student_number || 'Belum tersedia'}</p>
+                      </div>
+                      <div className="sm:ml-4 sm:shrink-0">
                         <StatusBadge status={item.status} />
-                      </td>
-                      <td className="px-3 py-4 whitespace-nowrap text-brand-700">{formatDate(item.submitted_at)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                      </div>
+                    </div>
+                    <p className="mt-2 text-sm font-medium leading-6 text-brand-800 break-words">{item.title || 'Judul belum tersedia'}</p>
+                    {item.research_description ? (
+                      <p className="mt-1 text-xs leading-5 text-brand-500 line-clamp-2">{item.research_description}</p>
+                    ) : null}
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-brand-500">
+                      <span>{item.study_program || 'Program studi belum tersedia'}</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <CalendarIcon className="size-3.5" />
+                        {formatDate(item.submitted_at)}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           ) : null}
         </div>
       </section>
 
-      <section className="border border-brand-200 bg-white">
-        <div className="flex flex-col gap-2 border-b border-brand-100 px-6 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-7">
+      {/* Fungsi khusus Kaprodi: pengelolaan gambar kartu Ringkasan Akademik mahasiswa. */}
+      <section className="min-w-0 rounded-2xl border border-brand-100 bg-white shadow-soft">
+        <div className="flex flex-col gap-2 border-b border-brand-100 px-5 py-4 sm:flex-row sm:items-end sm:justify-between sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Pengelolaan Konten</p>
-            <h2 className="mt-2 font-serif text-xl font-semibold text-brand-900">Gambar Ringkasan Akademik</h2>
-            <p className="mt-2 text-sm leading-6 text-brand-600">Kaprodi dapat mengganti gambar ilustrasi pada 4 kartu Ringkasan Akademik. Mahasiswa hanya dapat melihat gambar.</p>
+            <h3 className="font-serif text-lg font-semibold text-brand-900">Gambar Ringkasan Akademik</h3>
+            <p className="mt-1 text-xs leading-5 text-brand-500">Kaprodi dapat mengganti gambar ilustrasi pada 4 kartu Ringkasan Akademik. Mahasiswa hanya dapat melihat gambar.</p>
           </div>
         </div>
-        <div className="px-6 py-6 sm:px-7">
-          {cardError ? <div className="mb-4 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800" role="alert">{cardError}</div> : null}
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="px-5 py-5 sm:px-6">
+          {cardError ? <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800" role="alert">{cardError}</div> : null}
+          <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {cardDefs.map((card) => {
               const draft = cardDrafts[card.key]
               const notice = cardNotice[card.key]
               const saving = !!cardSaving[card.key]
               const previewSrc = draft?.preview || cardSrc(card.key)
               return (
-                <div key={card.key} className="border border-brand-200 bg-white">
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-brand-100">
-                    <img src={previewSrc} alt={card.title} className="h-full w-full object-cover" loading="lazy" />
+                <div key={card.key} className="min-w-0 overflow-hidden rounded-xl border border-brand-100 bg-white">
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-brand-100">
+                    <img
+                      src={previewSrc}
+                      alt={card.title}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      onError={(e) => applyImageFallback(e, card.defaultImage)}
+                    />
                   </div>
                   <div className="space-y-3 p-4">
                     <div>
@@ -321,12 +401,12 @@ export default function KaprodiHomePage() {
                       <p className="mt-1 text-xs text-brand-500">{cardImages[card.key] ? 'Gambar tersimpan di server.' : 'Menggunakan gambar default lokal.'}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <label className="inline-flex cursor-pointer items-center border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50">
+                      <label className="inline-flex cursor-pointer items-center rounded-lg border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50">
                         Ganti Gambar
                         <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value=''; onPickCardFile(card.key, f); }} />
                       </label>
-                      <button type="button" onClick={() => saveCardImage(card.key)} disabled={!draft || saving} className="inline-flex items-center border border-brand-900 bg-brand-900 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50">{saving ? 'Menyimpan...' : 'Simpan'}</button>
-                      <button type="button" onClick={() => cancelCardDraft(card.key)} disabled={!draft || saving} className="inline-flex items-center border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50">Batal</button>
+                      <button type="button" onClick={() => saveCardImage(card.key)} disabled={!draft || saving} className="inline-flex items-center rounded-lg border border-brand-900 bg-brand-900 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50">{saving ? 'Menyimpan...' : 'Simpan'}</button>
+                      <button type="button" onClick={() => cancelCardDraft(card.key)} disabled={!draft || saving} className="inline-flex items-center rounded-lg border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50">Batal</button>
                     </div>
                     {draft?.name ? <p className="text-[11px] text-brand-500 break-words">File: {draft.name}</p> : null}
                     {notice ? <p className={notice.type === 'error' ? 'text-[11px] leading-5 text-red-700' : notice.type === 'success' ? 'text-[11px] leading-5 text-emerald-700' : 'text-[11px] leading-5 text-brand-600'}>{notice.text}</p> : null}

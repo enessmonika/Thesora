@@ -1,6 +1,19 @@
-﻿import { NavLink, useNavigate } from 'react-router-dom'
+﻿import { useEffect, useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext.jsx'
+import { fetchMyProfilePhotoBlob } from '../../services/profileService.js'
+import { fetchKaprodiProfilePhotoBlob, getKaprodiProfile } from '../../services/kaprodiService.js'
 import { CloseIcon, LogoutIcon } from '../common/icons.jsx'
+
+function applyImageFallback(event, fallbackSrc) {
+  if (!fallbackSrc) return
+  const image = event.currentTarget
+  if (!image) return
+  let fallbackUrl
+  try { fallbackUrl = new URL(fallbackSrc, window.location.href).href } catch { fallbackUrl = fallbackSrc }
+  if (image.src === fallbackUrl) return
+  image.src = fallbackSrc
+}
 
 function NavItem({ to, icon: Icon, label, onNavigate, end = false }) {
   return (
@@ -28,9 +41,53 @@ function initials(name) {
   return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join('')
 }
 
-export default function DashboardSidebar({ items, mobileOpen, onClose }) {
+export default function DashboardSidebar({ items, mobileOpen, onClose, profileTo }) {
   const navigate = useNavigate()
-  const { user, logout } = useAuth()
+  const { user, logout, profilePhotoVersion } = useAuth()
+  const [avatarUrl, setAvatarUrl] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    let objectUrl = null
+    async function loadAvatar() {
+      const isKaprodi = user?.role === 'kaprodi'
+      if (isKaprodi) {
+        let hasKaprodiPhoto = Boolean(user?.profilePhotoUrl)
+        if (!hasKaprodiPhoto) {
+          // Respons login awal tidak memuat URL foto; cek profil Kaprodi existing
+          // agar avatar default tidak memicu request /photo/me yang pasti 404.
+          try {
+            const profile = await getKaprodiProfile()
+            hasKaprodiPhoto = Boolean(profile?.profile_photo_url)
+          } catch {
+            hasKaprodiPhoto = false
+          }
+        }
+        if (!hasKaprodiPhoto) {
+          if (active) setAvatarUrl(null)
+          return
+        }
+      } else if (!user?.profilePhotoUrl) {
+        if (active) setAvatarUrl(null)
+        return
+      }
+      try {
+        // Kaprodi memakai endpoint foto akun sendiri, bukan foto mahasiswa.
+        const loadPhotoBlob = isKaprodi ? fetchKaprodiProfilePhotoBlob : fetchMyProfilePhotoBlob
+        const blob = await loadPhotoBlob(`${profilePhotoVersion || 0}-${Date.now()}`)
+        if (!active) return
+        objectUrl = URL.createObjectURL(blob)
+        setAvatarUrl(objectUrl)
+      } catch {
+        if (active) setAvatarUrl(null)
+      }
+    }
+    loadAvatar()
+    return () => {
+      active = false
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [user?.profilePhotoUrl, user?.role, profilePhotoVersion])
 
   function handleLogout() {
     onClose?.()
@@ -50,7 +107,13 @@ export default function DashboardSidebar({ items, mobileOpen, onClose }) {
       <div className="relative z-10 flex h-full flex-col border-r border-white/10 backdrop-blur-[2px]">
         <div className="border-b border-white/15 px-5 py-6">
           <div className="flex items-center justify-center">
-            <img src="/images/thesora-hero-logo-transparent.png" alt="Thesora" className="h-auto w-[104px] max-w-full object-contain drop-shadow" draggable="false" />
+            <img
+              src="/images/thesora-hero-logo-transparent.png"
+              alt="Thesora"
+              className="h-auto w-[104px] max-w-full object-contain drop-shadow"
+              draggable="false"
+              onError={(e) => applyImageFallback(e, '/images/thesora-hero-logo-transparent.png')}
+            />
           </div>
         </div>
 
@@ -64,15 +127,50 @@ export default function DashboardSidebar({ items, mobileOpen, onClose }) {
         </nav>
 
         <div className="mt-auto border-t border-white/15 px-4 py-4">
-          <div className="mb-3 flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5 ring-1 ring-white/10 backdrop-blur-sm">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#d8b07a]/25 text-xs font-bold text-[#fff6e8] ring-1 ring-[#e6cfad]/35">
-              {initials(user?.name)}
+          {profileTo ? (
+            <NavLink
+              to={profileTo}
+              onClick={onClose}
+              aria-label="Buka profil"
+              className={({ isActive }) =>
+                `mb-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 backdrop-blur-sm transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-white/14 ring-[#e6cfad]/30'
+                    : 'bg-white/10 ring-white/10 hover:bg-white/14 hover:ring-white/20'
+                }`
+              }
+            >
+              <div className="size-9 shrink-0 overflow-hidden rounded-full bg-[#d8b07a]/25 ring-1 ring-[#e6cfad]/35">
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt="Foto profil" className="h-full w-full object-cover object-center" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-bold text-[#fff6e8]">
+                    {initials(user?.name)}
+                  </div>
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-white">{user?.name || '-'}</p>
+                <p className="truncate text-[11px] text-white/65">{user?.role === 'kaprodi' ? 'Ketua Program Studi' : 'Mahasiswa'}</p>
+              </div>
+            </NavLink>
+          ) : (
+            <div className="mb-3 flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5 ring-1 ring-white/10 backdrop-blur-sm">
+              <div className="size-9 shrink-0 overflow-hidden rounded-full bg-[#d8b07a]/25 ring-1 ring-[#e6cfad]/35">
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt="Foto profil" className="h-full w-full object-cover object-center" />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-bold text-[#fff6e8]">
+                    {initials(user?.name)}
+                  </div>
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-white">{user?.name || '-'}</p>
+                <p className="truncate text-[11px] text-white/65">{user?.role === 'kaprodi' ? 'Ketua Program Studi' : 'Mahasiswa'}</p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">{user?.name || '-'}</p>
-              <p className="truncate text-[11px] text-white/65">{user?.role === 'kaprodi' ? 'Kaprodi' : 'Mahasiswa'}</p>
-            </div>
-          </div>
+          )}
           <button
             type="button"
             onClick={handleLogout}
@@ -103,5 +201,3 @@ export default function DashboardSidebar({ items, mobileOpen, onClose }) {
     </>
   )
 }
-
-

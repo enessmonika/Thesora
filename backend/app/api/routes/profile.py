@@ -1,4 +1,4 @@
-"""Routes profil mahasiswa (foto profil)."""
+﻿"""Routes profil mahasiswa (foto profil)."""
 
 from __future__ import annotations
 
@@ -76,4 +76,5 @@ def get_my_profile_photo(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Foto profil belum tersedia.")
     path = resolve_storage_file(student.profile_photo_path)
     # FileResponse akan set content-type berdasarkan ekstensi.
-    return FileResponse(path)
+    # no-store mencegah browser menyajikan foto profil lama setelah upload.
+    return FileResponse(path, headers={"Cache-Control": "no-store"})

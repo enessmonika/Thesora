@@ -26,6 +26,8 @@ class Lecturer(Base):
     lecturer_number: Mapped[str] = mapped_column(String(50), nullable=False, unique=True)
     full_name: Mapped[str] = mapped_column(String(150), nullable=False, index=True)
     email: Mapped[str | None] = mapped_column(String(191), nullable=True, unique=True)
+    faculty: Mapped[str | None] = mapped_column(String(150), nullable=True, default=None)
+    study_program: Mapped[str | None] = mapped_column(String(150), nullable=True, default=None)
     is_active: Mapped[int] = mapped_column(
         TINYINT(1), nullable=False, default=1, server_default="1", index=True
     )

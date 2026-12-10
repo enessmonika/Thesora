@@ -89,7 +89,7 @@ export default function ChangePasswordPage() {
             Ganti Password
           </h1>
           <p className="mt-5 max-w-md text-sm leading-7 text-brand-100/85 sm:text-base">
-            Akun Anda perlu memperbarui password sebelum dapat melanjutkan penggunaan sistem.
+            Perbarui password akun Anda. Sesi login tetap aktif; fitur ini juga tersedia di Profil Mahasiswa.
           </p>
 
           <div className="mt-10 border-t border-white/15 pt-8">

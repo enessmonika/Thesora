@@ -25,3 +25,25 @@ Thumbs.db
 # Logs
 *.log
 backend/logs/*.log
+
+# Local database dumps/backups (never commit DB data)
+*.dump
+*.bak
+*.backup
+*.sql.gz
+*.sql.zst
+dump*.sql
+backup*.sql
+db_dumps/
+backups/
+
+# Local DB/data artifacts
+*.sqlite
+*.sqlite3
+*.db
+
+# Application logs
+backend/logs/
+
+# User uploaded profile photos
+backend/storage/profile_photos/

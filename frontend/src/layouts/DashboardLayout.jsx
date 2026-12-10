@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom'
 import DashboardHeader from '../components/dashboard/DashboardHeader.jsx'
 import DashboardSidebar from '../components/dashboard/DashboardSidebar.jsx'
 
-export default function DashboardLayout({ sidebarItems, eyebrow, title, subtitle }) {
+export default function DashboardLayout({ sidebarItems, eyebrow, title, subtitle, profileTo }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -15,7 +15,7 @@ export default function DashboardLayout({ sidebarItems, eyebrow, title, subtitle
         Lewati ke konten utama
       </a>
 
-      <DashboardSidebar items={sidebarItems} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <DashboardSidebar items={sidebarItems} mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} profileTo={profileTo} />
 
       <div className="min-w-0 lg:pl-[280px]">
         <DashboardHeader eyebrow={eyebrow} title={title} subtitle={subtitle} onOpenMenu={() => setMobileOpen(true)} />
@@ -28,5 +28,3 @@ export default function DashboardLayout({ sidebarItems, eyebrow, title, subtitle
     </div>
   )
 }
-
-

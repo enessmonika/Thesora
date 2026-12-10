@@ -28,6 +28,8 @@ class User(Base):
     id: Mapped[int] = mapped_column(BIGINT(unsigned=True), primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(150), nullable=False)
     email: Mapped[str] = mapped_column(String(191), nullable=False, unique=True)
+    nip: Mapped[str | None] = mapped_column(String(50), nullable=True, unique=True, default=None)
+    profile_photo_path: Mapped[str | None] = mapped_column(String(500), nullable=True, default=None)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     is_active: Mapped[int] = mapped_column(TINYINT(1), nullable=False, default=1, server_default="1")

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi.responses import FileResponse, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -13,16 +14,43 @@ from app.core.database import get_db
 from app.models.student import Student
 from app.models.thesis_submission import ThesisSubmission
 from app.models.user import User
+from app.schemas.kaprodi_student import (
+    KaprodiResetPasswordRequest,
+    KaprodiStudentCreate,
+    KaprodiStudentResponse,
+    KaprodiStudentUpdate,
+    StudentImportPreviewResponse,
+    StudentImportResultResponse,
+    StudentImportRowResponse,
+)
 from app.schemas.supervisor_assignment import (
     SupervisorAssignmentCreate,
     SupervisorAssignmentLecturerResponse,
     SupervisorAssignmentResponse,
     SupervisorAssignmentStudentResponse,
 )
+from app.services.profile_photo_service import resolve_storage_file
 from app.schemas.thesis_submission import (
     KaprodiThesisSubmissionListItemResponse,
     KaprodiThesisSubmissionRejectRequest,
     KaprodiThesisSubmissionStatusResponse,
+)
+from app.services.kaprodi_student_service import (
+    KaprodiStudentError,
+    create_kaprodi_student,
+    get_kaprodi_student_or_404,
+    list_kaprodi_students,
+    reset_kaprodi_student_password,
+    update_kaprodi_student,
+)
+from app.services.student_import_service import (
+    MAX_IMPORT_BYTES,
+    ImportRow,
+    ParsedImport,
+    StudentImportError,
+    build_import_template,
+    import_students,
+    preview_student_import,
 )
 from app.services.supervisor_assignment_service import (
     SupervisorAssignmentError,
@@ -30,6 +58,179 @@ from app.services.supervisor_assignment_service import (
 )
 
 router = APIRouter(prefix="/api/kaprodi", tags=["kaprodi"])
+
+
+@router.get("/students", response_model=list[KaprodiStudentResponse])
+def kaprodi_list_students(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> list[KaprodiStudentResponse]:
+    return [KaprodiStudentResponse(**item) for item in list_kaprodi_students(db)]
+
+
+@router.post("/students", response_model=KaprodiStudentResponse, status_code=status.HTTP_201_CREATED)
+def kaprodi_create_student(
+    payload: KaprodiStudentCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> KaprodiStudentResponse:
+    try:
+        return KaprodiStudentResponse(**create_kaprodi_student(db, payload))
+    except KaprodiStudentError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal menyimpan data mahasiswa.") from None
+
+
+# --- Import Excel data mahasiswa -------------------------------------------
+# Catatan: route `/students/import-*` harus didaftarkan SEBELUM `/students/{student_id}`.
+
+_XLSX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def _read_upload(file: UploadFile) -> bytes:
+    try:
+        return file.file.read(MAX_IMPORT_BYTES + 1)
+    finally:
+        file.file.close()
+
+
+def _import_row_payload(row: ImportRow) -> StudentImportRowResponse:
+    # Kata sandi awal intentionally NOT returned.
+    return StudentImportRowResponse(
+        row=row.row_number,
+        full_name=row.full_name,
+        student_number=row.student_number,
+        faculty=row.faculty,
+        study_program=row.study_program,
+        cohort_year=row.cohort_year,
+        date_of_birth=row.date_of_birth,
+        email=row.email,
+        errors=list(row.errors),
+    )
+
+
+def _preview_payload(parsed: ParsedImport) -> StudentImportPreviewResponse:
+    return StudentImportPreviewResponse(
+        total_rows=parsed.total_rows,
+        valid_rows=len(parsed.valid_rows),
+        invalid_rows=len(parsed.invalid_rows),
+        rows=[_import_row_payload(row) for row in parsed.rows],
+    )
+
+
+@router.get("/students/import-template")
+def kaprodi_student_import_template(
+    current_user: User = Depends(require_kaprodi),
+) -> Response:
+    """Template Excel resmi + sheet petunjuk. Hanya Kaprodi."""
+    return Response(
+        content=build_import_template(),
+        media_type=_XLSX_MEDIA_TYPE,
+        headers={"Content-Disposition": 'attachment; filename="template-import-mahasiswa.xlsx"'},
+    )
+
+
+@router.post(
+    "/students/import-excel/preview",
+    response_model=StudentImportPreviewResponse,
+)
+def kaprodi_preview_student_import(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> StudentImportPreviewResponse:
+    """Baca & validasi XLSX + konflik DB TANPA menyimpan. Hanya Kaprodi."""
+    try:
+        parsed = preview_student_import(db, file.filename, _read_upload(file))
+    except StudentImportError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    return _preview_payload(parsed)
+
+
+@router.post(
+    "/students/import-excel",
+    response_model=StudentImportResultResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def kaprodi_import_students(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> StudentImportResultResponse:
+    """Import massal mahasiswa + akun login dalam satu transaksi. Hanya Kaprodi."""
+    try:
+        parsed = import_students(db, file.filename, _read_upload(file))
+    except StudentImportError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal menyimpan hasil import data mahasiswa.") from None
+    return StudentImportResultResponse(
+        message=f"{len(parsed.valid_rows)} data mahasiswa berhasil diimpor.",
+        imported=len(parsed.valid_rows),
+        total_rows=parsed.total_rows,
+    )
+
+
+@router.get("/students/{student_id}", response_model=KaprodiStudentResponse)
+def kaprodi_get_student(
+    student_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> KaprodiStudentResponse:
+    try:
+        return KaprodiStudentResponse(**get_kaprodi_student_or_404(db, student_id))
+    except KaprodiStudentError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.get("/students/{student_id}/photo")
+def kaprodi_get_student_photo(
+    student_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> FileResponse:
+    """Kaprodi read-only access to a student's existing profile photo."""
+    student = db.execute(select(Student).where(Student.id == student_id)).scalar_one_or_none()
+    if student is None:
+        raise HTTPException(status_code=404, detail="Mahasiswa tidak ditemukan.")
+    if not student.profile_photo_path:
+        raise HTTPException(status_code=404, detail="Foto profil belum tersedia.")
+    try:
+        path = resolve_storage_file(student.profile_photo_path)
+    except HTTPException:
+        raise
+    return FileResponse(path, headers={"Cache-Control": "no-store"})
+
+
+@router.post("/students/{student_id}/reset-password", status_code=status.HTTP_204_NO_CONTENT)
+def kaprodi_reset_student_password(
+    student_id: int,
+    payload: KaprodiResetPasswordRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> None:
+    try:
+        reset_kaprodi_student_password(db, student_id, payload.new_password, payload.confirm_password)
+    except KaprodiStudentError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal mengatur ulang kata sandi.") from None
+
+
+@router.put("/students/{student_id}", response_model=KaprodiStudentResponse)
+def kaprodi_update_student(
+    student_id: int,
+    payload: KaprodiStudentUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> KaprodiStudentResponse:
+    try:
+        return KaprodiStudentResponse(**update_kaprodi_student(db, student_id, payload))
+    except KaprodiStudentError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal memperbarui data mahasiswa.") from None
 
 
 @router.get(
@@ -61,6 +262,12 @@ def list_all_thesis_submissions(
             student_number=student.student_number,
             full_name=student.full_name,
             study_program=student.study_program,
+            student_id=student.id,
+            profile_photo_url=(
+                f"/api/kaprodi/students/{student.id}/photo"
+                if bool(student.profile_photo_path)
+                else None
+            ),
         )
         for submission, student in rows
     ]
@@ -101,6 +308,12 @@ def get_thesis_submission_detail(
         student_number=student.student_number,
         full_name=student.full_name,
         study_program=student.study_program,
+        student_id=student.id,
+        profile_photo_url=(
+            f"/api/kaprodi/students/{student.id}/photo"
+            if bool(student.profile_photo_path)
+            else None
+        ),
     )
 
 

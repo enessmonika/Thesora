@@ -1,4 +1,4 @@
-"""Routes autentikasi Thesora."""
+﻿"""Routes autentikasi Thesora."""
 
 from __future__ import annotations
 
@@ -32,6 +32,10 @@ from app.services.auth_service import (
     AuthenticationError,
     authenticate_user,
 )
+from app.services.student_profile_compat import (
+    StudentProfileCompatibilityError,
+    load_student_profile_by_user_id,
+)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 security_logger = get_security_logger()
@@ -40,7 +44,7 @@ security_logger = get_security_logger()
 @router.post("/login", response_model=LoginResponse)
 @limiter.limit(settings.login_rate_limit_per_ip)
 def login(request: Request, response: Response, payload: LoginRequest, db: Session = Depends(get_db)) -> LoginResponse:
-    """Autentikasi mahasiswa (NIM) / kaprodi (email) dan terbitkan JWT."""
+    """Autentikasi mahasiswa (NIM) / kaprodi (NIP) dan terbitkan JWT."""
     client_ip = get_client_ip(request)
     request_id = getattr(request.state, "request_id", None)
     endpoint = f"{request.method} {request.url.path}"
@@ -141,7 +145,7 @@ def change_password(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user_for_password_change),
 ) -> ChangePasswordResponse:
-    """Ganti password pengguna yang terautentikasi dan hapus flag wajib ganti password."""
+    """Ganti password pengguna yang terautentikasi dan hapus flag `must_change_password`."""
     client_ip = get_client_ip(request)
     request_id = getattr(request.state, "request_id", None)
     endpoint = f"{request.method} {request.url.path}"
@@ -261,28 +265,57 @@ def change_password(
 
 
 @router.get("/me", response_model=UserProfileResponse, response_model_exclude_unset=True)
-def me(current_user: User = Depends(get_current_user)) -> UserProfileResponse:
+def me(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> UserProfileResponse:
     """Kembalikan profil pengguna yang sedang terautentikasi.
 
-    Mahasiswa mendapat tambahan `student_number` dan `study_program`.
+    Mahasiswa mendapat identitas akademik melalui compatibility adapter (read-only)
+    agar tetap aman terhadap perbedaan skema DB yang terbukti/terdeteksi.
     Kaprodi hanya mendapat data dasar akun.
     """
     if current_user.role == "mahasiswa":
-        student = current_user.student
+        try:
+            student = load_student_profile_by_user_id(db, current_user.id)
+        except StudentProfileCompatibilityError as exc:
+            log_security_event(
+                get_security_logger(),
+                logging.ERROR,
+                event_type="INTERNAL_ERROR",
+                outcome="error",
+                endpoint=f"{request.method} {request.url.path}",
+                client_ip=get_client_ip(request),
+                request_id=getattr(request.state, "request_id", None),
+                user_id=current_user.id,
+                role=current_user.role,
+                reason_code="student_profile_schema_incompatible",
+                exc_info=(type(exc), exc, exc.__traceback__),
+            )
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Profil mahasiswa belum dapat dimuat karena skema data belum kompatibel.",
+            )
+
         if student is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Profil mahasiswa tidak ditemukan.",
             )
 
-        photo_url = "/api/profile/photo/me" if getattr(student, "profile_photo_path", None) else None
+        photo_url = "/api/profile/photo/me" if student.profile_photo_path else None
         return UserProfileResponse(
             id=current_user.id,
             name=current_user.name,
             role=current_user.role,
             must_change_password=bool(current_user.must_change_password),
             student_number=student.student_number,
+            full_name=student.full_name,
             study_program=student.study_program,
+            faculty=student.faculty,
+            cohort_year=student.cohort_year,
+            date_of_birth=student.date_of_birth,
             profile_photo_url=photo_url,
         )
 
@@ -291,4 +324,7 @@ def me(current_user: User = Depends(get_current_user)) -> UserProfileResponse:
         name=current_user.name,
         role=current_user.role,
         must_change_password=bool(current_user.must_change_password),
+        profile_photo_url=(
+            "/api/kaprodi/profile/photo/me" if current_user.profile_photo_path else None
+        ),
     )

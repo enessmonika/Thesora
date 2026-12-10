@@ -104,12 +104,27 @@ def test_kaprodi_can_access_kaprodi_endpoint(app_client):
     assert resp.status_code == 200
 
 
-def test_must_change_password_blocks_regular_endpoint(app_client):
+def test_must_change_password_does_not_block_regular_endpoint(app_client):
     client, _app, fake_db = app_client
     user = make_user(user_id=1, role="mahasiswa", is_active=True, must_change_password=True)
     fake_db.execute_result = FakeScalarResult(user)
+    profile = type(
+        "S",
+        (),
+        {
+            "student_number": "12345",
+            "full_name": "Test User",
+            "study_program": "TI",
+            "faculty": None,
+            "cohort_year": None,
+            "date_of_birth": None,
+            "profile_photo_path": None,
+        },
+    )()
 
     with patch("app.api.dependencies.decode_access_token", return_value={"sub": "1", "role": "mahasiswa"}):
-        resp = client.get("/api/auth/me", headers=_auth_header())
+        with patch("app.api.routes.auth.load_student_profile_by_user_id", return_value=profile):
+            resp = client.get("/api/auth/me", headers=_auth_header())
 
-    assert resp.status_code == 403
+    assert resp.status_code == 200
+    assert resp.json()["must_change_password"] is True
