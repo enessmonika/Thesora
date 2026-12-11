@@ -54,3 +54,18 @@ export async function importKaprodiLecturers(file) {
   const response = await api.post('/api/kaprodi/lecturers/import-excel', form)
   return response.data
 }
+
+export async function previewSimulationLecturers() {
+  const response = await api.get('/api/kaprodi/lecturers/simulation/preview')
+  return response.data
+}
+
+export async function deleteSimulationLecturers() {
+  const response = await api.delete('/api/kaprodi/lecturers/simulation')
+  return response.data
+}
+
+export async function deleteKaprodiLecturer(id) {
+  const response = await api.delete(`/api/kaprodi/lecturers/${id}`)
+  return response.data
+}

@@ -13,9 +13,8 @@ export async function updateKaprodiProfile({ name, nip, email }) {
 export async function uploadKaprodiProfilePhoto(file) {
   const formData = new FormData()
   formData.append('file', file)
-  const response = await api.post('/api/kaprodi/profile/photo', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  })
+  // Jangan set Content-Type manual; browser/Axios perlu mengatur boundary multipart otomatis.
+  const response = await api.post('/api/kaprodi/profile/photo', formData)
   return response.data
 }
 
@@ -81,6 +80,11 @@ export async function updateKaprodiStudent(studentId, payload) {
 
 export async function resetKaprodiStudentPassword(studentId, payload) {
   const response = await api.post(`/api/kaprodi/students/${studentId}/reset-password`, payload)
+  return response.data
+}
+
+export async function deleteKaprodiStudent(studentId) {
+  const response = await api.delete(`/api/kaprodi/students/${studentId}`)
   return response.data
 }
 

@@ -2,6 +2,11 @@ import axios from 'axios'
 
 const FALLBACK_BASE_URL = 'http://127.0.0.1:8000'
 const TOKEN_STORAGE_KEY = 'thesora.auth.token'
+const PROFILE_STORAGE_KEY = 'thesora.auth.profile'
+export const AUTH_EXPIRED_EVENT = 'thesora:auth-expired'
+export const AUTH_EXPIRED_MESSAGE = 'Sesi login Anda sudah berakhir. Silakan login kembali.'
+
+let authExpiredNotified = false
 
 /**
  * Base URL backend FastAPI, dibaca dari environment variable Vite.
@@ -25,6 +30,7 @@ let authToken = readStoredToken()
 
 export function setAuthToken(token) {
   authToken = typeof token === 'string' && token.trim() ? token : null
+  authExpiredNotified = false
   try {
     if (authToken) sessionStorage.setItem(TOKEN_STORAGE_KEY, authToken)
     else sessionStorage.removeItem(TOKEN_STORAGE_KEY)
@@ -41,6 +47,33 @@ export function clearAuthToken() {
   authToken = null
   try {
     sessionStorage.removeItem(TOKEN_STORAGE_KEY)
+  } catch {
+    // ignore
+  }
+}
+
+export function clearStoredAuth() {
+  clearAuthToken()
+  try {
+    sessionStorage.removeItem(PROFILE_STORAGE_KEY)
+  } catch {
+    // ignore
+  }
+}
+
+function notifyAuthExpired() {
+  if (authExpiredNotified) return
+  // Hanya tangani jika memang ada sesi/token yang dianggap aktif.
+  const hadToken = Boolean(getAuthToken())
+  const hadProfile = (() => {
+    try { return Boolean(sessionStorage.getItem(PROFILE_STORAGE_KEY)) } catch { return false }
+  })()
+  if (!hadToken && !hadProfile) return
+
+  authExpiredNotified = true
+  clearStoredAuth()
+  try {
+    window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT, { detail: { message: AUTH_EXPIRED_MESSAGE } }))
   } catch {
     // ignore
   }
@@ -69,7 +102,21 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(error),
+  (error) => {
+    const status = error?.response?.status
+    const requestUrl = String(error?.config?.url || '')
+    const isAuthRequest = requestUrl.includes('/api/auth/login')
+      || requestUrl.includes('/api/auth/register')
+      || requestUrl.includes('/api/auth/forgot-password')
+
+    // 401 pada request terproteksi = sesi/token tidak valid/kedaluwarsa.
+    // Tidak ada refresh-token di Thesora, jadi bersihkan sesi dan arahkan ke /login.
+    if (status === 401 && !isAuthRequest) {
+      notifyAuthExpired()
+    }
+
+    return Promise.reject(error)
+  },
 )
 
 export default api

@@ -49,6 +49,18 @@ class Settings:
             _get_env("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "900") or "900"
         )
 
+        # Konfigurasi reset password Kaprodi + SMTP (opsional; tidak aktif jika kosong)
+        self.smtp_host: str = _get_env("SMTP_HOST", "") or ""
+        self.smtp_port: int = int(_get_env("SMTP_PORT", "587") or "587")
+        self.smtp_username: str = _get_env("SMTP_USERNAME", "") or ""
+        self.smtp_password: str = _get_env("SMTP_PASSWORD", "") or ""
+        self.smtp_from_email: str = _get_env("SMTP_FROM_EMAIL", "") or ""
+        self.smtp_from_name: str = _get_env("SMTP_FROM_NAME", "Thesora") or "Thesora"
+        self.smtp_use_tls: bool = (_get_env("SMTP_USE_TLS", "true") or "true").lower() in {"1", "true", "yes", "on"}
+        self.smtp_use_ssl: bool = (_get_env("SMTP_USE_SSL", "false") or "false").lower() in {"1", "true", "yes", "on"}
+        self.smtp_timeout_seconds: int = int(_get_env("SMTP_TIMEOUT_SECONDS", "15") or "15")
+        self.public_app_url: str = _get_env("PUBLIC_APP_URL", "http://localhost:3000") or "http://localhost:3000"
+
         # Konfigurasi security logging (JSON Lines, console + rotating file)
         self.log_level: str = _get_env("LOG_LEVEL", "INFO") or "INFO"
         self.log_file_path: str = _get_env("LOG_FILE_PATH", "logs/security.log") or "logs/security.log"

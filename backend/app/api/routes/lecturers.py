@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from fastapi.responses import Response
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+
+from app.models.supervisor_assignment import SupervisorAssignment
 
 from app.api.dependencies import require_kaprodi
 from app.core.database import get_db
@@ -29,9 +32,13 @@ from app.services.lecturer_import_service import (
 )
 from app.services.lecturer_service import (
     LecturerServiceError,
+    SIMULATION_LECTURER_NUMBERS,
     create_lecturer,
+    delete_lecturer,
+    delete_simulation_lecturers,
     get_lecturer_monitoring_summary,
     get_lecturer_or_404,
+    list_simulation_lecturers,
     list_lecturers,
     serialize_lecturer,
     serialize_student_lecturer_option,
@@ -161,6 +168,22 @@ def kaprodi_import_lecturers(
     )
 
 
+
+@router.delete("/api/kaprodi/lecturers/{lecturer_id}")
+def kaprodi_delete_lecturer(
+    lecturer_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> dict:
+    """Hapus satu dosen (Kaprodi-only). Cek relasi, transaksi, rollback."""
+    try:
+        result = delete_lecturer(db, lecturer_id)
+    except LecturerServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal menghapus data dosen.") from None
+    return result
+
 @router.get("/api/kaprodi/lecturers/monitoring/summary")
 def kaprodi_lecturer_monitoring(
     db: Session = Depends(get_db),
@@ -168,6 +191,51 @@ def kaprodi_lecturer_monitoring(
 ):
     return get_lecturer_monitoring_summary(db)
 
+
+
+@router.get("/api/kaprodi/lecturers/simulation/preview")
+def kaprodi_preview_simulation_lecturers(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> dict:
+    """Preview dosen simulasi yang teridentifikasi pasti (read-only)."""
+    items = []
+    for lec in list_simulation_lecturers(db):
+        has_assignments = db.execute(
+            select(func.count()).select_from(SupervisorAssignment).where(
+                (SupervisorAssignment.supervisor_1_id == lec.id) | (SupervisorAssignment.supervisor_2_id == lec.id)
+            )
+        ).scalar_one()
+        items.append({
+            "id": lec.id,
+            "lecturer_number": lec.lecturer_number,
+            "full_name": lec.full_name,
+            "email": lec.email,
+            "has_assignments": int(has_assignments or 0) > 0,
+        })
+    return {
+        "count": len(items),
+        "lecturers": items,
+        "criteria": {
+            "lecturer_numbers": sorted(list(SIMULATION_LECTURER_NUMBERS)),
+            "note": "Hanya dosen yang cocok dengan seluruh marker simulasi yang diketahui (NIP+email+nama). Dosen non-simulasi tidak akan dihapus.",
+        },
+    }
+
+
+@router.delete("/api/kaprodi/lecturers/simulation")
+def kaprodi_delete_simulation_lecturers(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> dict:
+    """Hapus dosen simulasi yang teridentifikasi pasti. Kaprodi only, transaksi atomik."""
+    try:
+        result = delete_simulation_lecturers(db)
+    except LecturerServiceError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal menghapus data dosen simulasi.") from None
+    return result
 
 @router.get("/api/kaprodi/lecturers/{lecturer_id}", response_model=LecturerResponse)
 def kaprodi_get_lecturer(

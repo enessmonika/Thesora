@@ -12,9 +12,14 @@ from sqlalchemy.orm import Session
 from app.api.routes.academic_card_images import router as academic_card_images_router
 from app.api.routes.auth import router as auth_router
 from app.api.routes.kaprodi import router as kaprodi_router
+from app.api.routes.kaprodi_password_reset import router as kaprodi_password_reset_router
 from app.api.routes.kaprodi_profile import router as kaprodi_profile_router
 from app.api.routes.lecturers import router as lecturers_router
 from app.api.routes.mahasiswa_supervisors import router as mahasiswa_supervisors_router
+from app.api.routes.notifications import (
+    kaprodi_notifications_router,
+    mahasiswa_notifications_router,
+)
 from app.api.routes.profile import router as profile_router
 from app.api.routes.thesis_submissions import router as thesis_submissions_router
 from app.core.database import get_db
@@ -131,7 +136,10 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(thesis_submissions_router)
 app.include_router(kaprodi_router)
+app.include_router(kaprodi_password_reset_router)
 app.include_router(kaprodi_profile_router)
+app.include_router(kaprodi_notifications_router)
+app.include_router(mahasiswa_notifications_router)
 app.include_router(lecturers_router)
 app.include_router(mahasiswa_supervisors_router)
 app.include_router(academic_card_images_router)

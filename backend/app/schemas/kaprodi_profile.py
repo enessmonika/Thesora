@@ -18,6 +18,11 @@ class KaprodiProfileUpdate(BaseModel):
     nip: str = Field(min_length=1, max_length=50)
     email: str = Field(min_length=1, max_length=191)
 
+    # Optional Kaprodi profile password change. Blank new_password means no change.
+    current_password: str = ""
+    new_password: str = ""
+    confirm_password: str = ""
+
     @field_validator("name", "nip")
     @classmethod
     def validate_required_text(cls, value: str) -> str:

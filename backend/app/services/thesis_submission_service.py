@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.models.student import Student
 from app.models.thesis_submission import ThesisSubmission
 from app.schemas.thesis_submission import ThesisSubmissionCreate
+from app.services.notification_service import create_event_notification, get_active_kaprodi_user_ids
 from app.services.supervisor_assignment_service import ACTIVE_SUBMISSION_STATUSES
 
 INITIAL_SUBMISSION_STATUS = "menunggu_peninjauan"
@@ -89,6 +90,27 @@ def create_submission(
         )
 
         db.add(submission)
+        db.flush()  # dapatkan submission.id untuk event_key notifikasi
+
+        # Notifikasi otomatis ke Kaprodi aktif (event-driven, idempotent, transaksi sama).
+        kaprodi_user_ids = get_active_kaprodi_user_ids(db)
+        if kaprodi_user_ids:
+            create_event_notification(
+                db,
+                sender_user_id=locked_student.user_id,
+                title="Pengajuan judul skripsi baru",
+                body=(
+                    f"Mahasiswa {locked_student.full_name} (NIM {locked_student.student_number}) "
+                    f"mengajukan judul skripsi:\n"
+                    f"\"{submission.title}\"\n"
+                    f"Waktu pengajuan: {submission.submitted_at.strftime('%d-%m-%Y %H:%M') if submission.submitted_at else 'saat pengajuan diproses'}."
+                ),
+                event_type="submission_created",
+                event_key=f"submission_created:{submission.id}",
+                recipient_user_ids=kaprodi_user_ids,
+                auto_commit=False,
+            )
+
         db.commit()
         db.refresh(submission)
         return submission

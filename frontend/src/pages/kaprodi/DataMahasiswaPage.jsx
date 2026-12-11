@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import PasswordInput from '../../components/common/PasswordInput.jsx'
 import StudentPhoto from '../../components/common/StudentPhoto.jsx'
 import {
   createKaprodiStudent,
+  deleteKaprodiStudent,
   getKaprodiStudent,
   getKaprodiStudentImportTemplate,
   getKaprodiStudents,
   importKaprodiStudents,
   previewKaprodiStudentImport,
-  resetKaprodiStudentPassword,
   updateKaprodiStudent,
 } from '../../services/kaprodiService.js'
 
@@ -49,8 +48,9 @@ function importErrorInfo(error, fallback = 'Gagal memproses file import.') {
 
 function apiMessage(error, fallback = 'Terjadi kesalahan. Silakan coba lagi.') {
   const status = error?.response?.status
-  // Pesan sesi kedaluwarsa dibuat jelas; autentikasi/JWT tidak diubah.
-  if (status === 401) return 'Sesi login Anda sudah berakhir. Silakan login ulang, lalu simpan kembali data mahasiswa.'
+  // 401 ditangani global (api interceptor + AuthContext): sesi dibersihkan dan redirect ke /login.
+  // Jangan tampilkan banner sesi berakhir di halaman ini.
+  if (status === 401) return ''
   if (status === 403) return 'Anda tidak memiliki akses untuk melakukan tindakan ini.'
   if (!error?.response) return 'Server tidak dapat dihubungi. Periksa koneksi dan coba lagi.'
   const detail = error.response?.data?.detail
@@ -138,13 +138,14 @@ export default function DataMahasiswaPage() {
   const [modalError, setModalError] = useState('')
   const [notice, setNotice] = useState('')
   const [search, setSearch] = useState('')
-  const [mode, setMode] = useState(null) // 'add' | 'edit' | 'detail'
+  const [mode, setMode] = useState(null) // 'add' | 'edit' | 'detail' | 'delete'
   const [addTab, setAddTab] = useState('manual') // 'manual' | 'excel'
   const [editingId, setEditingId] = useState(null)
   const [original, setOriginal] = useState(EMPTY_FORM)
   const [draft, setDraft] = useState(EMPTY_FORM)
   const [detail, setDetail] = useState(null)
-  const [resetDraft, setResetDraft] = useState({ new_password: '', confirm_password: '' })
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [deletingId, setDeletingId] = useState(null)
   // Import Excel
   const [importFile, setImportFile] = useState(null)
   const [importPreview, setImportPreview] = useState(null)
@@ -189,9 +190,32 @@ export default function DataMahasiswaPage() {
   }
   function openAdd() { clearMessages(); resetImportState(); setOriginal(EMPTY_FORM); setDraft(EMPTY_FORM); setEditingId(null); setAddTab('manual'); setMode('add') }
   function openEdit(row) { clearMessages(); resetImportState(); const form = normalizeForm(row); setOriginal(form); setDraft(form); setEditingId(row.id); setMode('edit') }
-  function openResetPassword(row) { clearMessages(); resetImportState(); setEditingId(row.id); setResetDraft({ new_password: '', confirm_password: '' }); setMode('reset-password') }
-  function cancelEdit() { setDraft(original); setError(''); setModalError(''); setMode(null); setEditingId(null); setOriginal(EMPTY_FORM); setResetDraft({ new_password: '', confirm_password: '' }); resetImportState() }
-  function close() { setMode(null); setEditingId(null); setOriginal(EMPTY_FORM); setDraft(EMPTY_FORM); setDetail(null); setResetDraft({ new_password: '', confirm_password: '' }); clearMessages(); resetImportState() }
+  function cancelEdit() { setDraft(original); setError(''); setModalError(''); setMode(null); setEditingId(null); setOriginal(EMPTY_FORM); resetImportState() }
+  function close() { setMode(null); setEditingId(null); setOriginal(EMPTY_FORM); setDraft(EMPTY_FORM); setDetail(null); clearMessages(); resetImportState(); setDeleteTarget(null) }
+
+  function openDelete(row) {
+    clearMessages()
+    setDeleteTarget(row)
+    setMode('delete')
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget || deletingId) return
+    const target = deleteTarget
+    setDeletingId(target.id)
+    clearMessages()
+    try {
+      await deleteKaprodiStudent(target.id)
+      await load()
+      setDeleteTarget(null)
+      setMode(null)
+      setNotice(`Mahasiswa "${target.full_name}" (${target.student_number}) berhasil dihapus.`)
+    } catch (err) {
+      setError(apiMessage(err, 'Gagal menghapus data mahasiswa.'))
+    } finally {
+      setDeletingId(null)
+    }
+  }
   function change(name, value) { setDraft((prev) => ({ ...prev, [name]: value })); if (modalError) setModalError('') }
 
   function changeImportFile(event) {
@@ -316,14 +340,6 @@ export default function DataMahasiswaPage() {
     } catch (err) { setModalError(apiMessage(err, 'Gagal menyimpan data mahasiswa.')) } finally { setSaving(false) }
   }
 
-  async function resetPassword(e) {
-    e.preventDefault(); if (saving || !editingId) return
-    if (!resetDraft.new_password) { setModalError('Kata sandi baru wajib diisi.'); return }
-    if (resetDraft.new_password.length < 8) { setModalError('Kata sandi baru minimal 8 karakter.'); return }
-    if (resetDraft.new_password !== resetDraft.confirm_password) { setModalError('Konfirmasi kata sandi harus sama.'); return }
-    setSaving(true); clearMessages()
-    try { await resetKaprodiStudentPassword(editingId, resetDraft); close(); setNotice('Kata sandi awal mahasiswa berhasil diatur ulang. Mahasiswa diminta mengganti kata sandi saat login.') } catch (err) { setModalError(apiMessage(err, 'Gagal mengatur ulang kata sandi.')) } finally { setSaving(false) }
-  }
 
   return (
     <div className="min-w-0 space-y-6 overflow-x-hidden">
@@ -360,7 +376,7 @@ export default function DataMahasiswaPage() {
                         <td className="px-3 py-4 text-brand-700">{valueOrFallback(row.faculty)}</td>
                         <td className="px-3 py-4 text-brand-700">{valueOrFallback(row.study_program)}</td>
                         <td className="px-3 py-4 text-brand-700">{valueOrFallback(row.cohort_year)}</td>
-                        <td className="px-3 py-4"><div className="flex flex-wrap gap-2"><button type="button" onClick={() => openDetail(row)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">Detail</button><button type="button" onClick={() => openEdit(row)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-800 hover:bg-brand-50">Edit</button><button type="button" onClick={() => openResetPassword(row)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-800 hover:bg-brand-50">Reset Password</button></div></td>
+                        <td className="px-3 py-4"><div className="flex flex-wrap gap-2"><button type="button" onClick={() => openDetail(row)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">Detail</button><button type="button" onClick={() => openEdit(row)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-800 hover:bg-brand-50">Edit</button><button type="button" onClick={() => openDelete(row)} disabled={deletingId === row.id} className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60">Hapus</button></div></td>
                       </tr>
                     ))}
                   </tbody>
@@ -369,9 +385,22 @@ export default function DataMahasiswaPage() {
         </div>
       </section>
 
-      {mode === 'reset-password' ? (
-        <ModalShell title="Reset Password Mahasiswa" description="Tetapkan kata sandi baru. Kata sandi lama tidak ditampilkan." onClose={cancelEdit}>
-          <form onSubmit={resetPassword} className="space-y-4">{modalError ? <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert" aria-live="assertive">{modalError}</div> : null}<div className="grid gap-4 sm:grid-cols-2"><label className="block min-w-0"><span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-500">Kata sandi baru *</span><PasswordInput id="reset_new_password" name="new_password" value={resetDraft.new_password} onChange={(e) => setResetDraft((p) => ({ ...p, new_password: e.target.value }))} autoComplete="new-password" required disabled={saving} className="mt-2" inputClassName="w-full rounded-lg border border-brand-200 bg-white px-4 py-3 pr-12 text-sm text-brand-900" /></label><label className="block min-w-0"><span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-500">Konfirmasi kata sandi *</span><PasswordInput id="reset_confirm_password" name="confirm_password" value={resetDraft.confirm_password} onChange={(e) => setResetDraft((p) => ({ ...p, confirm_password: e.target.value }))} autoComplete="new-password" required disabled={saving} className="mt-2" inputClassName="w-full rounded-lg border border-brand-200 bg-white px-4 py-3 pr-12 text-sm text-brand-900" /></label></div><p className="text-xs leading-5 text-brand-500">Minimal 8 karakter. `must_change_password` aktif; password lama tidak diperlukan.</p><div className="flex justify-end gap-2"><button type="button" onClick={cancelEdit} disabled={saving} className="rounded-lg border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700">Batalkan perubahan</button><button type="submit" disabled={saving} className="rounded-lg bg-brand-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{saving ? 'Menyimpan...' : 'Simpan perubahan'}</button></div></form>
+
+      {mode === 'delete' && deleteTarget ? (
+        <ModalShell title="Hapus Mahasiswa" description="Aksi ini akan menghapus data mahasiswa yang dipilih. Tindakan tidak dapat dibatalkan." onClose={() => { if (!deletingId) close() }}>
+          <div className="space-y-4">
+            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-800">
+              <p className="font-semibold">Anda akan menghapus mahasiswa berikut:</p>
+              <p className="mt-2"><span className="text-red-700/80">Nama:</span> <span className="font-semibold text-red-900">{deleteTarget.full_name || '-'}</span></p>
+              <p><span className="text-red-700/80">NIM:</span> <span className="font-semibold text-red-900">{deleteTarget.student_number || '-'}</span></p>
+              <p><span className="text-red-700/80">Program Studi:</span> <span className="font-semibold text-red-900">{deleteTarget.study_program || 'Belum tersedia'}</span></p>
+              <p className="mt-2 text-xs leading-5 text-red-700">Data mahasiswa akan dihapus hanya jika aman. Jika mahasiswa memiliki riwayat pengajuan/penugasan pembimbing/notifikasi/riwayat akademik yang harus dipertahankan, penghapusan akan diblokir dan data tidak berubah.</p>
+            </div>
+            <div className="flex flex-wrap justify-end gap-2">
+              <button type="button" onClick={close} disabled={Boolean(deletingId)} className="rounded-lg border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Batal</button>
+              <button type="button" onClick={confirmDelete} disabled={Boolean(deletingId)} className="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-60">{deletingId ? 'Menghapus...' : 'Hapus Mahasiswa'}</button>
+            </div>
+          </div>
         </ModalShell>
       ) : null}
 

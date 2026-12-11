@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-from sqlalchemy import bindparam, select, text
+from sqlalchemy import bindparam, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
+from app.models.academic_card_image import AcademicCardImage
+from app.models.notification import Notification
+from app.models.notification_recipient import NotificationRecipient
 from app.models.student import Student
 from app.models.supervisor_assignment import SupervisorAssignment
 from app.models.thesis_submission import ThesisSubmission
@@ -299,3 +302,108 @@ def update_kaprodi_student(db: Session, student_id: int, payload: KaprodiStudent
         db.rollback(); raise KaprodiStudentError("NIM, email, atau data mahasiswa sudah digunakan.", status_code=409) from exc
     except Exception:
         db.rollback(); raise
+
+
+from pathlib import Path
+
+
+def _safe_remove_profile_photo(photo_path: str | None) -> None:
+    if not photo_path:
+        return
+    try:
+        # Path disimpan relatif (mis. storage/profile_photos/..). Hapus hanya di dalam storage.
+        base = Path(__file__).resolve().parents[2]  # backend/
+        candidate = (base / photo_path).resolve()
+        storage_root = (base / 'storage' / 'profile_photos').resolve()
+        if storage_root in candidate.parents and candidate.is_file():
+            candidate.unlink()
+    except Exception:
+        # Jangan gagalkan response utama jika cleanup file gagal; data DB sudah diputuskan aman.
+        pass
+
+
+def delete_kaprodi_student(db: Session, student_id: int) -> dict:
+    """Hapus satu mahasiswa berdasarkan ID hanya jika aman (tanpa riwayat akademik/relasi penting).
+
+    - Tidak menghapus jika ada thesis_submissions (riwayat pengajuan/akademik).
+    - Tidak menghapus jika user punya notification_recipients / notifications terkirim / academic_card_images.
+    - Tidak menyentuh data mahasiswa lain / Kaprodi / dosen.
+    - Transaksi + rollback.
+    """
+    student = db.execute(select(Student).where(Student.id == student_id).with_for_update()).scalar_one_or_none()
+    if student is None:
+        raise KaprodiStudentError("Mahasiswa tidak ditemukan.", status_code=404)
+
+    user = db.execute(select(User).where(User.id == student.user_id).with_for_update()).scalar_one_or_none()
+    if user is None:
+        raise KaprodiStudentError("Akun mahasiswa tidak ditemukan.", status_code=409)
+    if user.role != "mahasiswa":
+        raise KaprodiStudentError("Akun terkait bukan mahasiswa. Penghapusan dibatalkan.", status_code=409)
+
+    # Cek relasi akademik / riwayat yang harus dipertahankan.
+    submission_count = db.execute(
+        select(func.count()).select_from(ThesisSubmission).where(ThesisSubmission.student_id == student.id)
+    ).scalar_one()
+    if int(submission_count or 0) > 0:
+        raise KaprodiStudentError(
+            "Mahasiswa tidak dapat dihapus karena memiliki riwayat pengajuan tugas akhir. Data akademik harus dipertahankan.",
+            status_code=409,
+        )
+
+    # Cek FK lain ke user yang akan menghalangi delete fisik atau menandakan riwayat.
+    recipient_count = db.execute(
+        select(func.count()).select_from(NotificationRecipient).where(NotificationRecipient.recipient_user_id == user.id)
+    ).scalar_one()
+    if int(recipient_count or 0) > 0:
+        raise KaprodiStudentError(
+            "Mahasiswa tidak dapat dihapus karena memiliki riwayat notifikasi terkait akun. Data tidak dihapus.",
+            status_code=409,
+        )
+
+    sent_notification_count = db.execute(
+        select(func.count()).select_from(Notification).where(Notification.sender_user_id == user.id)
+    ).scalar_one()
+    if int(sent_notification_count or 0) > 0:
+        raise KaprodiStudentError(
+            "Mahasiswa tidak dapat dihapus karena akun memiliki riwayat notifikasi. Data tidak dihapus.",
+            status_code=409,
+        )
+
+    card_count = db.execute(
+        select(func.count()).select_from(AcademicCardImage).where(AcademicCardImage.uploaded_by == user.id)
+    ).scalar_one()
+    if int(card_count or 0) > 0:
+        raise KaprodiStudentError(
+            "Mahasiswa tidak dapat dihapus karena memiliki data kartu akademik terkait akun. Data tidak dihapus.",
+            status_code=409,
+        )
+
+    payload = {
+        "id": int(student.id),
+        "user_id": int(user.id),
+        "student_number": student.student_number,
+        "full_name": student.full_name,
+    }
+    photo_path = getattr(student, "profile_photo_path", None)
+
+    try:
+        # Hapus student dulu (FK students.user_id -> users RESTRICT).
+        db.delete(student)
+        db.flush()
+        db.delete(user)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise KaprodiStudentError(
+            "Mahasiswa tidak dapat dihapus karena masih terhubung dengan data lain. Data tidak dihapus.",
+            status_code=409,
+        )
+    except KaprodiStudentError:
+        db.rollback()
+        raise
+    except Exception:
+        db.rollback()
+        raise
+
+    _safe_remove_profile_photo(photo_path)
+    return payload

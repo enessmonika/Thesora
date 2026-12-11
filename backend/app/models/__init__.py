@@ -7,6 +7,8 @@ from app.models.academic_card_image import AcademicCardImage
 from app.models.base import Base
 from app.models.lecturer import Lecturer
 from app.models.lecturer_quota import LecturerQuota
+from app.models.notification import Notification
+from app.models.notification_recipient import NotificationRecipient
 from app.models.student import Student
 from app.models.supervisor_assignment import SupervisorAssignment
 from app.models.thesis_submission import ThesisSubmission
@@ -21,4 +23,6 @@ __all__ = [
     "ThesisSubmission",
     "SupervisorAssignment",
     "AcademicCardImage",
+    "Notification",
+    "NotificationRecipient",
 ]

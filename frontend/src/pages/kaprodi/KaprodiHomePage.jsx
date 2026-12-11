@@ -4,7 +4,7 @@ import StudentPhoto from '../../components/common/StudentPhoto.jsx'
 import { CalendarIcon } from '../../components/common/icons.jsx'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import { fetchKaprodiProfilePhotoBlob, getKaprodiProfile, getKaprodiSubmissions } from '../../services/kaprodiService.js'
-import { getAcademicCardImages, uploadAcademicCardImage } from '../../services/academicCardImageService.js'
+import { getAcademicCardImages } from '../../services/academicCardImageService.js'
 import { API_BASE_URL } from '../../services/api.js'
 
 const STATUS_LABELS = {
@@ -94,9 +94,6 @@ export default function KaprodiHomePage() {
   const [cardImages, setCardImages] = useState({})
   const [cardLoading, setCardLoading] = useState(true)
   const [cardError, setCardError] = useState('')
-  const [cardDrafts, setCardDrafts] = useState({}) // {key: {file, preview, name}}
-  const [cardSaving, setCardSaving] = useState({})
-  const [cardNotice, setCardNotice] = useState({})
 
   const cardDefs = [
     { key: 'submission', title: 'Pengajuan Judul', defaultImage: '/images/submission-illustration.jpg' },
@@ -126,42 +123,7 @@ export default function KaprodiHomePage() {
       setCardLoading(false)
     }
   }
-  function onPickCardFile(key, file) {
-    if (!file) return
-    const allowed = ['image/jpeg', 'image/png', 'image/webp']
-    if (!allowed.includes(file.type)) { setCardNotice((p) => ({ ...p, [key]: { type: 'error', text: 'Format tidak didukung. Gunakan JPG, PNG, atau WebP.' } })); return }
-    if (file.size > 2 * 1024 * 1024) { setCardNotice((p) => ({ ...p, [key]: { type: 'error', text: 'Ukuran file melebihi 2 MB.' } })); return }
-    const reader = new FileReader()
-    reader.onload = () => {
-      setCardDrafts((p) => ({ ...p, [key]: { file, preview: String(reader.result || ''), name: file.name } }))
-      setCardNotice((p) => ({ ...p, [key]: { type: 'info', text: 'Preview siap. Klik Simpan untuk mengganti gambar.' } }))
-    }
-    reader.readAsDataURL(file)
-  }
-  function cancelCardDraft(key) {
-    setCardDrafts((p) => { const n = { ...p }; delete n[key]; return n })
-    setCardNotice((p) => { const n = { ...p }; delete n[key]; return n })
-  }
-  async function saveCardImage(key) {
-    const draft = cardDrafts[key]
-    if (!draft?.file) return
-    setCardSaving((p) => ({ ...p, [key]: true }))
-    setCardNotice((p) => ({ ...p, [key]: { type: 'info', text: 'Mengunggah gambar...' } }))
-    try {
-      const saved = await uploadAcademicCardImage(key, draft.file)
-      setCardImages((p) => ({ ...p, [key]: saved }))
-      setCardDrafts((p) => { const n = { ...p }; delete n[key]; return n })
-      setCardNotice((p) => ({ ...p, [key]: { type: 'success', text: 'Gambar berhasil disimpan.' } }))
-    } catch (err) {
-      const status = err?.response?.status
-      const detail = err?.response?.data?.detail
-      if (status === 401) { logout(); navigate('/login', { replace: true, state: { message: 'Sesi Anda berakhir. Silakan login kembali.' } }); return }
-      if (status === 403) { setCardNotice((p) => ({ ...p, [key]: { type: 'error', text: 'Akses ditolak. Hanya Kaprodi yang dapat mengganti gambar kartu.' } })); return }
-      setCardNotice((p) => ({ ...p, [key]: { type: 'error', text: (typeof detail === 'string' && detail) ? detail : 'Gagal menyimpan gambar. Coba lagi.' } }))
-    } finally {
-      setCardSaving((p) => ({ ...p, [key]: false }))
-    }
-  }
+
 
   // Identitas Kaprodi dari profil Kaprodi existing; tidak mengubah data profil.
   useEffect(() => {
@@ -282,11 +244,10 @@ export default function KaprodiHomePage() {
             </div>
 
             <div className="min-w-0 self-start py-0.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Kaprodi</p>
-              <div className="mt-2 grid max-w-3xl grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+              <div className="grid max-w-3xl grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                 <ProfileField label="Nama" value={user?.fullName || user?.name} strong />
                 <ProfileField label="Email" value={user?.email || kaprodiEmail} />
-                <ProfileField label="Peran" value="Ketua Program Studi" />
+                <ProfileField label="Peran" value="Kaprodi" />
               </div>
             </div>
           </div>
@@ -368,52 +329,30 @@ export default function KaprodiHomePage() {
         </div>
       </section>
 
-      {/* Fungsi khusus Kaprodi: pengelolaan gambar kartu Ringkasan Akademik mahasiswa. */}
+      {/* Gambar ilustrasi kartu Ringkasan Akademik (tampilan). */}
       <section className="min-w-0 rounded-2xl border border-brand-100 bg-white shadow-soft">
-        <div className="flex flex-col gap-2 border-b border-brand-100 px-5 py-4 sm:flex-row sm:items-end sm:justify-between sm:px-6">
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-brand-900">Gambar Ringkasan Akademik</h3>
-            <p className="mt-1 text-xs leading-5 text-brand-500">Kaprodi dapat mengganti gambar ilustrasi pada 4 kartu Ringkasan Akademik. Mahasiswa hanya dapat melihat gambar.</p>
-          </div>
+        <div className="border-b border-brand-100 px-5 py-4 sm:px-6">
+          <h3 className="font-serif text-lg font-semibold text-brand-900">Gambar Ringkasan Akademik</h3>
         </div>
         <div className="px-5 py-5 sm:px-6">
           {cardError ? <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800" role="alert">{cardError}</div> : null}
           <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {cardDefs.map((card) => {
-              const draft = cardDrafts[card.key]
-              const notice = cardNotice[card.key]
-              const saving = !!cardSaving[card.key]
-              const previewSrc = draft?.preview || cardSrc(card.key)
-              return (
-                <div key={card.key} className="min-w-0 overflow-hidden rounded-xl border border-brand-100 bg-white">
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-brand-100">
-                    <img
-                      src={previewSrc}
-                      alt={card.title}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                      onError={(e) => applyImageFallback(e, card.defaultImage)}
-                    />
-                  </div>
-                  <div className="space-y-3 p-4">
-                    <div>
-                      <p className="text-sm font-semibold text-brand-900">{card.title}</p>
-                      <p className="mt-1 text-xs text-brand-500">{cardImages[card.key] ? 'Gambar tersimpan di server.' : 'Menggunakan gambar default lokal.'}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <label className="inline-flex cursor-pointer items-center rounded-lg border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50">
-                        Ganti Gambar
-                        <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value=''; onPickCardFile(card.key, f); }} />
-                      </label>
-                      <button type="button" onClick={() => saveCardImage(card.key)} disabled={!draft || saving} className="inline-flex items-center rounded-lg border border-brand-900 bg-brand-900 px-3 py-2 text-xs font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50">{saving ? 'Menyimpan...' : 'Simpan'}</button>
-                      <button type="button" onClick={() => cancelCardDraft(card.key)} disabled={!draft || saving} className="inline-flex items-center rounded-lg border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50">Batal</button>
-                    </div>
-                    {draft?.name ? <p className="text-[11px] text-brand-500 break-words">File: {draft.name}</p> : null}
-                    {notice ? <p className={notice.type === 'error' ? 'text-[11px] leading-5 text-red-700' : notice.type === 'success' ? 'text-[11px] leading-5 text-emerald-700' : 'text-[11px] leading-5 text-brand-600'}>{notice.text}</p> : null}
-                  </div>
+            {cardDefs.map((card) => (
+              <div key={card.key} className="min-w-0 overflow-hidden rounded-xl border border-brand-100 bg-white">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-brand-100">
+                  <img
+                    src={cardSrc(card.key)}
+                    alt={card.title}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    onError={(e) => applyImageFallback(e, card.defaultImage)}
+                  />
                 </div>
-              )
-            })}
+                <div className="p-4">
+                  <p className="text-sm font-semibold text-brand-900">{card.title}</p>
+                </div>
+              </div>
+            ))}
           </div>
           {cardLoading ? <p className="mt-4 text-xs text-brand-500">Memuat metadata gambar...</p> : null}
         </div>

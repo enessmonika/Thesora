@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import PasswordInput from '../../components/common/PasswordInput.jsx'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 
@@ -188,6 +188,11 @@ export default function LoginPage() {
                 leftIcon={<LockIcon className="size-5" />}
                 inputClassName="w-full rounded-xl border border-white/30 bg-[#FEFEFE]/92 py-3 pr-12 text-sm text-[#282829] placeholder:text-brand-400 shadow-[inset_0_1px_2px_rgba(40,40,41,0.04)] transition-colors focus:border-[#D4BE93] focus:bg-[#FEFEFE]"
               />
+              <div className="mt-2 text-right">
+                <Link to="/forgot-password" className="text-xs font-semibold text-[#F1F1F2]/85 hover:text-[#D4BE93]">
+                  Lupa Password?
+                </Link>
+              </div>
             </div>
 
             <button

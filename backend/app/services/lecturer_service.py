@@ -246,3 +246,167 @@ def get_lecturer_monitoring_summary(db: Session) -> dict:
         "submissions_rejected": int(rejected or 0),
         "assignments_total": int(total_assignments or 0),
     }
+
+# --- Hapus data dosen simulasi (aman, terbatas) ---------------------------
+# Kriteria ketat: hanya baris yang cocok dengan SEMUA marker simulasi yang diketahui.
+SIMULATION_LECTURER_NUMBERS = {"DSN2026001", "DSN2026002", "DSN2026003"}
+SIMULATION_LECTURER_EMAILS = {"dosen.a@thesora.local", "dosen.b@thesora.local", "dosen.c@thesora.local"}
+SIMULATION_LECTURER_NAMES = {"Dosen Simulasi A", "Dosen Simulasi B", "Dosen Simulasi C"}
+
+
+def _is_simulation_lecturer(lecturer: Lecturer) -> bool:
+    return (
+        (lecturer.lecturer_number or "") in SIMULATION_LECTURER_NUMBERS
+        and (lecturer.email or "") in SIMULATION_LECTURER_EMAILS
+        and (lecturer.full_name or "") in SIMULATION_LECTURER_NAMES
+    )
+
+
+def list_simulation_lecturers(db: Session) -> list[Lecturer]:
+    stmt = (
+        select(Lecturer)
+        .options(selectinload(Lecturer.quota))
+        .where(Lecturer.lecturer_number.in_(SIMULATION_LECTURER_NUMBERS))
+        .order_by(Lecturer.id.asc())
+    )
+    candidates = list(db.execute(stmt).scalars().all())
+    return [lec for lec in candidates if _is_simulation_lecturer(lec)]
+
+
+def delete_simulation_lecturers(db: Session) -> dict:
+    """Hapus hanya dosen simulasi yang teridentifikasi pasti dan aman.
+
+    - Hanya Kaprodi (dibatasi di route).
+    - Tidak menghapus dosen non-simulasi.
+    - Menolak jika ada supervisor_assignments terkait (riwayat/aktif).
+    - Menghapus lecturer_quotas milik dosen simulasi tersebut, lalu lecturers.
+    - Satu transaksi; rollback penuh bila gagal.
+    """
+    try:
+        candidates = list_simulation_lecturers(db)
+        if not candidates:
+            return {"deleted_lecturers": 0, "deleted_quotas": 0, "lecturers": []}
+
+        ids = [int(lec.id) for lec in candidates]
+
+        # Safety: pastikan tidak ada assignment terkait dosen simulasi.
+        assignment_count = db.execute(
+            select(func.count())
+            .select_from(SupervisorAssignment)
+            .where(
+                (SupervisorAssignment.supervisor_1_id.in_(ids))
+                | (SupervisorAssignment.supervisor_2_id.in_(ids))
+            )
+        ).scalar_one()
+        if int(assignment_count or 0) > 0:
+            raise LecturerServiceError(
+                "Penghapusan dibatalkan: data dosen simulasi memiliki riwayat penugasan pembimbing.",
+                status_code=409,
+            )
+
+        # Hapus quota milik dosen simulasi saja (FK lecturer_quotas -> lecturers RESTRICT).
+        quotas = list(
+            db.execute(select(LecturerQuota).where(LecturerQuota.lecturer_id.in_(ids))).scalars().all()
+        )
+        deleted_quota_count = len(quotas)
+        for q in quotas:
+            # Guard: quota harus milik kandidat simulasi.
+            if int(q.lecturer_id) not in ids:
+                raise LecturerServiceError("Penghapusan dibatalkan: target kuota tidak valid.", status_code=409)
+            db.delete(q)
+        db.flush()
+
+        deleted = []
+        for lec in candidates:
+            # Re-check identity guard before delete.
+            if not _is_simulation_lecturer(lec):
+                raise LecturerServiceError(
+                    "Penghapusan dibatalkan: terdeteksi data non-simulasi pada target.",
+                    status_code=409,
+                )
+            deleted.append({
+                "id": int(lec.id),
+                "lecturer_number": lec.lecturer_number,
+                "full_name": lec.full_name,
+                "email": lec.email,
+            })
+            db.delete(lec)
+
+        db.commit()
+        return {
+            "deleted_lecturers": len(deleted),
+            "deleted_quotas": deleted_quota_count,
+            "lecturers": deleted,
+        }
+    except LecturerServiceError:
+        db.rollback()
+        raise
+    except Exception:
+        db.rollback()
+        raise
+def delete_lecturer(db: Session, lecturer_id: int) -> dict:
+    """Hapus satu dosen berdasarkan ID. Aman: cek relasi, transaksi, rollback."""
+    lecturer = get_lecturer_or_404(db, lecturer_id)
+    lid = int(lecturer.id)
+
+    assignment_count = db.execute(
+        select(func.count()).select_from(SupervisorAssignment).where(
+            (SupervisorAssignment.supervisor_1_id == lid) | (SupervisorAssignment.supervisor_2_id == lid)
+        )
+    ).scalar_one()
+    if int(assignment_count or 0) > 0:
+        raise LecturerServiceError(
+            "Dosen tidak dapat dihapus karena masih memiliki riwayat/penugasan pembimbing.",
+            status_code=409,
+        )
+
+    quota = db.execute(select(LecturerQuota).where(LecturerQuota.lecturer_id == lid)).scalar_one_or_none()
+    if quota is not None and int(quota.used_quota or 0) > 0:
+        raise LecturerServiceError(
+            "Dosen tidak dapat dihapus karena kuota bimbingan sudah terpakai. Periksa penugasan pembimbing terlebih dahulu.",
+            status_code=409,
+        )
+
+    try:
+        deleted_quota = False
+        if quota is not None:
+            # Pastikan quota milik dosen yang sama.
+            if int(quota.lecturer_id) != lid:
+                raise LecturerServiceError("Kuota dosen tidak valid untuk penghapusan ini.", status_code=409)
+            db.delete(quota)
+            deleted_quota = True
+            db.flush()
+
+        # Re-check assignment tepat sebelum delete (guard race sederhana dalam transaksi).
+        assignment_count2 = db.execute(
+            select(func.count()).select_from(SupervisorAssignment).where(
+                (SupervisorAssignment.supervisor_1_id == lid) | (SupervisorAssignment.supervisor_2_id == lid)
+            )
+        ).scalar_one()
+        if int(assignment_count2 or 0) > 0:
+            raise LecturerServiceError(
+                "Dosen tidak dapat dihapus karena masih memiliki riwayat/penugasan pembimbing.",
+                status_code=409,
+            )
+
+        payload = {
+            "id": lid,
+            "lecturer_number": lecturer.lecturer_number,
+            "full_name": lecturer.full_name,
+            "deleted_quota": deleted_quota,
+        }
+        db.delete(lecturer)
+        db.commit()
+        return payload
+    except LecturerServiceError:
+        db.rollback()
+        raise
+    except IntegrityError:
+        db.rollback()
+        raise LecturerServiceError(
+            "Dosen tidak dapat dihapus karena masih terhubung dengan data lain.",
+            status_code=409,
+        )
+    except Exception:
+        db.rollback()
+        raise

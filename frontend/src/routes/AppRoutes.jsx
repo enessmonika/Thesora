@@ -9,6 +9,7 @@ import PanduanPage from '../pages/PanduanPage.jsx'
 import KontakPage from '../pages/KontakPage.jsx'
 import LoginPage from '../pages/auth/LoginPage.jsx'
 import ChangePasswordPage from '../pages/auth/ChangePasswordPage.jsx'
+import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage.jsx'
 import MahasiswaHomePage from '../pages/mahasiswa/MahasiswaHomePage.jsx'
 import AjukanJudulPage from '../pages/mahasiswa/AjukanJudulPage.jsx'
 import TugasAkhirPage from '../pages/mahasiswa/TugasAkhirPage.jsx'
@@ -19,12 +20,12 @@ import KaprodiHomePage from '../pages/kaprodi/KaprodiHomePage.jsx'
 import DataMahasiswaPage from '../pages/kaprodi/DataMahasiswaPage.jsx'
 import DataDosenPage from '../pages/kaprodi/DataDosenPage.jsx'
 import PeninjauanPengajuanPage from '../pages/kaprodi/PeninjauanPengajuanPage.jsx'
-import PenetapanDosenPembimbingPage from '../pages/kaprodi/PenetapanDosenPembimbingPage.jsx'
-import KuotaBimbinganPage from '../pages/kaprodi/KuotaBimbinganPage.jsx'
+import PemberitahuanKaprodiPage from '../pages/kaprodi/PemberitahuanKaprodiPage.jsx'
 import ProfilKaprodiPage from '../pages/kaprodi/ProfilKaprodiPage.jsx'
+import PemberitahuanMahasiswaPage from '../pages/mahasiswa/PemberitahuanMahasiswaPage.jsx'
 import DashboardPlaceholderPage from '../pages/dashboard/DashboardPlaceholderPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
-import { BookIcon, CapIcon, ChartIcon, CheckIcon, DocIcon, HomeIcon, UsersIcon } from '../components/common/icons.jsx'
+import { BellIcon, BookIcon, CapIcon, ChartIcon, DocIcon, HomeIcon, UsersIcon } from '../components/common/icons.jsx'
 
 function ProtectedRoute({ allowedRole, children }) {
   const { isAuthenticated, user, isInitializing } = useAuth()
@@ -61,8 +62,7 @@ const kaprodiItems = [
   { to: '/kaprodi/mahasiswa', label: 'Data Mahasiswa', icon: UsersIcon },
   { to: '/kaprodi/dosen', label: 'Data Dosen', icon: CapIcon },
   { to: '/kaprodi/pengajuan', label: 'Peninjauan Pengajuan', icon: DocIcon },
-  { to: '/kaprodi/penetapan', label: 'Penetapan Dosen Pembimbing', icon: CheckIcon },
-  { to: '/kaprodi/kuota', label: 'Kuota Bimbingan', icon: ChartIcon },
+  { to: '/kaprodi/pemberitahuan', label: 'Pemberitahuan', icon: BellIcon },
 ]
 
 export default function AppRoutes() {
@@ -76,6 +76,7 @@ export default function AppRoutes() {
 
       <Route element={<MainLayout />}>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/change-password" element={<ChangePasswordPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
@@ -98,9 +99,10 @@ export default function AppRoutes() {
         <Route path="mahasiswa" element={<DataMahasiswaPage />} />
         <Route path="dosen" element={<DataDosenPage />} />
         <Route path="pengajuan" element={<PeninjauanPengajuanPage />} />
-        <Route path="penetapan" element={<PenetapanDosenPembimbingPage />} />
-        <Route path="kuota" element={<KuotaBimbinganPage />} />
+        <Route path="pemberitahuan" element={<PemberitahuanKaprodiPage />} />
         <Route path="profil" element={<ProfilKaprodiPage />} />
+        <Route path="pengaturan" element={<Navigate to="/kaprodi/profil" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       <Route
@@ -122,7 +124,9 @@ export default function AppRoutes() {
         <Route path="tugas-akhir" element={<TugasAkhirPage />} />
         <Route path="pembimbing" element={<DosenPembimbingPage />} />
         <Route path="progres" element={<ProgresBimbinganPage />} />
+        <Route path="pemberitahuan" element={<PemberitahuanMahasiswaPage />} />
         <Route path="profil" element={<ProfilMahasiswaPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )

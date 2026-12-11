@@ -1,0 +1,75 @@
+[33mcommit 68d21e9a1303ff8da25ce27d44ae7e006c102ef2[m
+Author: momon211 <festivalramadhan96@gmail.com>
+Date:   Thu Dec 10 22:57:47 2026 +0800
+
+    feat: update Thesora student and lecturer management
+
+ .gitignore                                         |  22 [32m+[m
+ backend/app/api/dependencies.py                    |  13 [32m+[m[31m-[m
+ backend/app/api/routes/auth.py                     |  50 [32m+[m[31m-[m
+ backend/app/api/routes/kaprodi.py                  | 215 [32m++++++[m[31m-[m
+ backend/app/api/routes/kaprodi_profile.py          | 172 [32m++++++[m
+ backend/app/api/routes/lecturers.py                | 182 [32m++++++[m
+ backend/app/api/routes/mahasiswa_supervisors.py    | 139 [32m+++++[m
+ backend/app/api/routes/profile.py                  |   5 [32m+[m[31m-[m
+ backend/app/cli/__init__.py                        |   5 [32m+[m
+ backend/app/cli/create_dev_accounts.py             | 185 [32m++++++[m
+ backend/app/models/lecturer.py                     |   2 [32m+[m
+ backend/app/models/student.py                      |   8 [32m+[m[31m-[m
+ backend/app/models/user.py                         |   2 [32m+[m
+ backend/app/schemas/auth.py                        |   8 [32m+[m[31m-[m
+ backend/app/schemas/kaprodi_profile.py             |  45 [32m++[m
+ backend/app/schemas/kaprodi_student.py             | 151 [32m+++++[m
+ backend/app/schemas/lecturer.py                    | 161 [32m+++++[m
+ backend/app/schemas/supervisor_assignment.py       |  11 [32m+[m
+ backend/app/schemas/thesis_submission.py           |   2 [32m+[m
+ backend/app/services/auth_service.py               |  56 [32m+[m[31m-[m
+ .../app/services/dev_account_bootstrap_service.py  | 307 [32m++++++++++[m
+ backend/app/services/kaprodi_student_service.py    | 301 [32m++++++++++[m
+ backend/app/services/lecturer_import_service.py    | 480 [32m+++++++++++++++[m
+ backend/app/services/lecturer_service.py           | 248 [32m++++++++[m
+ backend/app/services/student_import_service.py     | 558 [32m+++++++++++++++++[m
+ backend/app/services/student_profile_compat.py     | 253 [32m++++++++[m
+ backend/main.py                                    |   6 [32m+[m
+ ...0261209_add_student_faculty_and_cohort_year.sql |  35 [32m++[m
+ .../20261209_add_user_nip_for_kaprodi_login.sql    |   7 [32m+[m
+ ...1210_add_lecturer_faculty_and_study_program.sql |  35 [32m++[m
+ .../20261210_add_user_profile_photo_path.sql       |  23 [32m+[m
+ backend/requirements.txt                           |   2 [32m+[m
+ backend/tests/conftest.py                          |  10 [32m+[m
+ backend/tests/integration/test_auth.py             |  12 [32m+[m[31m-[m
+ backend/tests/integration/test_authorization.py    |  21 [32m+[m[31m-[m
+ backend/tests/integration/test_kaprodi_profile.py  | 227 [32m+++++++[m
+ backend/tests/unit/test_auth_service_login.py      |  96 [32m+++[m
+ .../unit/test_dev_account_bootstrap_service.py     | 363 [32m++++++++++++[m
+ backend/tests/unit/test_lecturer_import_service.py | 219 [32m+++++++[m
+ backend/tests/unit/test_student_import_service.py  | 365 [32m++++++++++++[m
+ backend/tests/unit/test_student_profile_compat.py  | 216 [32m+++++++[m
+ frontend/src/components/common/StudentPhoto.jsx    |  51 [32m++[m
+ .../src/components/dashboard/DashboardSidebar.jsx  | 124 [32m+++[m[31m-[m
+ frontend/src/contexts/AuthContext.jsx              |  22 [32m+[m[31m-[m
+ frontend/src/layouts/DashboardLayout.jsx           |   6 [32m+[m[31m-[m
+ frontend/src/pages/auth/ChangePasswordPage.jsx     |   2 [32m+[m[31m-[m
+ frontend/src/pages/auth/LoginPage.jsx              |   1 [31m-[m
+ frontend/src/pages/kaprodi/DataDosenPage.jsx       | 376 [32m++++++++++++[m
+ frontend/src/pages/kaprodi/DataMahasiswaPage.jsx   | 564 [32m++++++++++++++++++[m
+ frontend/src/pages/kaprodi/KaprodiHomePage.jsx     | 302 [32m++++++[m[31m----[m
+ frontend/src/pages/kaprodi/KuotaBimbinganPage.jsx  |  50 [32m++[m
+ .../pages/kaprodi/PenetapanDosenPembimbingPage.jsx |  61 [32m++[m
+ .../src/pages/kaprodi/PeninjauanPengajuanPage.jsx  |  55 [32m++[m
+ frontend/src/pages/kaprodi/ProfilKaprodiPage.jsx   | 657 [32m+++++++++++++++++++++[m
+ .../src/pages/mahasiswa/DosenPembimbingPage.jsx    | 182 [32m++++++[m
+ frontend/src/pages/mahasiswa/MahasiswaHomePage.jsx | 555 [32m+++++++++[m[31m--------[m
+ .../src/pages/mahasiswa/ProfilMahasiswaPage.jsx    | 654 [32m++++++++++++++++++++[m
+ .../src/pages/mahasiswa/ProgresBimbinganPage.jsx   | 113 [32m++++[m
+ frontend/src/routes/AppRoutes.jsx                  |  63 [32m+[m[31m-[m
+ frontend/src/services/kaprodiService.js            |  94 [32m+++[m
+ frontend/src/services/lecturerService.js           |  56 [32m++[m
+ frontend/src/services/profileService.js            |   4 [32m+[m[31m-[m
+ .../dashboard-redesign/kaprodi-after-1440.png      | Bin [31m0[m -> [32m502030[m bytes
+ .../dashboard-redesign/kaprodi-after-390.png       | Bin [31m0[m -> [32m419385[m bytes
+ .../dashboard-redesign/kaprodi-before-1440.png     | Bin [31m0[m -> [32m567296[m bytes
+ .../dashboard-redesign/kaprodi-before-390.png      | Bin [31m0[m -> [32m485753[m bytes
+ .../dashboard-redesign/mahasiswa-after-1440.png    | Bin [31m0[m -> [32m549870[m bytes
+ .../dashboard-redesign/mahasiswa-after-390.png     | Bin [31m0[m -> [32m523891[m bytes
+ 68 files changed, 8711 insertions(+), 499 deletions(-)

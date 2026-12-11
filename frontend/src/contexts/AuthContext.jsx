@@ -1,5 +1,5 @@
 ﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { clearAuthToken, getAuthToken, setAuthToken } from '../services/api.js'
+import { AUTH_EXPIRED_EVENT, clearAuthToken, clearStoredAuth, getAuthToken, setAuthToken } from '../services/api.js'
 import * as authService from '../services/authService.js'
 
 const AuthContext = createContext(null)
@@ -80,8 +80,7 @@ export function AuthProvider({ children }) {
   const [profilePhotoVersion, setProfilePhotoVersion] = useState(0)
 
   const logout = useCallback(() => {
-    clearAuthToken()
-    clearStoredProfile()
+    clearStoredAuth()
     setToken(null)
     setUser(null)
   }, [])
@@ -92,6 +91,16 @@ export function AuthProvider({ children }) {
     setToken(nextToken)
     setUser(normalized)
     writeStoredProfile(normalized)
+  }, [])
+
+  useEffect(() => {
+    function handleAuthExpired() {
+      // Sesi kedaluwarsa/invalid: bersihkan state agar ProtectedRoute redirect ke /login.
+      setToken(null)
+      setUser(null)
+    }
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired)
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired)
   }, [])
 
   useEffect(() => {

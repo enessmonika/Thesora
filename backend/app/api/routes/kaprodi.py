@@ -38,6 +38,7 @@ from app.schemas.thesis_submission import (
 from app.services.kaprodi_student_service import (
     KaprodiStudentError,
     create_kaprodi_student,
+    delete_kaprodi_student,
     get_kaprodi_student_or_404,
     list_kaprodi_students,
     reset_kaprodi_student_password,
@@ -56,6 +57,7 @@ from app.services.supervisor_assignment_service import (
     SupervisorAssignmentError,
     assign_supervisors,
 )
+from app.services.notification_service import create_event_notification
 
 router = APIRouter(prefix="/api/kaprodi", tags=["kaprodi"])
 
@@ -233,6 +235,21 @@ def kaprodi_update_student(
         raise HTTPException(status_code=500, detail="Gagal memperbarui data mahasiswa.") from None
 
 
+@router.delete("/students/{student_id}")
+def kaprodi_delete_student(
+    student_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+) -> dict:
+    try:
+        result = delete_kaprodi_student(db, student_id)
+    except KaprodiStudentError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal menghapus data mahasiswa.") from None
+    return result
+
+
 @router.get(
     "/thesis-submissions",
     response_model=list[KaprodiThesisSubmissionListItemResponse],
@@ -370,6 +387,24 @@ def reject_thesis_submission(
         notes=submission.notes,
         reviewed_at=submission.reviewed_at,
     )
+
+    # Notifikasi otomatis ke mahasiswa pemilik pengajuan (same transaction).
+    if student.user_id:
+        notes_text = (payload.notes or "").strip()
+        notes_line = f"\nCatatan Kaprodi: {notes_text}" if notes_text else ""
+        create_event_notification(
+            db,
+            sender_user_id=current_user.id,
+            title="Pengajuan judul skripsi ditolak",
+            body=(
+                f"Pengajuan judul skripsi Anda \"{submission.title}\" ditolak oleh Kaprodi."
+                f"{notes_line}"
+            ),
+            event_type="submission_rejected",
+            event_key=f"submission_rejected:{submission.id}",
+            recipient_user_ids=[int(student.user_id)],
+            auto_commit=False,
+        )
 
     try:
         db.commit()

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import PasswordInput from '../../components/common/PasswordInput.jsx'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import {
   fetchKaprodiProfilePhotoBlob,
@@ -41,6 +42,7 @@ export default function ProfilKaprodiPage() {
   const [savingProfile, setSavingProfile] = useState(false)
   const [profileMessage, setProfileMessage] = useState('')
   const [profileMessageType, setProfileMessageType] = useState('success')
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   const [photoUrl, setPhotoUrl] = useState(null)
   const [photoLoading, setPhotoLoading] = useState(false)
@@ -53,6 +55,10 @@ export default function ProfilKaprodiPage() {
   const [photoMessageType, setPhotoMessageType] = useState('success')
   const [photoViewOpen, setPhotoViewOpen] = useState(false)
   const [cropOpen, setCropOpen] = useState(false)
+
+  const [currentPasswordDraft, setCurrentPasswordDraft] = useState('')
+  const [newPasswordDraft, setNewPasswordDraft] = useState('')
+  const [confirmPasswordDraft, setConfirmPasswordDraft] = useState('')
   const [cropSrc, setCropSrc] = useState(null)
   const [cropFileName, setCropFileName] = useState('profile-photo.jpg')
   const [cropMime, setCropMime] = useState('image/jpeg')
@@ -62,6 +68,7 @@ export default function ProfilKaprodiPage() {
 
   const cropDragRef = useRef(null)
   const cropImgRef = useRef(null)
+  const cropBoxRef = useRef(null)
   const photoUploadingRef = useRef(false)
   const photoMessageTimeoutRef = useRef(null)
   const nameMessageTimeoutRef = useRef(null)
@@ -69,6 +76,7 @@ export default function ProfilKaprodiPage() {
 
   const CROP_SIZE = 280
   const OUTPUT_SIZE = 512
+  const getCropBoxSize = () => cropBoxRef.current?.clientWidth || CROP_SIZE
 
   useEffect(() => {
     let active = true
@@ -196,35 +204,59 @@ export default function ProfilKaprodiPage() {
     return fallback
   }
 
+  function resetPasswordDrafts() {
+    setCurrentPasswordDraft('')
+    setNewPasswordDraft('')
+    setConfirmPasswordDraft('')
+  }
+
+  function openProfileSettings() {
+    clearMessagesOnProfileOpen()
+    setNameDraft(profile?.name ?? '')
+    setNipDraft(profile?.nip ?? '')
+    setEmailDraft(profile?.email ?? '')
+    resetPasswordDrafts()
+    setSettingsOpen(true)
+  }
+
+  function clearMessagesOnProfileOpen() {
+    setProfileMessage('')
+    setProfileMessageType('success')
+  }
+
   async function handleSaveProfile(e) {
     e?.preventDefault?.()
     if (savingProfile) return
-    if (!trimmedName) {
-      showProfileMessage('Nama tampilan tidak boleh kosong.', 'error')
-      return
+    if (!trimmedName) { showProfileMessage('Nama tampilan tidak boleh kosong.', 'error'); return }
+    if (!trimmedNip) { showProfileMessage('NIP wajib diisi.', 'error'); return }
+    if (!isEmailValid) { showProfileMessage('Format email tidak valid.', 'error'); return }
+
+    const changingPassword = newPasswordDraft !== ''
+    if (changingPassword) {
+      if (!currentPasswordDraft) { showProfileMessage('Password saat ini wajib diisi.', 'error'); return }
+      if (newPasswordDraft.length < 8) { showProfileMessage('Password baru minimal 8 karakter.', 'error'); return }
+      if (newPasswordDraft !== confirmPasswordDraft) { showProfileMessage('Konfirmasi password tidak sama.', 'error'); return }
     }
-    if (!trimmedNip) {
-      showProfileMessage('NIP wajib diisi.', 'error')
-      return
-    }
-    if (!isEmailValid) {
-      showProfileMessage('Format email tidak valid.', 'error')
-      return
-    }
+
     setSavingProfile(true)
     setProfileMessage('')
     try {
-      const updated = await updateKaprodiProfile({
+      const payload = {
         name: trimmedName,
         nip: trimmedNip,
         email: trimmedEmail.toLowerCase(),
-      })
+        current_password: changingPassword ? currentPasswordDraft : '',
+        new_password: changingPassword ? newPasswordDraft : '',
+        confirm_password: changingPassword ? confirmPasswordDraft : '',
+      }
+      const updated = await updateKaprodiProfile(payload)
       setProfile((prev) => ({ ...prev, ...updated }))
       setNameDraft(updated?.name ?? trimmedName)
       setNipDraft(updated?.nip ?? trimmedNip)
       setEmailDraft(updated?.email ?? trimmedEmail.toLowerCase())
-      // Perbarui sesi agar nama pada sidebar ikut berubah setelah server sukses.
-      try { await refreshMe() } catch { /* data sudah tersimpan di server */ }
+      resetPasswordDrafts()
+      try { await refreshMe() } catch { /* data profil sudah tersimpan di server */ }
+      setSettingsOpen(false)
       showProfileMessage('Perubahan profil berhasil disimpan.', 'success')
     } catch (err) {
       showProfileMessage(extractErrorMessage(err, 'Gagal menyimpan profil. Silakan coba lagi.'), 'error')
@@ -232,12 +264,13 @@ export default function ProfilKaprodiPage() {
       setSavingProfile(false)
     }
   }
-
   function handleCancelProfile() {
     setNameDraft(profile?.name ?? '')
     setNipDraft(profile?.nip ?? '')
     setEmailDraft(profile?.email ?? '')
+    resetPasswordDrafts()
     setProfileMessage('')
+    setSettingsOpen(false)
   }
 
   function handlePhotoPick() {
@@ -268,11 +301,12 @@ export default function ProfilKaprodiPage() {
   }
 
   function clampOffset(next, zoom = cropZoom, base = cropBase) {
+    const box = getCropBoxSize()
     const scale = (base.scale || 1) * zoom
     const drawW = (base.w || 0) * scale
     const drawH = (base.h || 0) * scale
-    const maxX = Math.max(0, (drawW - CROP_SIZE) / 2)
-    const maxY = Math.max(0, (drawH - CROP_SIZE) / 2)
+    const maxX = Math.max(0, (drawW - box) / 2)
+    const maxY = Math.max(0, (drawH - box) / 2)
     return {
       x: Math.min(maxX, Math.max(-maxX, next.x)),
       y: Math.min(maxY, Math.max(-maxY, next.y)),
@@ -284,7 +318,10 @@ export default function ProfilKaprodiPage() {
     cropImgRef.current = img
     const w = img.naturalWidth || 1
     const h = img.naturalHeight || 1
-    const scale = Math.max(CROP_SIZE / w, CROP_SIZE / h)
+    const box = getCropBoxSize()
+    // "contain" agar foto utuh terlihat di awal (tidak langsung terpotong);
+    // pengguna bisa zoom-in dan geser posisi sesuai kebutuhan.
+    const scale = Math.min(box / w, box / h)
     setCropBase({ scale, w, h })
     setCropZoom(1)
     setCropOffset({ x: 0, y: 0 })
@@ -344,11 +381,12 @@ export default function ProfilKaprodiPage() {
         reject(new Error('Gambar belum siap.'))
         return
       }
+      const box = getCropBoxSize()
       const scale = cropBase.scale * cropZoom
       const drawW = cropBase.w * scale
       const drawH = cropBase.h * scale
-      const drawX = (CROP_SIZE - drawW) / 2 + cropOffset.x
-      const drawY = (CROP_SIZE - drawH) / 2 + cropOffset.y
+      const drawX = (box - drawW) / 2 + cropOffset.x
+      const drawY = (box - drawH) / 2 + cropOffset.y
 
       const canvas = document.createElement('canvas')
       canvas.width = OUTPUT_SIZE
@@ -360,7 +398,7 @@ export default function ProfilKaprodiPage() {
       }
       ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE)
-      const ratio = OUTPUT_SIZE / CROP_SIZE
+      const ratio = OUTPUT_SIZE / box
       ctx.imageSmoothingEnabled = true
       ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(img, drawX * ratio, drawY * ratio, drawW * ratio, drawH * ratio)
@@ -414,10 +452,19 @@ export default function ProfilKaprodiPage() {
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-brand-100 bg-white shadow-soft overflow-hidden">
-        <div className="border-b border-brand-100 px-5 py-4 sm:px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Edit Profil</p>
+        <div className="relative border-b border-brand-100 px-5 py-4 pr-14 sm:px-6 sm:pr-16">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Akun</p>
           <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-brand-900">Profil Kaprodi</h2>
-          <p className="mt-1 text-sm text-brand-600">Perbarui nama tampilan, NIP, dan email akun Anda, serta foto profil. Peran akun tetap dan tidak dapat diubah.</p>
+          <button
+            type="button"
+            onClick={openProfileSettings}
+            disabled={profileLoading}
+            className="absolute right-4 top-4 inline-flex size-9 items-center justify-center rounded-lg text-brand-600 hover:bg-[#F7F2EA] hover:text-brand-900 disabled:opacity-50 sm:right-5"
+            aria-label="Pengaturan profil"
+            title="Pengaturan profil"
+          >
+            <SettingsIcon className="size-4" />
+          </button>
         </div>
 
         <div className="px-5 py-5 sm:px-6 sm:py-6">
@@ -437,22 +484,22 @@ export default function ProfilKaprodiPage() {
                   aria-label="Foto profil"
                   aria-haspopup="menu"
                   aria-expanded={menuOpen}
-                  className="block size-[120px] overflow-hidden rounded-2xl border border-brand-100 bg-brand-50 ring-1 ring-brand-100 disabled:cursor-wait sm:size-[132px]"
+                  className="relative block size-[120px] overflow-hidden rounded-full border border-brand-100 bg-brand-50 ring-1 ring-brand-100 aspect-square disabled:cursor-wait sm:size-[132px]"
                 >
                   {photoUrl ? (
-                    <img src={photoUrl} alt="Foto profil Kaprodi" className="h-full w-full object-cover object-center bg-brand-50" />
+                    <img src={photoUrl} alt="Foto profil Kaprodi" className="block h-full w-full object-cover object-center bg-brand-50" />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-brand-100 to-brand-50 text-brand-500">
                       <div className="flex size-12 items-center justify-center rounded-full bg-white text-base font-bold text-brand-700 ring-1 ring-brand-100">
                         {initials(displayName)}
                       </div>
-                      <span className="mt-2 px-2 text-center text-[11px] font-medium leading-tight">
+                      <span className="mt-2 px-3 text-center text-[11px] font-medium leading-tight">
                         {photoLoading ? 'Memuat foto...' : 'Foto belum tersedia'}
                       </span>
                     </div>
                   )}
                   {photoUploading ? (
-                    <span className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-[1px]" role="status" aria-live="polite">
+                    <span className="absolute inset-0 z-10 flex items-center justify-center rounded-full bg-white/60 backdrop-blur-[1px]" role="status" aria-live="polite">
                       <span className="size-6 animate-spin rounded-full border-2 border-brand-200 border-t-brand-800" aria-hidden="true"></span>
                       <span className="sr-only">Mengunggah foto...</span>
                     </span>
@@ -474,18 +521,26 @@ export default function ProfilKaprodiPage() {
 
                 <button
                   type="button"
-                  onClick={handlePhotoPick}
+                  onClick={handleUploadPick}
                   disabled={photoUploading || profileLoading}
-                  className="absolute -bottom-2 -right-2 inline-flex size-8 items-center justify-center rounded-full bg-brand-900 text-white shadow-card ring-[3px] ring-white hover:bg-brand-800 disabled:cursor-wait disabled:opacity-70"
-                  aria-label="Menu foto profil"
-                  aria-haspopup="menu"
-                  aria-expanded={menuOpen}
+                  className="absolute bottom-1 right-1 z-20 inline-flex size-9 items-center justify-center rounded-full bg-brand-900 text-white shadow-card ring-[3px] ring-white hover:bg-brand-800 disabled:cursor-wait disabled:opacity-70"
+                  aria-label="Unggah Foto"
+                  title="Unggah Foto"
                 >
                   <CameraIcon className="size-4" />
                 </button>
                 <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handlePhotoChange} />
               </div>
-              {photoError ? <p className="mt-2 max-w-[180px] text-xs text-brand-500">{photoError}</p> : null}
+              <button
+                type="button"
+                onClick={handleUploadPick}
+                disabled={photoUploading || profileLoading}
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-brand-800 shadow-sm hover:bg-[#F7F2EA] disabled:cursor-wait disabled:opacity-60"
+              >
+                <CameraIcon className="size-4" />
+                {photoUploading ? 'Mengunggah...' : 'Unggah Foto'}
+              </button>
+              {photoError ? <p className="mt-2 max-w-[220px] text-xs text-brand-500">{photoError}</p> : null}
               {photoMessage ? (
                 <div className={`mt-2 w-full max-w-[220px] rounded-lg border px-3 py-1.5 text-xs leading-5 ${photoMessageType === 'error' ? 'border-red-200 bg-red-50 text-red-700' : 'border-[#DDD0BE] bg-[#F7F2EA] text-brand-700'}`} role={photoMessageType === 'error' ? 'alert' : 'status'} aria-live={photoMessageType === 'error' ? 'assertive' : 'polite'}>
                   {photoMessage}
@@ -494,80 +549,74 @@ export default function ProfilKaprodiPage() {
             </div>
 
             <div className="min-w-0">
-              <form onSubmit={handleSaveProfile} noValidate>
-                <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
-                  <label className="min-w-0 sm:col-span-2" htmlFor="kaprodi-display-name">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Nama Tampilan</span>
-                    <input
-                      id="kaprodi-display-name"
-                      type="text"
-                      value={nameDraft}
-                      onChange={(e) => setNameDraft(e.target.value)}
-                      maxLength={150}
-                      disabled={profileLoading || savingProfile}
-                      autoComplete="name"
-                      className="mt-1.5 w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm font-medium text-brand-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 disabled:bg-brand-50"
-                      placeholder="Nama tampilan Kaprodi"
-                    />
-                  </label>
-                  <label className="min-w-0" htmlFor="kaprodi-nip">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">NIP</span>
-                    <input
-                      id="kaprodi-nip"
-                      type="text"
-                      value={nipDraft}
-                      onChange={(e) => setNipDraft(e.target.value)}
-                      maxLength={50}
-                      disabled={profileLoading || savingProfile}
-                      autoComplete="username"
-                      className="mt-1.5 w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm font-medium text-brand-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 disabled:bg-brand-50"
-                      placeholder="NIP untuk login"
-                    />
-                  </label>
-                  <label className="min-w-0" htmlFor="kaprodi-email">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] leading-4 text-brand-500">Email</span>
-                    <input
-                      id="kaprodi-email"
-                      type="email"
-                      value={emailDraft}
-                      onChange={(e) => setEmailDraft(e.target.value)}
-                      maxLength={191}
-                      disabled={profileLoading || savingProfile}
-                      autoComplete="email"
-                      className="mt-1.5 w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm font-medium text-brand-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 disabled:bg-brand-50"
-                      placeholder="nama@institusi.ac.id"
-                    />
-                  </label>
-                  <ReadonlyField label="Peran" value="Ketua Program Studi" />
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <button
-                    type="submit"
-                    disabled={!canSaveProfile}
-                    className="rounded-lg bg-brand-900 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    {savingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCancelProfile}
-                    disabled={savingProfile || !profileChanged}
-                    className="rounded-lg border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Batal
-                  </button>
-                  {profileMessage ? (
-                    <span className={`text-xs leading-5 ${profileMessageType === 'error' ? 'text-red-700' : 'text-emerald-700'}`} role={profileMessageType === 'error' ? 'alert' : 'status'}>
-                      {profileMessage}
-                    </span>
-                  ) : null}
-                </div>
-              </form>
+              <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+                <ReadonlyField label="Nama" value={profile?.name} />
+                <ReadonlyField label="NIP" value={profile?.nip} />
+                <ReadonlyField label="Email" value={profile?.email} />
+                <ReadonlyField label="Peran" value="Kaprodi" />
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {settingsOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f120b]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Pengaturan Profil Kaprodi" onClick={() => { if (!savingProfile) handleCancelProfile() }}>
+          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-brand-100 bg-white p-5 shadow-card sm:p-6" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-brand-900">Pengaturan Profil Kaprodi</h3>
+                <p className="mt-1 text-xs leading-5 text-brand-500">Perbarui identitas akun dan, jika diperlukan, password login.</p>
+              </div>
+              <button type="button" onClick={handleCancelProfile} disabled={savingProfile} className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 hover:bg-[#F7F2EA] disabled:opacity-50" aria-label="Tutup">x</button>
+            </div>
+
+            {profileMessage ? (
+              <div className={`mt-4 rounded-lg border px-3 py-2 text-sm leading-6 ${profileMessageType === 'error' ? 'border-red-200 bg-red-50 text-red-700' : 'border-[#DDD0BE] bg-[#F7F2EA] text-brand-700'}`} role={profileMessageType === 'error' ? 'alert' : 'status'}>
+                {profileMessage}
+              </div>
+            ) : null}
+
+            <form className="mt-5 space-y-4" onSubmit={handleSaveProfile} noValidate>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium text-brand-800">Nama Kaprodi</span>
+                <input value={nameDraft} onChange={(e) => setNameDraft(e.target.value)} disabled={savingProfile} maxLength={150} className="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium text-brand-800">NIP</span>
+                <input value={nipDraft} onChange={(e) => setNipDraft(e.target.value)} disabled={savingProfile} maxLength={50} className="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-medium text-brand-800">Email</span>
+                <input type="email" value={emailDraft} onChange={(e) => setEmailDraft(e.target.value)} disabled={savingProfile} maxLength={191} className="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
+              </label>
+
+              <div className="rounded-xl border border-brand-100 bg-[#FCFAF6] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-500">Ganti password <span className="normal-case tracking-normal">(opsional)</span></p>
+                <div className="mt-3 space-y-3">
+                  <label className="block">
+                    <span className="mb-1.5 block text-sm font-medium text-brand-800">Password Saat Ini</span>
+                    <PasswordInput id="currentPassword" name="currentPassword" autoComplete="current-password" value={currentPasswordDraft} onChange={(e) => setCurrentPasswordDraft(e.target.value)} disabled={savingProfile} placeholder="Wajib jika password baru diisi" inputClassName="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 pr-12 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-sm font-medium text-brand-800">Password Baru</span>
+                    <PasswordInput id="newPassword" name="newPassword" autoComplete="new-password" value={newPasswordDraft} onChange={(e) => setNewPasswordDraft(e.target.value)} disabled={savingProfile} placeholder="Kosongkan jika tidak mengubah password" inputClassName="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 pr-12 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-sm font-medium text-brand-800">Konfirmasi Password Baru</span>
+                    <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" value={confirmPasswordDraft} onChange={(e) => setConfirmPasswordDraft(e.target.value)} disabled={savingProfile} placeholder="Ulangi password baru" inputClassName="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 pr-12 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
+                  </label>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap justify-end gap-2 pt-1">
+                <button type="button" onClick={handleCancelProfile} disabled={savingProfile} className="rounded-lg border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Batal</button>
+                <button type="submit" disabled={savingProfile} className="rounded-lg bg-brand-900 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60">{savingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
 
       {photoViewOpen && photoUrl ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1f120b]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Lihat Foto" onClick={() => setPhotoViewOpen(false)}>
@@ -593,8 +642,9 @@ export default function ProfilKaprodiPage() {
 
             <div className="mt-4 flex justify-center">
               <div
-                className="relative overflow-hidden rounded-2xl border border-brand-100 bg-[#F7F2EA] touch-none select-none"
-                style={{ width: CROP_SIZE, height: CROP_SIZE, cursor: photoUploading ? 'wait' : 'grab' }}
+                ref={cropBoxRef}
+                className="relative overflow-hidden rounded-xl border border-brand-100 bg-[#F7F2EA] touch-none select-none"
+                style={{ width: `min(${CROP_SIZE}px, 100%)`, aspectRatio: '1 / 1', cursor: photoUploading ? 'wait' : 'grab' }}
                 onPointerDown={handleCropPointerDown}
                 onPointerMove={handleCropPointerMove}
                 onPointerUp={handleCropPointerUp}
@@ -613,7 +663,13 @@ export default function ProfilKaprodiPage() {
                     transform: `translate(calc(-50% + ${cropOffset.x}px), calc(-50% + ${cropOffset.y}px))`,
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-brand-900/10"></div>
+                {/* Mask lingkaran: area di luar lingkaran diredupkan agar preview sesuai avatar final */}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{ background: 'radial-gradient(circle closest-side at 50% 50%, transparent 99.5%, rgba(247,242,234,0.72) 100%)' }}
+                  aria-hidden="true"
+                ></div>
+                <div className="pointer-events-none absolute inset-[6%] rounded-full ring-2 ring-white/90 shadow-[0_0_0_1px_rgba(28,18,11,0.12)]" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -644,6 +700,15 @@ export default function ProfilKaprodiPage() {
         </div>
       ) : null}
     </div>
+  )
+}
+
+function SettingsIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
   )
 }
 

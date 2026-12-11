@@ -14,6 +14,7 @@ from app.models.lecturer_quota import LecturerQuota
 from app.models.student import Student
 from app.models.supervisor_assignment import SupervisorAssignment
 from app.models.thesis_submission import ThesisSubmission
+from app.services.notification_service import create_event_notification
 
 PENDING_STATUS = "menunggu_peninjauan"
 ASSIGNED_STATUS = "ditetapkan"
@@ -89,6 +90,31 @@ def assign_supervisors(
             supervisor_2_id=supervisor_2_id,
             assigned_by_user_id=assigned_by_user_id,
         )
+
+        # Notifikasi otomatis ke mahasiswa (same transaction, setelah assignment sukses).
+        row = db.execute(
+            select(Student.user_id, ThesisSubmission.title)
+            .join(ThesisSubmission, ThesisSubmission.student_id == Student.id)
+            .where(ThesisSubmission.id == submission_id)
+        ).one_or_none()
+        if row and row[0]:
+            student_user_id, submission_title = row
+            create_event_notification(
+                db,
+                sender_user_id=assigned_by_user_id,
+                title="Dosen pembimbing telah ditetapkan",
+                body=(
+                    f"Pengajuan judul skripsi Anda telah ditetapkan pembimbing oleh Kaprodi.\n"
+                    f"Judul: \"{submission_title}\"\n"
+                    f"Pembimbing 1: {result.supervisor_1_full_name}\n"
+                    f"Pembimbing 2: {result.supervisor_2_full_name}"
+                ),
+                event_type="supervisor_assigned",
+                event_key=f"supervisor_assigned:{submission_id}",
+                recipient_user_ids=[int(student_user_id)],
+                auto_commit=False,
+            )
+
         db.commit()
         return result
     except SupervisorAssignmentError:

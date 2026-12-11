@@ -151,7 +151,7 @@ export default function DashboardSidebar({ items, mobileOpen, onClose, profileTo
               </div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white">{user?.name || '-'}</p>
-                <p className="truncate text-[11px] text-white/65">{user?.role === 'kaprodi' ? 'Ketua Program Studi' : 'Mahasiswa'}</p>
+                {user?.role === 'kaprodi' ? null : <p className="truncate text-[11px] text-white/65">Mahasiswa</p>}
               </div>
             </NavLink>
           ) : (
@@ -167,7 +167,7 @@ export default function DashboardSidebar({ items, mobileOpen, onClose, profileTo
               </div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white">{user?.name || '-'}</p>
-                <p className="truncate text-[11px] text-white/65">{user?.role === 'kaprodi' ? 'Ketua Program Studi' : 'Mahasiswa'}</p>
+                {user?.role === 'kaprodi' ? null : <p className="truncate text-[11px] text-white/65">Mahasiswa</p>}
               </div>
             </div>
           )}
