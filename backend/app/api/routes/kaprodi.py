@@ -32,8 +32,8 @@ from app.schemas.supervisor_assignment import (
 from app.services.profile_photo_service import resolve_storage_file
 from app.schemas.thesis_submission import (
     KaprodiThesisSubmissionListItemResponse,
-    KaprodiThesisSubmissionRejectRequest,
     KaprodiThesisSubmissionStatusResponse,
+    KaprodiThesisSubmissionStatusUpdateRequest,
 )
 from app.services.kaprodi_student_service import (
     KaprodiStudentError,
@@ -53,10 +53,8 @@ from app.services.student_import_service import (
     import_students,
     preview_student_import,
 )
-from app.services.supervisor_assignment_service import (
-    SupervisorAssignmentError,
-    assign_supervisors,
-)
+# Penetapan final melalui app.api.routes.kaprodi_supervisor_selection.
+# Jalur assign_supervisors lama tidak dipakai pada request Kaprodi.
 from app.services.notification_service import create_event_notification
 
 router = APIRouter(prefix="/api/kaprodi", tags=["kaprodi"])
@@ -338,17 +336,18 @@ def get_thesis_submission_detail(
     "/thesis-submissions/{submission_id}/status",
     response_model=KaprodiThesisSubmissionStatusResponse,
 )
-def reject_thesis_submission(
+def update_thesis_submission_status(
     submission_id: int,
-    payload: KaprodiThesisSubmissionRejectRequest,
+    payload: KaprodiThesisSubmissionStatusUpdateRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_kaprodi),
 ) -> KaprodiThesisSubmissionStatusResponse:
-    """Tolak pengajuan yang masih menunggu peninjauan.
+    """Terima atau tolak pengajuan yang masih menunggu peninjauan.
 
-    Hanya transisi `menunggu_peninjauan` -> `ditolak` yang diizinkan.
-    Pengajuan yang sudah `ditolak` atau `ditetapkan` tidak dapat diubah
-    melalui endpoint ini.
+    Transisi yang diizinkan hanya:
+    - `menunggu_peninjauan` -> `diterima`
+    - `menunggu_peninjauan` -> `ditolak`
+    Pengajuan yang sudah diproses tidak dapat diubah.
     """
     stmt = (
         select(ThesisSubmission, Student)
@@ -370,10 +369,43 @@ def reject_thesis_submission(
             detail="Status pengajuan tidak dapat diubah.",
         )
 
-    submission.status = "ditolak"
-    submission.notes = payload.notes
-    submission.reviewed_at = datetime.now()
-    submission.reviewed_by_user_id = current_user.id
+    target_status = payload.status
+    now = datetime.now()
+
+    if target_status == "ditolak":
+        notes = (payload.notes or "").strip()
+        if not notes:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Alasan penolakan tidak boleh kosong.",
+            )
+        submission.status = "ditolak"
+        submission.notes = notes
+        submission.reviewed_at = now
+        submission.reviewed_by_user_id = current_user.id
+        notif_title = "Pengajuan judul skripsi ditolak"
+        notif_body = (
+            f"Pengajuan judul skripsi Anda \"{submission.title}\" ditolak oleh Kaprodi."
+            f"\nCatatan Kaprodi: {notes}"
+        )
+        notif_event_type = "submission_rejected"
+        notif_event_key = f"submission_rejected:{submission.id}"
+        fail_detail = "Gagal menyimpan penolakan."
+    elif target_status == "diterima":
+        submission.status = "diterima"
+        submission.reviewed_at = now
+        submission.reviewed_by_user_id = current_user.id
+        # notes tidak diubah; biarkan catatan sebelumnya (jika ada) tetap tersimpan.
+        notif_title = "Pengajuan judul skripsi diterima"
+        notif_body = (
+            f"Pengajuan judul skripsi Anda \"{submission.title}\" telah diterima oleh Kaprodi. "
+            f"Silakan lanjut memilih Dosen Pembimbing 1 dan 2."
+        )
+        notif_event_type = "submission_accepted"
+        notif_event_key = f"submission_accepted:{submission.id}"
+        fail_detail = "Gagal menyimpan penerimaan pengajuan."
+    else:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Status tidak valid.")
 
     response = KaprodiThesisSubmissionStatusResponse(
         id=submission.id,
@@ -390,18 +422,13 @@ def reject_thesis_submission(
 
     # Notifikasi otomatis ke mahasiswa pemilik pengajuan (same transaction).
     if student.user_id:
-        notes_text = (payload.notes or "").strip()
-        notes_line = f"\nCatatan Kaprodi: {notes_text}" if notes_text else ""
         create_event_notification(
             db,
             sender_user_id=current_user.id,
-            title="Pengajuan judul skripsi ditolak",
-            body=(
-                f"Pengajuan judul skripsi Anda \"{submission.title}\" ditolak oleh Kaprodi."
-                f"{notes_line}"
-            ),
-            event_type="submission_rejected",
-            event_key=f"submission_rejected:{submission.id}",
+            title=notif_title,
+            body=notif_body,
+            event_type=notif_event_type,
+            event_key=notif_event_key,
             recipient_user_ids=[int(student.user_id)],
             auto_commit=False,
         )
@@ -412,7 +439,7 @@ def reject_thesis_submission(
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Gagal menyimpan penolakan.",
+            detail=fail_detail,
         )
 
     return response
@@ -429,49 +456,10 @@ def create_supervisor_assignment(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_kaprodi),
 ) -> SupervisorAssignmentResponse:
-    """Tetapkan Pembimbing 1 dan Pembimbing 2 secara atomik.
-
-    Penetapan hanya dapat dilakukan untuk pengajuan berstatus
-    `menunggu_peninjauan`, oleh Kaprodi, dengan dua dosen aktif yang berbeda
-    dan masih memiliki kuota. Penetapan, penambahan kuota, dan perubahan
-    status disimpan dalam satu transaksi.
-    """
-    try:
-        result = assign_supervisors(
-            db,
-            submission_id=submission_id,
-            supervisor_1_id=payload.supervisor_1_id,
-            supervisor_2_id=payload.supervisor_2_id,
-            assigned_by_user_id=current_user.id,
-        )
-    except SupervisorAssignmentError as exc:
-        raise HTTPException(
-            status_code=exc.status_code,
-            detail=exc.detail,
-        ) from exc
-    except Exception:
-        # Jangan bocorkan detail internal database.
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Gagal menyimpan penetapan pembimbing.",
-        ) from None
-
-    return SupervisorAssignmentResponse(
-        submission_id=result.submission_id,
-        status=result.status,
-        student=SupervisorAssignmentStudentResponse(
-            student_number=result.student_number,
-            full_name=result.student_full_name,
-            study_program=result.study_program,
+    raise HTTPException(
+        status_code=status.HTTP_409_CONFLICT,
+        detail=(
+            "Jalur penetapan langsung dinonaktifkan. Kaprodi harus menyetujui permintaan "
+            "pilihan pembimbing mahasiswa melalui /api/kaprodi/supervisor-selection-requests/{id}/approve."
         ),
-        supervisor_1=SupervisorAssignmentLecturerResponse(
-            id=result.supervisor_1_id,
-            full_name=result.supervisor_1_full_name,
-        ),
-        supervisor_2=SupervisorAssignmentLecturerResponse(
-            id=result.supervisor_2_id,
-            full_name=result.supervisor_2_full_name,
-        ),
-        assigned_by_user_id=result.assigned_by_user_id,
-        assigned_at=result.assigned_at,
     )

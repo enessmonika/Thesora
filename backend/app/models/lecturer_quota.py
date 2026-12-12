@@ -18,8 +18,8 @@ if TYPE_CHECKING:
 class LecturerQuota(Base):
     __tablename__ = "lecturer_quotas"
     __table_args__ = (
-        CheckConstraint("max_quota >= 0 AND used_quota >= 0", name="chk_lecturer_quotas_non_negative"),
-        CheckConstraint("used_quota <= max_quota", name="chk_lecturer_quotas_not_exceeded"),
+        CheckConstraint("max_quota >= 0 AND used_quota >= 0 AND reserved_quota >= 0", name="chk_lecturer_quotas_non_negative"),
+        CheckConstraint("used_quota + reserved_quota <= max_quota", name="chk_lecturer_quotas_not_exceeded"),
         Index("idx_lecturer_quotas_used_max", "used_quota", "max_quota"),
     )
 
@@ -34,6 +34,9 @@ class LecturerQuota(Base):
         INTEGER(unsigned=True), nullable=False, default=0, server_default="0"
     )
     used_quota: Mapped[int] = mapped_column(
+        INTEGER(unsigned=True), nullable=False, default=0, server_default="0"
+    )
+    reserved_quota: Mapped[int] = mapped_column(
         INTEGER(unsigned=True), nullable=False, default=0, server_default="0"
     )
     updated_at: Mapped[datetime] = mapped_column(

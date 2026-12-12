@@ -1,11 +1,15 @@
 ﻿import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { MenuIcon } from '../common/icons.jsx'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import {
+  getKaprodiNotifications,
+  getKaprodiUnreadCount,
   getMahasiswaNotifications,
   getMahasiswaUnreadCount,
+  markAllKaprodiNotificationsRead,
   markAllMahasiswaNotificationsRead,
+  markKaprodiNotificationRead,
   markMahasiswaNotificationRead,
 } from '../../services/notificationService.js'
 
@@ -17,6 +21,31 @@ function formatDateTime(value) {
   const d = new Date(value)
   if (Number.isNaN(d.getTime())) return String(value)
   return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d)
+}
+
+const EVENT_LABELS = {
+  submission_created: 'Pengajuan Judul Baru',
+  submission_submitted: 'Pengajuan Judul Baru',
+  supervisor_selection_submitted: 'Pilihan Pembimbing Diajukan',
+  supervisor_selection_resubmitted: 'Pilihan Pembimbing Dikirim Ulang',
+  supervisor_selection_approved: 'Pilihan Pembimbing Disetujui',
+  supervisor_selection_returned: 'Pilihan Pembimbing Perlu Perbaikan',
+  supervisor_assigned: 'Penetapan Pembimbing',
+  submission_rejected: 'Pengajuan Ditolak',
+  submission_accepted: 'Pengajuan Diterima',
+}
+
+function eventLabel(eventType) { return EVENT_LABELS[eventType] || 'Notifikasi' }
+
+function notificationTarget(item) {
+  const eventKey = String(item.event_key || '')
+  if (item.event_type === 'supervisor_selection_submitted' || item.event_type === 'supervisor_selection_resubmitted') {
+    const match = eventKey.match(/^supervisor_selection_(?:submitted|resubmitted):(\d+)$/)
+    return match?.[1] ? `/kaprodi/penetapan-pembimbing?request_id=${match[1]}` : '/kaprodi/penetapan-pembimbing'
+  }
+  if (item.event_type === 'submission_created' || item.event_type === 'submission_submitted') return '/kaprodi/pengajuan'
+  if (item.event_type === 'supervisor_selection_approved' || item.event_type === 'supervisor_selection_returned') return '/kaprodi/penetapan-pembimbing'
+  return null
 }
 function BellIcon({ className = 'size-5' }) {
   return (
@@ -31,6 +60,7 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
   const today = formatDateId(new Date())
   const { user } = useAuth()
   const role = user?.role
+  const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
   const [items, setItems] = useState([])
@@ -55,10 +85,32 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
     }
   }
 
+  async function loadKaprodiNotifications({ withList = false } = {}) {
+    if (role !== 'kaprodi') return
+    try {
+      const countRes = await getKaprodiUnreadCount()
+      setUnreadCount(Number(countRes?.unread_count || 0))
+      if (withList) {
+        setLoading(true); setError('')
+        const list = await getKaprodiNotifications({ limit: 8, offset: 0 })
+        setItems(Array.isArray(list) ? list : [])
+      }
+    } catch (err) {
+      if (withList) setError(err?.response?.data?.detail || 'Gagal memuat notifikasi.')
+    } finally {
+      if (withList) setLoading(false)
+    }
+  }
+
+  async function loadNotifications(opts = {}) {
+    if (role === 'mahasiswa') return loadMahasiswaNotifications(opts)
+    if (role === 'kaprodi') return loadKaprodiNotifications(opts)
+  }
+
   useEffect(() => {
-    if (role !== 'mahasiswa') return
-    loadMahasiswaNotifications({ withList: false })
-    const onUpdated = () => loadMahasiswaNotifications({ withList: open })
+    if (role !== 'mahasiswa' && role !== 'kaprodi') return
+    loadNotifications({ withList: false })
+    const onUpdated = () => loadNotifications({ withList: open })
     window.addEventListener('thesora:notifications-updated', onUpdated)
     return () => window.removeEventListener('thesora:notifications-updated', onUpdated)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -76,26 +128,43 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
   async function toggleOpen() {
     const next = !open
     setOpen(next)
-    if (next && role === 'mahasiswa') await loadMahasiswaNotifications({ withList: true })
+    if (next && (role === 'mahasiswa' || role === 'kaprodi')) await loadNotifications({ withList: true })
   }
 
   async function handleMarkRead(item) {
-    if (role !== 'mahasiswa' || item.is_read) return
-    try {
-      await markMahasiswaNotificationRead(item.notification_id)
-      setItems((prev) => prev.map((n) => n.notification_id === item.notification_id ? { ...n, is_read: true, read_at: new Date().toISOString() } : n))
-      setUnreadCount((c) => Math.max(0, c - 1))
-      window.dispatchEvent(new CustomEvent('thesora:notifications-updated'))
-    } catch {
-      // diamkan; user bisa coba lagi
+    if (role !== 'mahasiswa' && role !== 'kaprodi') return
+    const notificationId = item.notification_id ?? item.id
+    if (!notificationId) return
+    const target = role === 'kaprodi' ? notificationTarget(item) : null
+    if (!item.is_read) {
+      try {
+        const res = role === 'kaprodi' ? await markKaprodiNotificationRead(notificationId) : await markMahasiswaNotificationRead(notificationId)
+        const readAt = res?.read_at || new Date().toISOString()
+        if (role === 'mahasiswa') {
+          setItems((prev) => prev.map((n) => n.notification_id === notificationId ? { ...n, is_read: true, read_at: readAt } : n))
+        } else {
+          setItems((prev) => prev.map((n) => n.id === notificationId ? { ...n, is_read: true } : n))
+        }
+        setUnreadCount((c) => Math.max(0, c - 1))
+        window.dispatchEvent(new CustomEvent('thesora:notifications-updated'))
+      } catch {
+        // diamkan; user bisa coba lagi
+      }
+    }
+    if (role === 'kaprodi' && target) {
+      setOpen(false)
+      navigate(target)
     }
   }
 
   async function handleMarkAll() {
-    if (role !== 'mahasiswa') return
+    if (role !== 'mahasiswa' && role !== 'kaprodi') return
     try {
-      await markAllMahasiswaNotificationsRead()
-      setItems((prev) => prev.map((n) => ({ ...n, is_read: true, read_at: n.read_at || new Date().toISOString() })))
+      if (role === 'kaprodi') await markAllKaprodiNotificationsRead()
+      else await markAllMahasiswaNotificationsRead()
+      setItems((prev) => prev.map((n) => role === 'kaprodi'
+        ? { ...n, is_read: true }
+        : { ...n, is_read: true, read_at: n.read_at || new Date().toISOString() }))
       setUnreadCount(0)
       window.dispatchEvent(new CustomEvent('thesora:notifications-updated'))
     } catch {
@@ -104,7 +173,7 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
   }
 
   const badgeText = unreadCount > 99 ? '99+' : String(unreadCount)
-  const showBadge = role === 'mahasiswa' && unreadCount > 0
+  const showBadge = (role === 'mahasiswa' || role === 'kaprodi') && unreadCount > 0
 
   return (
     <header className="sticky top-0 z-20 border-b border-[#E6D8C8] bg-[#EFE6D8]/95 backdrop-blur">
@@ -132,38 +201,36 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
                 <div className="flex items-center justify-between gap-3 border-b border-brand-100 px-4 py-3">
                   <div>
                     <p className="text-sm font-semibold text-brand-900">Notifikasi</p>
-                    <p className="text-xs text-brand-500">{role === 'mahasiswa' ? (unreadCount > 0 ? `${unreadCount} belum dibaca` : 'Tidak ada yang belum dibaca') : 'Kelola pemberitahuan mahasiswa'}</p>
+                    <p className="text-xs text-brand-500">{unreadCount > 0 ? `${unreadCount} belum dibaca` : 'Tidak ada yang belum dibaca'}</p>
                   </div>
-                  {role === 'mahasiswa' && unreadCount > 0 ? <button type="button" onClick={handleMarkAll} className="text-xs font-semibold text-brand-700 hover:underline">Tandai semua dibaca</button> : null}
+                  {unreadCount > 0 ? <button type="button" onClick={handleMarkAll} className="text-xs font-semibold text-brand-700 hover:underline">Tandai semua dibaca</button> : null}
                 </div>
 
-                {role === 'kaprodi' ? (
-                  <div className="p-4 space-y-3">
-                    <p className="text-sm text-brand-600">Kirim dan pantau pemberitahuan untuk mahasiswa melalui halaman pengelolaan.</p>
-                    <Link to="/kaprodi/pemberitahuan" onClick={() => setOpen(false)} className="inline-flex rounded-xl bg-brand-700 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-800">Kelola Pemberitahuan</Link>
-                  </div>
-                ) : (
-                  <div className="max-h-96 overflow-auto">
-                    {loading ? <p className="px-4 py-3 text-sm text-brand-500">Memuat notifikasi...</p> : null}
-                    {error ? <p className="px-4 py-3 text-sm text-rose-600">{error}</p> : null}
-                    {!loading && !error && items.length === 0 ? <p className="px-4 py-3 text-sm text-brand-500">Belum ada pemberitahuan.</p> : null}
-                    {!loading && !error && items.map((item) => (
-                      <button key={item.notification_id} type="button" onClick={() => handleMarkRead(item)} className="block w-full border-b border-brand-50 px-4 py-3 text-left hover:bg-brand-50/60 last:border-b-0">
+                <div className="max-h-96 overflow-auto">
+                  {loading ? <p className="px-4 py-3 text-sm text-brand-500">Memuat notifikasi...</p> : null}
+                  {error ? <p className="px-4 py-3 text-sm text-rose-600">{error}</p> : null}
+                  {!loading && !error && items.length === 0 ? <p className="px-4 py-3 text-sm text-brand-500">Belum ada pemberitahuan.</p> : null}
+                  {!loading && !error && items.map((item) => {
+                    const notificationId = item.notification_id ?? item.id
+                    const eventType = role === 'kaprodi' ? eventLabel(item.event_type) : (item.sender_name || 'Kaprodi')
+                    return (
+                      <button key={notificationId} type="button" onClick={() => handleMarkRead(item)} className={`block w-full border-b border-brand-50 px-4 py-3 text-left hover:bg-brand-50/60 last:border-b-0 ${item.is_read ? 'bg-white' : 'bg-amber-50/30'}`}>
                         <div className="flex items-start gap-2">
                           <span className={`mt-1.5 size-2 shrink-0 rounded-full ${item.is_read ? 'bg-brand-200' : 'bg-amber-500'}`} />
                           <div className="min-w-0">
                             <p className={`text-sm ${item.is_read ? 'font-medium text-brand-700' : 'font-semibold text-brand-900'}`}>{item.title}</p>
-                            <p className="mt-0.5 text-xs text-brand-500">{formatDateTime(item.created_at)}</p>
+                            <p className="mt-0.5 text-xs text-brand-500">{eventType} · {formatDateTime(item.created_at)}</p>
                             <p className="mt-1 text-xs text-brand-600 line-clamp-2">{item.body_preview || item.body}</p>
+                            <span className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.is_read ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>{item.is_read ? 'Sudah dibaca' : 'Belum dibaca'}</span>
                           </div>
                         </div>
                       </button>
-                    ))}
-                    <div className="border-t border-brand-100 p-3">
-                      <Link to="/mahasiswa/pemberitahuan" onClick={() => setOpen(false)} className="text-sm font-semibold text-brand-700 hover:underline">Lihat semua pemberitahuan</Link>
-                    </div>
+                    )
+                  })}
+                  <div className="border-t border-brand-100 p-3">
+                    <Link to={role === 'kaprodi' ? '/kaprodi/pemberitahuan' : '/mahasiswa/pemberitahuan'} onClick={() => setOpen(false)} className="text-sm font-semibold text-brand-700 hover:underline">Lihat semua pemberitahuan</Link>
                   </div>
-                )}
+                </div>
               </div>
             ) : null}
           </div>

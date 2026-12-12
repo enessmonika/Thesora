@@ -9,11 +9,13 @@ import { DocIcon, UsersIcon } from '../../components/common/icons.jsx'
 
 const STATUS_LABELS = {
   menunggu_peninjauan: 'Menunggu pemeriksaan',
+  diterima: 'Diterima',
   ditolak: 'Ditolak',
-  ditetapkan: 'Disetujui',
+  ditetapkan: 'Pembimbing ditetapkan',
 }
 const STATUS_STYLES = {
   menunggu_peninjauan: 'bg-amber-50 text-amber-800 ring-amber-200',
+  diterima: 'bg-blue-50 text-blue-700 ring-blue-200',
   ditolak: 'bg-red-50 text-red-700 ring-red-200',
   ditetapkan: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
 }

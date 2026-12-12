@@ -20,6 +20,21 @@ export async function getKaprodiNotificationDetail(notificationId) {
   return response.data
 }
 
+export async function getKaprodiUnreadCount() {
+  const response = await api.get('/api/kaprodi/notifications/unread-count')
+  return response.data
+}
+
+export async function markKaprodiNotificationRead(notificationId) {
+  const response = await api.patch(`/api/kaprodi/notifications/${notificationId}/read`)
+  return response.data
+}
+
+export async function markAllKaprodiNotificationsRead() {
+  const response = await api.patch('/api/kaprodi/notifications/read-all')
+  return response.data
+}
+
 export async function getMahasiswaNotifications(params = {}) {
   const response = await api.get('/api/mahasiswa/notifications', { params })
   return response.data

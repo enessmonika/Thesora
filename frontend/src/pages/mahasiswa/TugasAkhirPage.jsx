@@ -3,7 +3,8 @@ import { getMySubmissions } from '../../services/thesisSubmissionService.js'
 
 const STATUS_LABELS = {
   menunggu_peninjauan: 'Menunggu pemeriksaan',
-  ditetapkan: 'Disetujui',
+  diterima: 'Diterima',
+  ditetapkan: 'Pembimbing ditetapkan',
   ditolak: 'Ditolak',
 }
 
@@ -18,6 +19,7 @@ function statusLabel(status) {
 }
 function statusStyle(status) {
   if (status === 'ditetapkan') return 'border-emerald-200 bg-emerald-50 text-emerald-700'
+  if (status === 'diterima') return 'border-blue-200 bg-blue-50 text-blue-700'
   if (status === 'ditolak') return 'border-red-200 bg-red-50 text-red-700'
   if (status === 'menunggu_peninjauan') return 'border-amber-200 bg-amber-50 text-amber-800'
   return 'border-brand-100 bg-brand-50 text-brand-600'

@@ -181,16 +181,14 @@ Rancangan ini bersifat konseptual dan berfokus pada entitas, tujuan, serta hubun
 
 ### 7.1 Alur Utama Penetapan Pembimbing
 
-1. **Mahasiswa login** ke aplikasi melalui antarmuka React.js.
-2. **Mahasiswa mengajukan judul tugas akhir** beserta informasi penelitian yang diperlukan.
-3. **Sistem menyimpan pengajuan** ke MariaDB melalui REST API FastAPI setelah validasi.
-4. **Kaprodi login** dan memeriksa daftar/detail pengajuan mahasiswa.
-5. **Kaprodi menentukan Pembimbing 1 dan Pembimbing 2** untuk pengajuan tersebut.
-6. **Sistem memeriksa kuota kedua dosen** secara aman di backend dalam konteks transaksi database.
-7. **Jika kedua kuota tersedia**, sistem menyimpan penetapan dan memperbarui kuota terpakai kedua dosen di dalam **satu transaksi database yang sama**.
-8. **Jika seluruh proses berhasil**, transaksi diakhiri dengan **COMMIT**, sehingga penetapan kedua pembimbing dan pembaruan kuota tersimpan secara permanen.
-9. **Jika salah satu kuota tidak tersedia atau terjadi kegagalan**, seluruh transaksi dibatalkan menggunakan **ROLLBACK**. Tidak ada penetapan yang tersimpan sebagian dan tidak ada perubahan kuota yang dipertahankan.
-10. **Mahasiswa dapat melihat hasil penetapan** (Pembimbing 1 dan Pembimbing 2) setelah penetapan berhasil disimpan.
+1. **Mahasiswa mengajukan judul** + informasi penelitian; status awal `menunggu_peninjauan`.
+2. **Kaprodi meninjau judul**; hanya Kaprodi dapat menerima (`diterima`) atau menolak (`ditolak`, alasan wajib). Keputusan judul dicatat `reviewed_at` + `reviewed_by_user_id`; notifikasi dikirim ke mahasiswa.
+3. **Mahasiswa memilih P1/P2** hanya bila judul `diterima`; P1/P2 wajib berbeda, dosen aktif, kuota cukup, dan tidak ada permintaan aktif.
+4. **Sistem menyimpan `SupervisorSelectionRequest`** status `menunggu_peninjauan`, mengunci kuota `FOR UPDATE`, menambah `reserved_quota`, dan mengirim notifikasi `supervisor_selection_submitted` ke Kaprodi. Belum membuat `supervisor_assignments`; kuota `used_quota` belum bertambah; judul tetap `diterima`.
+5. **Kaprodi meninjau pilihan** P1/P2, kuota, data mahasiswa, judul, deskripsi. Kaprodi tidak mengganti P1/P2 secara diam-diam.
+6. **Setujui**: revalidasi status/lock/kuota/dosen; pindahkan `reserved_quota` -> `used_quota`; buat `SupervisorAssignment` (`assigned_by_user_id` akun mahasiswa pengirim pilihan, `assigned_at`); `SupervisorSelectionRequest=disetujui` + `reviewed_at/reviewed_by_user_id`; judul `ditetapkan`; notifikasi mahasiswa. Satu transaksi.
+7. **Kembalikan untuk perbaikan**: `SupervisorSelectionRequest=perlu_perbaikan`, `review_notes` wajib; lepaskan reservasi; judul tetap `diterima`; tidak ada penetapan final; mahasiswa dapat mengirim pilihan baru; notifikasi mahasiswa. Judul `ditolak` berbeda dari pilihan perlu perbaikan.
+8. **Selesai**: alur berakhir pada penetapan final pembimbing. Fitur SK tidak lagi digunakan oleh aplikasi.
 
 ### 7.2 Alur Alternatif (Ringkas)
 - **Gagal validasi:** Pengajuan/penetapan ditolak dengan pesan kesalahan yang jelas.

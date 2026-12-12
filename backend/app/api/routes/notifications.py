@@ -44,7 +44,24 @@ def kaprodi_list_notifications(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_kaprodi),
 ) -> list[KaprodiNotificationListItemResponse]:
-    return [KaprodiNotificationListItemResponse(**row) for row in list_kaprodi_notifications(db, limit=limit, offset=offset)]
+    return [KaprodiNotificationListItemResponse(**row) for row in list_kaprodi_notifications(db, limit=limit, offset=offset, recipient_user_id=current_user.id)]
+
+
+@kaprodi_notifications_router.get("/unread-count")
+def kaprodi_unread_count(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+):
+    return {"unread_count": get_mahasiswa_unread_count(db, recipient_user_id=current_user.id)}
+
+
+@kaprodi_notifications_router.patch("/read-all")
+def kaprodi_mark_all_read(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+):
+    updated = mark_all_mahasiswa_notifications_read(db, recipient_user_id=current_user.id)
+    return {"updated": updated, "unread_count": 0}
 
 
 @kaprodi_notifications_router.get("/{notification_id}", response_model=KaprodiNotificationDetailResponse)
@@ -54,9 +71,23 @@ def kaprodi_get_notification_detail(
     current_user: User = Depends(require_kaprodi),
 ) -> KaprodiNotificationDetailResponse:
     try:
-        return KaprodiNotificationDetailResponse(**get_kaprodi_notification_detail(db, notification_id))
+        return KaprodiNotificationDetailResponse(**get_kaprodi_notification_detail(db, notification_id, recipient_user_id=current_user.id))
     except NotificationError as exc:
         _raise_notification_error(exc)
+
+
+@kaprodi_notifications_router.patch("/{notification_id}/read")
+def kaprodi_mark_read(
+    notification_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_kaprodi),
+):
+    try:
+        return mark_mahasiswa_notification_read(db, recipient_user_id=current_user.id, notification_id=notification_id)
+    except NotificationError as exc:
+        _raise_notification_error(exc)
+    except Exception:
+        raise HTTPException(status_code=500, detail="Gagal memperbarui status baca.") from None
 
 
 @mahasiswa_notifications_router.get("", response_model=list[MahasiswaNotificationItemResponse])

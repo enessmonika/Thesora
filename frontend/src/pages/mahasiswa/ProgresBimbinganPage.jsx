@@ -52,12 +52,14 @@ export default function ProgresBimbinganPage() {
 
   const submission = useMemo(() => {
     const assigned = submissions.find((s) => s.status === 'ditetapkan')
+    const accepted = submissions.find((s) => s.status === 'diterima')
     const pending = submissions.find((s) => s.status === 'menunggu_peninjauan')
-    return assigned ?? pending ?? submissions[0] ?? null
+    return assigned ?? accepted ?? pending ?? submissions[0] ?? null
   }, [submissions])
 
   const hasSubmission = Boolean(submission)
   const isAssigned = submission?.status === 'ditetapkan'
+  const isAccepted = submission?.status === 'diterima'
   const isRejected = submission?.status === 'ditolak'
   const isPending = submission?.status === 'menunggu_peninjauan'
 
@@ -65,9 +67,11 @@ export default function ProgresBimbinganPage() {
     ? 'Belum dimulai'
     : isAssigned
       ? 'Pembimbing ditetapkan'
-      : isRejected
-        ? 'Perlu tindak lanjut'
-        : 'Menunggu peninjauan'
+      : isAccepted
+        ? 'Judul diterima; pilihan pembimbing'
+        : isRejected
+          ? 'Perlu tindak lanjut'
+          : 'Menunggu peninjauan'
 
   return (
     <div className="min-w-0 space-y-6 overflow-x-hidden">

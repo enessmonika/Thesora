@@ -1,5 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
-import { getStudentLecturers, registerSupervisors } from '../../services/lecturerService.js'
+import { getMySupervisorAssignment, getMySupervisorSelection, getStudentLecturers, registerSupervisors } from '../../services/lecturerService.js'
 import { getMySubmissions } from '../../services/thesisSubmissionService.js'
 
 function apiMessage(error, fallback) {
@@ -30,14 +30,18 @@ export default function DosenPembimbingPage() {
   const [p2, setP2] = useState('')
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState(null)
+  const [selection, setSelection] = useState(null)
+  const [assignedSupervisors, setAssignedSupervisors] = useState(null)
 
   async function load() {
     setLoading(true)
     setError('')
     try {
-      const [lec, subs] = await Promise.all([getStudentLecturers(), getMySubmissions()])
+      const [lec, subs, currentSelection, currentAssignedSupervisors] = await Promise.all([getStudentLecturers(), getMySubmissions(), getMySupervisorSelection(), getMySupervisorAssignment()])
       setLecturers(Array.isArray(lec) ? lec : [])
       setSubmissions(Array.isArray(subs) ? subs : [])
+      setSelection(currentSelection || null)
+      setAssignedSupervisors(currentAssignedSupervisors || null)
     } catch (err) {
       setError(apiMessage(err, 'Gagal memuat data dosen pembimbing.'))
     } finally {
@@ -48,27 +52,32 @@ export default function DosenPembimbingPage() {
   useEffect(() => { load() }, [])
 
   const latest = submissions[0] ?? null
-  const pending = submissions.find((s) => s.status === 'menunggu_peninjauan') ?? null
+  const waitingReview = submissions.find((s) => s.status === 'menunggu_peninjauan') ?? null
+  const accepted = submissions.find((s) => s.status === 'diterima') ?? null
   const assigned = submissions.find((s) => s.status === 'ditetapkan') ?? null
   const rejected = latest?.status === 'ditolak' ? latest : null
 
-  const canRegister = Boolean(pending) && !assigned
+  const selectionPending = selection?.status === 'menunggu_peninjauan'
+  const selectionReturned = selection?.status === 'perlu_perbaikan'
+  const selectionApproved = selection?.status === 'disetujui'
+  const canRegister = Boolean(accepted) && !assigned && !selectionPending && !selectionApproved
   const selectedSame = p1 && p2 && p1 === p2
 
   async function onSubmit(e) {
     e.preventDefault()
+    if (saving || !canRegister) return
     setNotice(null)
-    if (!pending) { setNotice({ type: 'error', text: 'Tidak ada pengajuan yang sedang menunggu peninjauan.' }); return }
+    if (!accepted) { setNotice({ type: 'error', text: 'Belum ada pengajuan yang diterima Kaprodi. Pemilihan pembimbing tersedia setelah pengajuan diterima.' }); return }
     if (!p1 || !p2) { setNotice({ type: 'error', text: 'Pilih Pembimbing 1 dan Pembimbing 2 terlebih dahulu.' }); return }
     if (p1 === p2) { setNotice({ type: 'error', text: 'Pembimbing 1 dan Pembimbing 2 harus berbeda.' }); return }
     setSaving(true)
     try {
       const result = await registerSupervisors({ supervisor_1_id: Number(p1), supervisor_2_id: Number(p2) })
-      setNotice({ type: 'success', text: `Pendaftaran diterima. Pembimbing ditetapkan: ${result.supervisor_1?.full_name || '-'} dan ${result.supervisor_2?.full_name || '-'}.` })
+      setNotice({ type: 'success', text: `Pilihan Pembimbing 1 ${result.supervisor_1?.full_name || '-'} dan Pembimbing 2 ${result.supervisor_2?.full_name || '-'} dikirim. Status menunggu peninjauan Kaprodi; belum menjadi penetapan final.` })
       setP1(''); setP2('')
       await load()
     } catch (err) {
-      setNotice({ type: 'error', text: apiMessage(err, 'Gagal mengirim pendaftaran pembimbing.') })
+      setNotice({ type: 'error', text: apiMessage(err, 'Gagal mengirim pilihan pembimbing.') })
       // refresh list to show latest quota after race
       try { const lec = await getStudentLecturers(); setLecturers(Array.isArray(lec) ? lec : []) } catch { /* ignore */ }
     } finally {
@@ -102,8 +111,11 @@ export default function DosenPembimbingPage() {
         <h2 className="font-serif text-lg font-semibold text-brand-900">Status pendaftaran Anda</h2>
         <div className="mt-3 text-sm leading-6 text-brand-700">
           {loading ? <p>Memuat status...</p>
-            : assigned ? <p>Pendaftaran <span className="font-semibold text-emerald-700">diterima/ditetapkan</span> untuk pengajuan "{assigned.title}". Anda dapat melihat detail pada halaman Tugas Akhir.</p>
-            : pending ? <p>Ada pengajuan berstatus <span className="font-semibold text-amber-700">menunggu peninjauan</span> ({pending.title}). Anda dapat mendaftarkan pilihan pembimbing di bawah.</p>
+            : assigned ? <p>Pendaftaran pembimbing <span className="font-semibold text-emerald-700">ditetapkan</span> untuk pengajuan "{assigned.title}". Pembimbing 1: <span className="font-semibold">{assignedSupervisors?.supervisor_1?.full_name || '-'}</span>; Pembimbing 2: <span className="font-semibold">{assignedSupervisors?.supervisor_2?.full_name || '-'}</span>.</p>
+            : selectionPending ? <p>Pilihan Anda sedang <span className="font-semibold text-amber-700">menunggu peninjauan Kaprodi</span>. Pembimbing 1: <span className="font-semibold">{selection.supervisor_1?.full_name || '-'}</span>; Pembimbing 2: <span className="font-semibold">{selection.supervisor_2?.full_name || '-'}</span>. Tanggal kirim {selection.requested_at ? new Date(selection.requested_at).toLocaleString('id-ID') : '-'}. Pilihan ini belum menjadi penetapan final.</p>
+            : selectionReturned ? <p>Pilihan sebelumnya perlu diperbaiki. Catatan Kaprodi: {selection.review_notes || '-'} Silakan kirim ulang pilihan Pembimbing 1 dan 2.</p>
+            : accepted ? <p>Pengajuan Anda <span className="font-semibold text-blue-700">diterima</span> ({accepted.title}). Anda sekarang dapat mendaftarkan pilihan Dosen Pembimbing 1 dan 2 di bawah.</p>
+            : waitingReview ? <p>Ada pengajuan berstatus <span className="font-semibold text-amber-700">menunggu peninjauan</span> ({waitingReview.title}). Pemilihan dosen pembimbing akan tersedia setelah Kaprodi menerima pengajuan.</p>
             : rejected ? <p>Pengajuan terakhir <span className="font-semibold text-red-700">ditolak</span>. {rejected.notes ? `Alasan: ${rejected.notes}` : ''} Ajukan judul kembali sebelum mendaftar pembimbing.</p>
             : <p>Belum ada pengajuan judul. Ajukan judul terlebih dahulu sebelum memilih dosen pembimbing.</p>}
         </div>
@@ -144,7 +156,7 @@ export default function DosenPembimbingPage() {
 
       <section className="rounded-2xl border border-brand-100 bg-white p-5 shadow-soft sm:p-6">
         <h2 className="font-serif text-lg font-semibold text-brand-900">Daftarkan Pilihan Pembimbing</h2>
-        <p className="mt-2 text-sm leading-6 text-brand-600">Pilih Pembimbing 1 dan Pembimbing 2. Keputusan diterima/ditolak ditentukan otomatis oleh sistem berdasarkan kuota saat permintaan diproses.</p>
+        <p className="mt-2 text-sm leading-6 text-brand-600">Pilih Pembimbing 1 dan Pembimbing 2. Backend memvalidasi kuota; pilihan Anda perlu disetujui Kaprodi sebelum pembimbing ditetapkan final.</p>
         <form onSubmit={onSubmit} className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-500">Pembimbing 1</span>
@@ -173,7 +185,7 @@ export default function DosenPembimbingPage() {
             <button type="submit" disabled={!canRegister || saving || selectedSame} className="rounded-xl bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50">
               {saving ? 'Memproses...' : 'Kirim Pendaftaran'}
             </button>
-            {!canRegister ? <p className="text-xs text-brand-500">Pendaftaran hanya tersedia saat ada pengajuan berstatus menunggu peninjauan.</p> : null}
+            {!canRegister ? <p className="text-xs text-brand-500">Pendaftaran hanya tersedia setelah pengajuan diterima Kaprodi dan sebelum pembimbing ditetapkan.</p> : null}
           </div>
         </form>
       </section>

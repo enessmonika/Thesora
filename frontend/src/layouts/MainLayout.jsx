@@ -4,7 +4,7 @@ import Navbar from '../components/layout/Navbar.jsx'
 
 export default function MainLayout() {
   const location = useLocation()
-  const isLogin = location.pathname === '/login'
+  const isAuthStandalone = location.pathname === '/login' || location.pathname === '/forgot-password'
 
   return (
     <div className="flex min-h-screen flex-col bg-[#fbfaf7]">
@@ -15,10 +15,10 @@ export default function MainLayout() {
         Lewati ke konten utama
       </a>
 
-      {!isLogin ? <Navbar /> : null}
+      {!isAuthStandalone ? <Navbar /> : null}
 
-      <main id="konten-utama" className={isLogin ? 'flex-1' : 'flex-1'}>
-        {isLogin ? (
+      <main id="konten-utama" className="flex-1">
+        {isAuthStandalone ? (
           <Outlet />
         ) : (
           <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -27,7 +27,7 @@ export default function MainLayout() {
         )}
       </main>
 
-      {!isLogin ? <Footer /> : null}
+      {!isAuthStandalone ? <Footer /> : null}
     </div>
   )
 }

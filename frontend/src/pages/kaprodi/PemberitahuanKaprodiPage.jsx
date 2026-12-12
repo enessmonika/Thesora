@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from 'react'
-import { getKaprodiNotificationDetail, getKaprodiNotifications } from '../../services/notificationService.js'
+import { Link } from 'react-router-dom'
+import { getKaprodiNotificationDetail, getKaprodiNotifications, markAllKaprodiNotificationsRead, markKaprodiNotificationRead } from '../../services/notificationService.js'
 
 function formatDateTime(value) {
   if (!value) return '-'
@@ -16,6 +17,10 @@ function categoryLabel(eventType, targetType) {
     submission_approved: 'Pengajuan Disetujui',
     submission_rejected: 'Pengajuan Ditolak',
     supervisor_assigned: 'Penetapan Pembimbing',
+    supervisor_selection_submitted: 'Pilihan Pembimbing Menunggu Peninjauan',
+    supervisor_selection_resubmitted: 'Pilihan Pembimbing Dikirim Ulang',
+    supervisor_selection_approved: 'Pilihan Pembimbing Disetujui',
+    supervisor_selection_returned: 'Pilihan Pembimbing Perlu Perbaikan',
     submission_status_changed: 'Perubahan Status',
   }
   if (eventType && map[eventType]) return map[eventType]
@@ -72,11 +77,27 @@ export default function PemberitahuanKaprodiPage() {
     try {
       const data = await getKaprodiNotificationDetail(id)
       setDetail(data)
+      const source = items.find((item) => item.id === id)
+      if (source && !source.is_read) {
+        await markKaprodiNotificationRead(id)
+        setItems((prev) => prev.map((n) => n.id === id ? { ...n, is_read: true, read_count: (n.read_count || 0) + 1, unread_count: Math.max((n.unread_count || 0) - 1, 0) } : n))
+        window.dispatchEvent(new CustomEvent('thesora:notifications-updated'))
+      }
     } catch (err) {
       const status = err?.response?.status
       setDetailError(status === 404 ? 'Detail notifikasi tidak ditemukan.' : (err?.response?.data?.detail || 'Gagal memuat detail notifikasi.'))
     } finally {
       setDetailLoading(false)
+    }
+  }
+
+  async function markAll() {
+    try {
+      await markAllKaprodiNotificationsRead()
+      setItems((prev) => prev.map((n) => ({ ...n, is_read: true, read_count: n.recipient_count || n.read_count || 0, unread_count: 0 })))
+      window.dispatchEvent(new CustomEvent('thesora:notifications-updated'))
+    } catch {
+      // status bisa dicoba ulang
     }
   }
 
@@ -89,9 +110,10 @@ export default function PemberitahuanKaprodiPage() {
             <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-brand-900">Pemberitahuan</h2>
             <p className="mt-1 text-sm text-brand-600">Notifikasi otomatis dari aktivitas sistem Thesora. Daftar ini diperbarui ketika ada peristiwa penting.</p>
           </div>
-          <button type="button" onClick={load} className="inline-flex items-center justify-center rounded-xl border border-brand-200 bg-white px-4 py-2.5 text-sm font-medium text-brand-700 hover:bg-brand-50">
-            Muat Ulang
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={load} className="inline-flex items-center justify-center rounded-xl border border-brand-200 bg-white px-4 py-2.5 text-sm font-medium text-brand-700 hover:bg-brand-50">Muat Ulang</button>
+            <button type="button" onClick={markAll} className="inline-flex items-center justify-center rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800">Tandai semua dibaca</button>
+          </div>
         </div>
 
         <div className="px-5 py-4 sm:px-6">
@@ -127,7 +149,10 @@ export default function PemberitahuanKaprodiPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((item) => (
+                  {items.map((item) => {
+                    const selectionMatch = String(item.event_key || '').match(/^supervisor_selection_(?:submitted|resubmitted):(\d+)$/)
+                    const requestId = selectionMatch?.[1] || ''
+                    return (
                     <tr key={item.id} className="border-b border-brand-50 align-top">
                       <td className="py-3 pr-3 text-brand-700 whitespace-nowrap">{formatDateTime(item.created_at)}</td>
                       <td className="py-3 pr-3">
@@ -144,10 +169,11 @@ export default function PemberitahuanKaprodiPage() {
                         <span className="ml-1 text-xs text-brand-500">(baca/belum)</span>
                       </td>
                       <td className="py-3">
-                        <button type="button" onClick={() => openDetail(item.id)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">Detail</button>
+                        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => openDetail(item.id)} className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">Detail</button>{item.event_type === 'supervisor_selection_submitted' || item.event_type === 'supervisor_selection_resubmitted' ? <Link to={requestId ? `/kaprodi/penetapan-pembimbing?request_id=${requestId}` : '/kaprodi/penetapan-pembimbing'} className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Buka pilihan pembimbing</Link> : null}</div>
                       </td>
                     </tr>
-                  ))}
+                    )
+                  })}
                 </tbody>
               </table>
             </div>

@@ -21,7 +21,7 @@ class ThesisSubmission(Base):
     __tablename__ = "thesis_submissions"
     __table_args__ = (
         CheckConstraint(
-            "status IN ('menunggu_peninjauan', 'ditetapkan', 'ditolak')",
+            "status IN ('menunggu_peninjauan', 'diterima', 'ditetapkan', 'ditolak')",
             name="chk_thesis_submissions_status",
         ),
     )

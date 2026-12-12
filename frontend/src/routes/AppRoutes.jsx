@@ -20,6 +20,7 @@ import KaprodiHomePage from '../pages/kaprodi/KaprodiHomePage.jsx'
 import DataMahasiswaPage from '../pages/kaprodi/DataMahasiswaPage.jsx'
 import DataDosenPage from '../pages/kaprodi/DataDosenPage.jsx'
 import PeninjauanPengajuanPage from '../pages/kaprodi/PeninjauanPengajuanPage.jsx'
+import PenetapanDosenPembimbingPage from '../pages/kaprodi/PenetapanDosenPembimbingPage.jsx'
 import PemberitahuanKaprodiPage from '../pages/kaprodi/PemberitahuanKaprodiPage.jsx'
 import ProfilKaprodiPage from '../pages/kaprodi/ProfilKaprodiPage.jsx'
 import PemberitahuanMahasiswaPage from '../pages/mahasiswa/PemberitahuanMahasiswaPage.jsx'
@@ -62,6 +63,7 @@ const kaprodiItems = [
   { to: '/kaprodi/mahasiswa', label: 'Data Mahasiswa', icon: UsersIcon },
   { to: '/kaprodi/dosen', label: 'Data Dosen', icon: CapIcon },
   { to: '/kaprodi/pengajuan', label: 'Peninjauan Pengajuan', icon: DocIcon },
+  { to: '/kaprodi/penetapan-pembimbing', label: 'Peninjauan Pembimbing', icon: UsersIcon },
   { to: '/kaprodi/pemberitahuan', label: 'Pemberitahuan', icon: BellIcon },
 ]
 
@@ -99,6 +101,7 @@ export default function AppRoutes() {
         <Route path="mahasiswa" element={<DataMahasiswaPage />} />
         <Route path="dosen" element={<DataDosenPage />} />
         <Route path="pengajuan" element={<PeninjauanPengajuanPage />} />
+        <Route path="penetapan-pembimbing" element={<PenetapanDosenPembimbingPage />} />
         <Route path="pemberitahuan" element={<PemberitahuanKaprodiPage />} />
         <Route path="profil" element={<ProfilKaprodiPage />} />
         <Route path="pengaturan" element={<Navigate to="/kaprodi/profil" replace />} />

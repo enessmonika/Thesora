@@ -86,6 +86,7 @@ class LecturerUpdate(BaseModel):
 class LecturerQuotaResponse(BaseModel):
     max_quota: int
     used_quota: int
+    reserved_quota: int = 0
     remaining_quota: int
     is_full: bool
 
@@ -109,6 +110,7 @@ class StudentLecturerOptionResponse(BaseModel):
     is_active: bool
     max_quota: int
     used_quota: int
+    reserved_quota: int = 0
     remaining_quota: int
     is_available: bool
 

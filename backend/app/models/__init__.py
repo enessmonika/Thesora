@@ -11,6 +11,7 @@ from app.models.notification import Notification
 from app.models.notification_recipient import NotificationRecipient
 from app.models.student import Student
 from app.models.supervisor_assignment import SupervisorAssignment
+from app.models.supervisor_selection_request import SupervisorSelectionRequest
 from app.models.thesis_submission import ThesisSubmission
 from app.models.user import User
 
@@ -22,6 +23,7 @@ __all__ = [
     "LecturerQuota",
     "ThesisSubmission",
     "SupervisorAssignment",
+    "SupervisorSelectionRequest",
     "AcademicCardImage",
     "Notification",
     "NotificationRecipient",

@@ -98,6 +98,11 @@ export async function rejectKaprodiSubmission(submissionId, notes) {
   return response.data
 }
 
+export async function acceptKaprodiSubmission(submissionId) {
+  const response = await api.patch(`/api/kaprodi/thesis-submissions/${submissionId}/status`, { status: 'diterima' })
+  return response.data
+}
+
 export async function assignKaprodiSupervisors(submissionId, payload) {
   const response = await api.post(`/api/kaprodi/thesis-submissions/${submissionId}/assignments`, payload)
   return response.data

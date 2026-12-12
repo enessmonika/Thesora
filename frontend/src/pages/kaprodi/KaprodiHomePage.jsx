@@ -9,6 +9,7 @@ import { API_BASE_URL } from '../../services/api.js'
 
 const STATUS_LABELS = {
   menunggu_peninjauan: 'Menunggu peninjauan',
+  diterima: 'Diterima',
   ditolak: 'Ditolak',
   ditetapkan: 'Ditetapkan',
 }
@@ -16,6 +17,7 @@ const STATUS_LABELS = {
 // Selaras dengan badge status pada Dashboard Mahasiswa.
 const STATUS_STYLES = {
   menunggu_peninjauan: 'bg-amber-50 text-amber-800 ring-amber-200',
+  diterima: 'bg-blue-50 text-blue-700 ring-blue-200',
   ditolak: 'bg-red-50 text-red-700 ring-red-200',
   ditetapkan: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
 }

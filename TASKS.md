@@ -165,3 +165,23 @@ Proyek dianggap siap untuk evaluasi/demonstrasi ketika:
 - [ ] Aturan pengembangan dan pengujian pada `RULES.md` dipatuhi.
 - [ ] Penetapan dua pembimbing terbukti atomik, aman terhadap proses bersamaan, dan tidak menyebabkan over-quota.
 - [ ] Dokumentasi menjalankan aplikasi dan data simulasi demonstrasi tersedia.
+
+## Alur Bisnis Terkini — Pengajuan Judul, Pilihan Pembimbing, Peninjauan Kaprodi (override jalur lama)
+
+- [x] Penerimaan/penolakan judul Kaprodi tetap memakai PATCH `/api/kaprodi/thesis-submissions/{submission_id}/status`; `diterima`, `ditolak`, `menunggu_peninjauan`, `ditetapkan`.
+- [x] Pilihan mahasiswa tidak lagi memanggil `assign_supervisors()`; `POST /api/mahasiswa/supervisor-registrations` membuat `supervisor_selection_requests` status `menunggu_peninjauan`.
+- [x] Reservasi kuota `lecturer_quotas.reserved_quota`; check `used_quota + reserved_quota <= max_quota`; lock `FOR UPDATE`; order `lecturer_id`; max per dosen tidak ditingkatkan; atomik P1/P2.
+- [x] Notifikasi `supervisor_selection_submitted`, event key idempotent, penerima Kaprodi aktif, data mahasiswa/P1/P2/judul.
+- [x] Halaman Kaprodi `PenetapanDosenPembimbingPage` diarahkan ulang sebagai peninjauan pilihan, bukan penetapan langsung.
+- [x] Endpoint Kaprodi `GET /api/kaprodi/supervisor-selection-requests`, `GET .../{id}`, `POST .../{id}/approve`, `POST .../{id}/return`.
+- [x] Persetujuan Kaprodi membuat penetapan final hanya di tahap ini; konversi reserved->used; `supervisor_assignments`; judul `ditetapkan`; `reviewed_at/reviewed_by_user_id` permintaan; `assigned_at`; `assigned_by_user_id` akun mahasiswa; judul `reviewed_*` penerimaan tidak ditimpa.
+- [x] Pengembalian Kaprodi `perlu_perbaikan`, alasan wajib, lepas reservasi, tidak membuat penetapan, judul tetap `diterima`, notifikasi mahasiswa.
+- [x] Status frontend mahasiswa/Kaprodi; double-submit guard; P1/P2 disabled saat `menunggu_peninjauan`.
+- [x] Migration `20261212_add_diterima_status_to_thesis_submissions.sql`, `20261212_create_supervisor_selection_requests.sql`, `20261212_add_reserved_quota_to_lecturer_quotas.sql`. Backup lokal dibuat sebelum migration.
+- [x] Fitur SK dihapus dari aplikasi sesuai keputusan pemilik proyek; tabel `thesis_decrees` dan 2 catatan historis dipertahankan sebagai arsip (tidak dipakai aplikasi), tanpa migration drop.
+
+### Batas verifikasi
+- Frontend `npm run build` PASS.
+- Backend `compileall` PASS.
+- Skenario layanan terisolasi + rollback PASS untuk pending/reservasi, approve/used/final, no assignment sebelum persetujuan, no double processing, return/release/reselect.
+- Concurrency test dan browser E2E belum diklaim selesai kecuali dilaporkan eksplisit.

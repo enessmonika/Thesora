@@ -17,9 +17,12 @@ from app.models.thesis_submission import ThesisSubmission
 from app.services.notification_service import create_event_notification
 
 PENDING_STATUS = "menunggu_peninjauan"
+ACCEPTED_STATUS = "diterima"
 ASSIGNED_STATUS = "ditetapkan"
 REJECTED_STATUS = "ditolak"
-ACTIVE_SUBMISSION_STATUSES = (PENDING_STATUS, ASSIGNED_STATUS)
+# Status pengajuan yang masih "aktif" untuk mahasiswa (mencegah penetapan ganda
+# pada pengajuan lain). Termasuk diterima (menunggu penetapan pembimbing).
+ACTIVE_SUBMISSION_STATUSES = (PENDING_STATUS, ACCEPTED_STATUS, ASSIGNED_STATUS)
 
 MYSQL_DUPLICATE_ENTRY = 1062
 MYSQL_LOCK_WAIT_TIMEOUT = 1205
@@ -171,9 +174,21 @@ def _assign_supervisors_in_transaction(
         raise SupervisorAssignmentError(
             "Pengajuan sudah ditetapkan."
         )
-    if submission.status != PENDING_STATUS:
+    # Penetapan diizinkan hanya setelah pengajuan diterima Kaprodi.
+    if submission.status != ACCEPTED_STATUS:
         raise SupervisorAssignmentError(
-            "Status pengajuan tidak dapat ditetapkan."
+            "Pengajuan harus diterima Kaprodi sebelum dapat ditetapkan pembimbing."
+        )
+
+    # Jalur penetapan final melalui permintaan pilihan mahasiswa + persetujuan Kaprodi.
+    from app.models.supervisor_selection_request import SupervisorSelectionRequest
+    has_pending_selection = db.execute(
+        select(SupervisorSelectionRequest.id)
+        .where(SupervisorSelectionRequest.submission_id == submission_id, SupervisorSelectionRequest.status == "menunggu_peninjauan")
+    ).scalar_one_or_none()
+    if has_pending_selection is not None:
+        raise SupervisorAssignmentError(
+            "Ada pilihan pembimbing mahasiswa yang menunggu peninjauan. Gunakan persetujuan pilihan Kaprodi."
         )
 
     # Kunci baris mahasiswa untuk menyerialkan seluruh percobaan penetapan
@@ -266,7 +281,7 @@ def _assign_supervisors_in_transaction(
         update(ThesisSubmission)
         .where(
             ThesisSubmission.id == submission_id,
-            ThesisSubmission.status == PENDING_STATUS,
+            ThesisSubmission.status == ACCEPTED_STATUS,
         )
         .values(
             status=ASSIGNED_STATUS,

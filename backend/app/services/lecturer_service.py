@@ -92,9 +92,10 @@ def _ensure_quota_row(db: Session, lecturer: Lecturer, *, max_quota: int) -> Lec
         db.add(quota)
         lecturer.quota = quota
         return quota
-    if max_quota < quota.used_quota:
+    reserved_quota = int(getattr(quota, "reserved_quota", 0) or 0)
+    if max_quota < int(quota.used_quota) + reserved_quota:
         raise LecturerServiceError(
-            "Kuota maksimal tidak boleh lebih kecil dari kuota yang sudah terpakai.",
+            "Kuota maksimal tidak boleh lebih kecil dari kuota terpakai + reservasi aktif.",
             status_code=409,
         )
     quota.max_quota = max_quota
@@ -105,10 +106,12 @@ def _quota_payload(lecturer: Lecturer) -> dict:
     quota = lecturer.quota
     max_quota = int(quota.max_quota) if quota else 0
     used_quota = int(quota.used_quota) if quota else 0
-    remaining = max(max_quota - used_quota, 0)
+    reserved_quota = int(getattr(quota, "reserved_quota", 0) or 0) if quota else 0
+    remaining = max(max_quota - used_quota - reserved_quota, 0)
     return {
         "max_quota": max_quota,
         "used_quota": used_quota,
+        "reserved_quota": reserved_quota,
         "remaining_quota": remaining,
         "is_full": remaining <= 0,
     }
@@ -138,6 +141,7 @@ def serialize_student_lecturer_option(lecturer: Lecturer) -> dict:
         "is_active": bool(lecturer.is_active),
         "max_quota": payload["max_quota"],
         "used_quota": payload["used_quota"],
+        "reserved_quota": payload.get("reserved_quota", 0),
         "remaining_quota": payload["remaining_quota"],
         "is_available": bool(lecturer.is_active) and payload["remaining_quota"] > 0,
     }

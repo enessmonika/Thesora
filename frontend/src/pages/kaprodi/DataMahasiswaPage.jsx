@@ -211,7 +211,7 @@ export default function DataMahasiswaPage() {
       setMode(null)
       setNotice(`Mahasiswa "${target.full_name}" (${target.student_number}) berhasil dihapus.`)
     } catch (err) {
-      setError(apiMessage(err, 'Gagal menghapus data mahasiswa.'))
+      setModalError(apiMessage(err, 'Gagal menghapus data mahasiswa.'))
     } finally {
       setDeletingId(null)
     }
@@ -396,6 +396,7 @@ export default function DataMahasiswaPage() {
               <p><span className="text-red-700/80">Program Studi:</span> <span className="font-semibold text-red-900">{deleteTarget.study_program || 'Belum tersedia'}</span></p>
               <p className="mt-2 text-xs leading-5 text-red-700">Data mahasiswa akan dihapus hanya jika aman. Jika mahasiswa memiliki riwayat pengajuan/penugasan pembimbing/notifikasi/riwayat akademik yang harus dipertahankan, penghapusan akan diblokir dan data tidak berubah.</p>
             </div>
+            {modalError ? <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert">{modalError}</div> : null}
             <div className="flex flex-wrap justify-end gap-2">
               <button type="button" onClick={close} disabled={Boolean(deletingId)} className="rounded-lg border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Batal</button>
               <button type="button" onClick={confirmDelete} disabled={Boolean(deletingId)} className="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-60">{deletingId ? 'Menghapus...' : 'Hapus Mahasiswa'}</button>

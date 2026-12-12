@@ -15,6 +15,11 @@ export async function getMySupervisorAssignment() {
   return response.data
 }
 
+export async function getMySupervisorSelection() {
+  const response = await api.get('/api/mahasiswa/supervisor-selection')
+  return response.data
+}
+
 
 export async function getKaprodiLecturers() {
   const response = await api.get('/api/kaprodi/lecturers')

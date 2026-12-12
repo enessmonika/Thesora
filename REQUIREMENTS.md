@@ -35,7 +35,7 @@ Pengguna aplikasi hanya dua jenis:
 - Memiliki akun login.
 - Mengelola data dosen (termasuk data kuota bimbingan) di dalam sistem.
 - Meninjau pengajuan tugas akhir dari mahasiswa.
-- Menetapkan dua dosen pembimbing untuk setiap mahasiswa.
+- Menyetujui pilihan dua dosen pembimbing dari mahasiswa untuk setiap pengajuan yang lolos peninjauan.
 
 Catatan penting:
 - **Dosen bukan pengguna aplikasi** dan **tidak memiliki akun login**.
@@ -58,14 +58,17 @@ Fitur utama yang tersedia bagi Kaprodi:
 - Mengatur kuota bimbingan masing-masing dosen.
 - Melihat daftar pengajuan tugas akhir dari mahasiswa.
 - Meninjau detail pengajuan mahasiswa (judul tugas akhir dan informasi penelitian yang diperlukan).
-- Menetapkan **Pembimbing 1** dan **Pembimbing 2** untuk setiap mahasiswa berdasarkan pengajuan yang ditinjau.
+- Menyetujui pilihan **Pembimbing 1** dan **Pembimbing 2** mahasiswa atau mengembalikannya untuk perbaikan; Kaprodi tidak mengganti pilihan secara diam-diam.
 - Memantau kuota dosen (kuota maksimal, terpakai, dan sisa) berdasarkan penetapan pembimbing yang berhasil disimpan.
 
 ## 7) Aturan Bisnis
 - Pengguna aplikasi hanya Mahasiswa dan Kaprodi.
 - Dosen tidak memiliki akun dan tidak login ke aplikasi.
-- **Mahasiswa tidak memilih dosen pembimbing.** Mahasiswa hanya mengajukan judul tugas akhir beserta informasi penelitian yang diperlukan.
-- Kaprodi memeriksa pengajuan mahasiswa dan menentukan dua dosen pembimbing untuk setiap mahasiswa.
+- Mahasiswa tidak dapat memilih dosen pembimbing sebelum judul berstatus `diterima`.
+- Setelah judul diterima, mahasiswa memilih **Pembimbing 1** dan **Pembimbing 2**; kedua dosen wajib berbeda, aktif, memiliki kuota, dan memiliki sisa kuota.
+- Pengiriman pilihan membuat `SupervisorSelectionRequest` berstatus `menunggu_peninjauan` dan reservasi kuota; belum membuat penugasan final.
+- Kaprodi memeriksa pilihan mahasiswa, lalu menyetujui (`disetujui`) atau mengembalikan (`perlu_perbaikan`, alasan wajib).
+- Saat disetujui, sistem membuat `SupervisorAssignment`, mengonversi reservasi menjadi kuota terpakai, dan mengubah judul menjadi `ditetapkan`.
 - Setiap mahasiswa memiliki **Pembimbing 1** dan **Pembimbing 2**.
 - Data kedua dosen pembimbing dikelola oleh Kaprodi.
 - Setiap dosen memiliki **kuota bimbingan masing-masing**.
@@ -117,7 +120,7 @@ Sistem harus menjamin integritas kuota saat penetapan pembimbing, termasuk ketik
 ## 10) Batasan Proyek
 - Pengguna aplikasi hanya **Mahasiswa** dan **Kaprodi**.
 - **Dosen tidak memiliki akun login** dan tidak menggunakan aplikasi secara langsung.
-- Mahasiswa tidak memilih dosen pembimbing; Mahasiswa hanya mengajukan judul tugas akhir beserta informasi penelitian yang diperlukan.
+- Mahasiswa memilih P1/P2 hanya setelah judul diterima; Kaprodi meninjau pilihan sebelum penetapan final.
 - Penetapan dosen pembimbing dilakukan oleh Kaprodi.
 - Aplikasi berbasis web.
 - **Frontend menggunakan React.js**.
@@ -131,8 +134,8 @@ Sistem harus menjamin integritas kuota saat penetapan pembimbing, termasuk ketik
 ## 11) Kriteria Penerimaan
 - Dokumen kebutuhan ini tersedia dalam file `REQUIREMENTS.md` dan disusun dalam format Markdown yang rapi.
 - Ruang lingkup pengguna (Mahasiswa dan Kaprodi), ketidakberadaan akun dosen, serta pengelolaan data dosen oleh Kaprodi tercantum dengan jelas.
-- Tercantum jelas bahwa Mahasiswa tidak memilih dosen, melainkan mengajukan judul tugas akhir dan informasi penelitian yang diperlukan.
-- Tercantum jelas bahwa Kaprodi menetapkan **Pembimbing 1** dan **Pembimbing 2** untuk setiap mahasiswa.
+- Tercantum jelas bahwa Mahasiswa memilih dosen hanya setelah judul diterima; Kaprodi meninjau dan menyetujui pilihan.
+- Tercantum jelas bahwa Kaprodi menyetujui pilihan **Pembimbing 1** dan **Pembimbing 2** mahasiswa, bukan menggantinya secara diam-diam.
 - Teknologi yang digunakan (React.js sebagai frontend, FastAPI/Python sebagai backend, REST API, MariaDB sebagai DBMS, XAMPP sebagai lingkungan lokal layanan MariaDB, tanggung jawab backend, dan jaminan transaksi database) tercantum dengan jelas.
 - Aturan bisnis mencakup: pemeriksaan kuota kedua dosen, kuota bertambah hanya setelah penetapan berhasil disimpan, keamanan terhadap proses bersamaan, dan pembatalan transaksi tanpa penyimpanan sebagian jika salah satu kuota tidak tersedia.
 - Persyaratan fungsional dan nonfungsional, batasan proyek, serta kriteria penerimaan terdokumentasi.

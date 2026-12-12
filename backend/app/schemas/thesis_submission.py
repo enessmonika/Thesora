@@ -83,25 +83,33 @@ class KaprodiThesisSubmissionListItemResponse(BaseModel):
     profile_photo_url: str | None = None
 
 
-class KaprodiThesisSubmissionRejectRequest(BaseModel):
-    """Request penolakan pengajuan oleh Kaprodi.
+class KaprodiThesisSubmissionStatusUpdateRequest(BaseModel):
+    """Request pembaruan status pengajuan oleh Kaprodi.
 
-    Endpoint status hanya boleh menghasilkan status `ditolak`. Status
-    `ditetapkan` hanya boleh dihasilkan oleh proses penetapan pembimbing.
+    Status yang diizinkan melalui endpoint ini:
+    - `ditolak` (wajib menyertakan catatan/alasan)
+    - `diterima`
+
+    Status `ditetapkan` hanya boleh dihasilkan oleh proses penetapan pembimbing.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    status: Literal["ditolak"]
-    notes: str = Field(min_length=1)
+    status: Literal["ditolak", "diterima"]
+    notes: str | None = None
 
     @field_validator("notes")
     @classmethod
-    def validate_notes_not_blank(cls, value: str) -> str:
+    def validate_notes(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
         normalized = value.strip()
-        if normalized == "":
-            raise ValueError("Alasan penolakan tidak boleh kosong.")
-        return normalized
+        return normalized or None
+
+
+# Alias kompatibilitas untuk import lama.
+KaprodiThesisSubmissionRejectRequest = KaprodiThesisSubmissionStatusUpdateRequest
+KaprodiThesisSubmissionAcceptRequest = KaprodiThesisSubmissionStatusUpdateRequest
 
 
 class KaprodiThesisSubmissionStatusResponse(KaprodiThesisSubmissionListItemResponse):

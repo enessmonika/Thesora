@@ -247,7 +247,7 @@ def create_notification(
         raise
 
 
-def list_kaprodi_notifications(db: Session, *, limit: int = 50, offset: int = 0) -> list[dict]:
+def list_kaprodi_notifications(db: Session, *, limit: int = 50, offset: int = 0, recipient_user_id: int | None = None) -> list[dict]:
     limit = max(1, min(int(limit or 50), 100))
     offset = max(0, int(offset or 0))
 
@@ -272,7 +272,22 @@ def list_kaprodi_notifications(db: Session, *, limit: int = 50, offset: int = 0)
         .limit(limit)
         .offset(offset)
     )
+    if recipient_user_id is not None:
+        stmt = stmt.where(
+            Notification.id.in_(
+                select(NotificationRecipient.notification_id).where(NotificationRecipient.recipient_user_id == recipient_user_id)
+            )
+        )
     rows = db.execute(stmt).all()
+    own_read: dict[int, bool] = {}
+    if recipient_user_id is not None and rows:
+        notification_ids = [int(notification.id) for notification, _, _ in rows]
+        recipient_rows = db.execute(
+            select(NotificationRecipient)
+            .where(NotificationRecipient.notification_id.in_(notification_ids))
+            .where(NotificationRecipient.recipient_user_id == recipient_user_id)
+        ).scalars().all()
+        own_read = {int(rec.notification_id): rec.read_at is not None for rec in recipient_rows}
     items: list[dict] = []
     for notification, recipient_count, read_count in rows:
         rc = int(recipient_count or 0)
@@ -286,6 +301,8 @@ def list_kaprodi_notifications(db: Session, *, limit: int = 50, offset: int = 0)
                 "body_preview": preview,
                 "target_type": notification.target_type,
                 "event_type": notification.event_type,
+                "event_key": notification.event_key,
+                "is_read": own_read.get(int(notification.id), False),
                 "created_at": notification.created_at,
                 "recipient_count": rc,
                 "read_count": rdc,
@@ -295,10 +312,18 @@ def list_kaprodi_notifications(db: Session, *, limit: int = 50, offset: int = 0)
     return items
 
 
-def get_kaprodi_notification_detail(db: Session, notification_id: int) -> dict:
+def get_kaprodi_notification_detail(db: Session, notification_id: int, recipient_user_id: int | None = None) -> dict:
     notification = db.execute(select(Notification).where(Notification.id == notification_id)).scalar_one_or_none()
     if notification is None:
         raise NotificationError("Pemberitahuan tidak ditemukan.", status_code=404)
+    if recipient_user_id is not None:
+        own_recipient = db.execute(
+            select(NotificationRecipient.id)
+            .where(NotificationRecipient.notification_id == notification_id)
+            .where(NotificationRecipient.recipient_user_id == recipient_user_id)
+        ).scalar_one_or_none()
+        if own_recipient is None:
+            raise NotificationError("Pemberitahuan tidak ditemukan.", status_code=404)
 
     stmt = (
         select(NotificationRecipient, User, Student)

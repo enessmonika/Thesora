@@ -76,6 +76,8 @@ class KaprodiNotificationListItemResponse(BaseModel):
     body_preview: str
     target_type: str
     event_type: str | None = None
+    event_key: str | None = None
+    is_read: bool = False
     created_at: datetime
     recipient_count: int
     read_count: int

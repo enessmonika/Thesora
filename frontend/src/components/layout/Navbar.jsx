@@ -20,7 +20,7 @@ function BrandCenter() {
   return (
     <Link to="/" className={`inline-flex items-center justify-center rounded-md ${focusClass}`} aria-label="Thesora - kembali ke beranda">
       <img
-        src="/images/thesora-logo-transparent.png"
+        src="/images/thesora-hero-logo-transparent.png"
         alt="Thesora - Thesis Supervision and Management Platform"
         className="h-14 w-auto max-w-[220px] object-contain sm:h-16 sm:max-w-[260px] lg:h-[72px] lg:max-w-[300px]"
         draggable="false"

@@ -11,7 +11,7 @@ export default function BrandLogo({
 }) {
   const content = (
     <img
-      src="/images/thesora-logo-transparent.png"
+      src="/images/thesora-hero-logo-transparent.png"
       alt="Thesora"
       className={`h-12 w-auto max-w-[240px] object-contain ${markClassName}`.trim()}
       draggable="false"

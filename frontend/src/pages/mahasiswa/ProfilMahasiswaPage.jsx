@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import PasswordInput from '../../components/common/PasswordInput.jsx'
+import { createPortal } from 'react-dom'
 import { useAuth } from '../../contexts/AuthContext.jsx'
-import { changePassword } from '../../services/authService.js'
 import { fetchMyProfilePhotoBlob, uploadMyProfilePhoto } from '../../services/profileService.js'
 
 function valueOrFallback(value) {
@@ -35,8 +34,6 @@ function Field({ label, value }) {
   )
 }
 
-const EMPTY_PASSWORD_FORM = { currentPassword: '', newPassword: '', confirmPassword: '' }
-
 export default function ProfilMahasiswaPage() {
   const { user, refreshMe, bumpProfilePhotoVersion } = useAuth()
   const [photoUrl, setPhotoUrl] = useState(null)
@@ -44,13 +41,8 @@ export default function ProfilMahasiswaPage() {
   const [photoError, setPhotoError] = useState('')
   const [photoVersion, setPhotoVersion] = useState(0)
 
-  const [passwordForm, setPasswordForm] = useState(EMPTY_PASSWORD_FORM)
-  const [passwordError, setPasswordError] = useState('')
-  const [passwordNotice, setPasswordNotice] = useState('')
-  const [passwordSaving, setPasswordSaving] = useState(false)
-  const [passwordExpanded, setPasswordExpanded] = useState(false)
-
   const [menuOpen, setMenuOpen] = useState(false)
+  const [showUploadAction, setShowUploadAction] = useState(false)
   const [photoUploading, setPhotoUploading] = useState(false)
   const [photoMessage, setPhotoMessage] = useState('')
   const [photoMessageType, setPhotoMessageType] = useState('success')
@@ -67,6 +59,9 @@ export default function ProfilMahasiswaPage() {
   const photoUploadingRef = useRef(false)
   const photoMessageTimeoutRef = useRef(null)
   const fileRef = useRef(null)
+  const cameraBtnRef = useRef(null)
+  const uploadPopoverRef = useRef(null)
+  const [popoverPos, setPopoverPos] = useState({ top: 0, left: 0 })
 
   const CROP_SIZE = 280
   const OUTPUT_SIZE = 512
@@ -136,60 +131,49 @@ export default function ProfilMahasiswaPage() {
     }, 5500)
   }
 
-  async function handlePasswordChange(event) {
-    event.preventDefault()
-    if (passwordSaving) return
-    setPasswordError('')
-    setPasswordNotice('')
 
-    const currentPassword = passwordForm.currentPassword
-    const newPassword = passwordForm.newPassword
-    const confirmPassword = passwordForm.confirmPassword
 
-    if (!currentPassword || !newPassword || !confirmPassword) {
-      setPasswordError('Semua field password wajib diisi.')
-      return
-    }
-    if (newPassword.length < 8) {
-      setPasswordError('Password baru minimal 8 karakter.')
-      return
-    }
-    if (newPassword === currentPassword) {
-      setPasswordError('Password baru harus berbeda dari password saat ini.')
-      return
-    }
-    if (newPassword !== confirmPassword) {
-      setPasswordError('Konfirmasi password baru tidak sama dengan password baru.')
-      return
-    }
-
-    setPasswordSaving(true)
-    try {
-      await changePassword({
-        current_password: currentPassword,
-        new_password: newPassword,
-        confirm_password: confirmPassword,
-      })
-      setPasswordForm({ ...EMPTY_PASSWORD_FORM })
-      setPasswordError('')
-      setPasswordNotice('Password berhasil diperbarui.')
-      setPasswordExpanded(false)
-      try { await refreshMe() } catch { /* Password sudah berhasil; sesi login tetap aktif. */ }
-    } catch (error) {
-      const detail = error?.response?.data?.detail
-      if (typeof detail === 'string' && detail.trim()) setPasswordError(detail)
-      else if (!error?.response) setPasswordError('Server tidak dapat dihubungi. Periksa koneksi backend.')
-      else if (error?.response?.status === 401) setPasswordError('Sesi tidak valid. Silakan login kembali.')
-      else setPasswordError('Gagal memperbarui password. Periksa password saat ini dan coba lagi.')
-    } finally {
-      setPasswordSaving(false)
-    }
+  function updatePopoverPos() {
+    const btn = cameraBtnRef.current
+    if (!btn) return
+    const r = btn.getBoundingClientRect()
+    setPopoverPos({ top: r.bottom + 10, left: Math.max(8, r.left - 8) })
   }
 
   function handlePhotoPick() {
     if (photoUploadingRef.current) return
     setMenuOpen((v) => !v)
   }
+  function handleCameraToggle() {
+    if (photoUploadingRef.current) return
+    setMenuOpen(false)
+    setShowUploadAction((v) => {
+      const next = !v
+      if (next) requestAnimationFrame(updatePopoverPos)
+      return next
+    })
+  }
+
+  useEffect(() => {
+    if (!showUploadAction) return
+    updatePopoverPos()
+    function handleOutside(e) {
+      const t = e.target
+      if (cameraBtnRef.current?.contains(t) || uploadPopoverRef.current?.contains(t)) return
+      setShowUploadAction(false)
+    }
+    function handleReposition() { updatePopoverPos() }
+    document.addEventListener('mousedown', handleOutside)
+    document.addEventListener('touchstart', handleOutside)
+    window.addEventListener('resize', handleReposition)
+    window.addEventListener('scroll', handleReposition, true)
+    return () => {
+      document.removeEventListener('mousedown', handleOutside)
+      document.removeEventListener('touchstart', handleOutside)
+      window.removeEventListener('resize', handleReposition)
+      window.removeEventListener('scroll', handleReposition, true)
+    }
+  }, [showUploadAction])
   function handleUploadPick() {
     if (photoUploadingRef.current) return
     setMenuOpen(false)
@@ -337,6 +321,7 @@ export default function ProfilMahasiswaPage() {
       setPhotoVersion((v) => v + 1)
       bumpProfilePhotoVersion()
       showPhotoMessage('Foto profil berhasil diperbarui.', 'success')
+      setShowUploadAction(false)
       closeCrop()
     } catch (err) {
       const detail = err?.response?.data?.detail
@@ -353,12 +338,6 @@ export default function ProfilMahasiswaPage() {
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-brand-100 bg-white shadow-soft overflow-hidden">
-        <div className="border-b border-brand-100 px-5 py-4 sm:px-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Profil Mahasiswa</p>
-          <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-brand-900">Identitas Mahasiswa</h2>
-          <p className="mt-1 text-sm text-brand-600">Data ini diambil dari akun Anda yang sedang login.</p>
-        </div>
-
         <div className="px-5 py-5 sm:px-6 sm:py-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
             <div className="flex flex-col items-start">
@@ -406,18 +385,48 @@ export default function ProfilMahasiswaPage() {
                 ) : null}
 
                 <button
+                  ref={cameraBtnRef}
                   type="button"
-                  onClick={handlePhotoPick}
+                  onClick={handleCameraToggle}
                   disabled={photoUploading}
-                  className="absolute -bottom-2 -right-2 inline-flex size-8 items-center justify-center rounded-full bg-brand-900 text-white shadow-card ring-[3px] ring-white hover:bg-brand-800 disabled:cursor-wait disabled:opacity-70"
-                  aria-label="Menu foto profil"
-                  aria-haspopup="menu"
-                  aria-expanded={menuOpen}
+                  className={`absolute -bottom-2 -right-2 inline-flex size-8 items-center justify-center rounded-full text-white shadow-card ring-[3px] ring-white transition-colors duration-200 motion-reduce:transition-none disabled:cursor-wait disabled:opacity-70 ${showUploadAction ? 'bg-brand-700 hover:bg-brand-800' : 'bg-brand-900 hover:bg-brand-800'}`}
+                  aria-label={showUploadAction ? 'Sembunyikan opsi unggah foto' : 'Tampilkan opsi unggah foto'}
+                  aria-expanded={showUploadAction}
+                  aria-haspopup="dialog"
+                  aria-controls="mahasiswa-photo-upload-action"
+                  title={showUploadAction ? 'Tutup opsi unggah foto' : 'Unggah foto'}
                 >
                   <CameraIcon className="size-4" />
                 </button>
                 <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handlePhotoChange} />
               </div>
+              {typeof document !== 'undefined'
+                ? createPortal(
+                    <div
+                      ref={uploadPopoverRef}
+                      id="mahasiswa-photo-upload-action"
+                      role="dialog"
+                      aria-label="Opsi unggah foto"
+                      aria-hidden={!showUploadAction}
+                      style={{ position: 'fixed', top: popoverPos.top, left: popoverPos.left, zIndex: 60 }}
+                      className={`origin-top-left transition-all duration-200 motion-reduce:transition-none ${showUploadAction ? 'opacity-100 translate-y-0 scale-100 ease-out' : 'opacity-0 -translate-y-1 scale-95 pointer-events-none ease-in'}`}
+                    >
+                      <div className="rounded-xl border border-brand-100 bg-white p-1.5 shadow-[0_10px_28px_rgba(77,45,24,0.14)] ring-1 ring-black/5">
+                        <button
+                          type="button"
+                          onClick={() => { setShowUploadAction(false); handleUploadPick() }}
+                          disabled={photoUploading || !showUploadAction}
+                          tabIndex={showUploadAction ? 0 : -1}
+                          className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-brand-800 transition-colors duration-200 hover:bg-[#F7F2EA] active:bg-[#EFE6D8] motion-reduce:transition-none disabled:cursor-wait disabled:opacity-60"
+                        >
+                          <CameraIcon className="size-4 text-brand-700" />
+                          {photoUploading ? 'Mengunggah...' : 'Unggah Foto'}
+                        </button>
+                      </div>
+                    </div>,
+                    document.body,
+                  )
+                : null}
               {photoError ? <p className="mt-2 max-w-[180px] text-xs text-brand-500">{photoError}</p> : null}
               {photoMessage ? (
                 <div className={`mt-2 w-full max-w-[220px] rounded-lg border px-3 py-1.5 text-xs leading-5 ${photoMessageType === 'error' ? 'border-red-200 bg-red-50 text-red-700' : 'border-[#DDD0BE] bg-[#F7F2EA] text-brand-700'}`} role={photoMessageType === 'error' ? 'alert' : 'status'} aria-live={photoMessageType === 'error' ? 'assertive' : 'polite'}>
@@ -439,109 +448,6 @@ export default function ProfilMahasiswaPage() {
 
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Keamanan Akun mahasiswa: Ganti Password collapsible pada Profil. */}
-      <section className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-soft">
-        <div className="p-5 sm:p-6">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-500">Keamanan Akun</p>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (!passwordExpanded) setPasswordNotice('')
-              setPasswordExpanded((open) => !open)
-              setPasswordError('')
-            }}
-            aria-expanded={passwordExpanded}
-            aria-controls="profile-password-panel"
-            className="flex w-full items-center gap-4 rounded-xl border border-brand-100 bg-[#FCFAF6] px-4 py-4 text-left transition hover:border-brand-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-100"
-          >
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-900/5 text-brand-800 ring-1 ring-brand-100" aria-hidden="true">
-              <PasswordLockIcon className="size-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-serif text-lg font-semibold tracking-tight text-brand-900">Ganti Password</span>
-              <span className="mt-1 block text-sm leading-6 text-brand-500">Perbarui kata sandi akun mahasiswa Anda.</span>
-            </span>
-            <ChevronDownIcon className={`size-5 shrink-0 text-brand-500 transition-transform ${passwordExpanded ? 'rotate-180' : ''}`} />
-          </button>
-
-          {passwordNotice ? <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-700" role="status">{passwordNotice}</div> : null}
-
-          {passwordExpanded ? (
-            <div id="profile-password-panel" className="mt-4 space-y-4 border-t border-brand-100 pt-4">
-              {user?.mustChangePassword ? (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-800" role="status">
-                  Kata sandi awal dibuat otomatis berdasarkan tanggal lahir mahasiswa. Anjuran: ganti kata sandi awal dengan kata sandi pribadi minimal 8 karakter.
-                </div>
-              ) : (
-                <p className="rounded-xl border border-brand-100 bg-[#FCFAF6] px-4 py-3 text-xs leading-5 text-brand-500">
-                  Anjuran: kata sandi awal berdasarkan tanggal lahir tetap mudah diketahui; ganti dengan kata sandi pribadi minimal 8 karakter.
-                </p>
-              )}
-
-              {passwordError ? <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700" role="alert">{passwordError}</div> : null}
-
-              <form className="min-w-0 space-y-4" onSubmit={handlePasswordChange} noValidate>
-                <div>
-                  <label htmlFor="profile-current-password" className="mb-2 block text-sm font-medium text-brand-800">Password Saat Ini</label>
-                  <PasswordInput
-                    id="profile-current-password"
-                    name="currentPassword"
-                    autoComplete="current-password"
-                    value={passwordForm.currentPassword}
-                    onChange={(e) => setPasswordForm((p) => ({ ...p, currentPassword: e.target.value }))}
-                    disabled={passwordSaving}
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="profile-new-password" className="mb-2 block text-sm font-medium text-brand-800">Password Baru</label>
-                  <PasswordInput
-                    id="profile-new-password"
-                    name="newPassword"
-                    autoComplete="new-password"
-                    value={passwordForm.newPassword}
-                    onChange={(e) => setPasswordForm((p) => ({ ...p, newPassword: e.target.value }))}
-                    disabled={passwordSaving}
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="profile-confirm-password" className="mb-2 block text-sm font-medium text-brand-800">Konfirmasi Password Baru</label>
-                  <PasswordInput
-                    id="profile-confirm-password"
-                    name="confirmPassword"
-                    autoComplete="new-password"
-                    value={passwordForm.confirmPassword}
-                    onChange={(e) => setPasswordForm((p) => ({ ...p, confirmPassword: e.target.value }))}
-                    disabled={passwordSaving}
-                    required
-                  />
-                </div>
-
-                <p className="text-xs leading-5 text-brand-500">Minimal 8 karakter; password baru harus berbeda dari password saat ini.</p>
-
-                <div className="flex flex-wrap items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => { setPasswordExpanded(false); setPasswordError('') }}
-                    disabled={passwordSaving}
-                    className="inline-flex items-center rounded-lg border border-brand-200 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-60"
-                  >
-                    Batal
-                  </button>
-                  <button type="submit" disabled={passwordSaving} className="inline-flex items-center rounded-lg bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60">
-                    {passwordSaving ? 'Menyimpan...' : 'Simpan Password'}
-                  </button>
-                </div>
-              </form>
-            </div>
-          ) : null}
         </div>
       </section>
 
@@ -626,23 +532,7 @@ export default function ProfilMahasiswaPage() {
   )
 }
 
-function PasswordLockIcon({ className = '' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <rect x="4" y="10" width="16" height="11" rx="2" />
-      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-      <path d="M12 14v3" />
-    </svg>
-  )
-}
 
-function ChevronDownIcon({ className = '' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  )
-}
 
 function CameraIcon({ className = '' }) {
   return (

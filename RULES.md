@@ -28,9 +28,9 @@ Dokumen ini adalah pedoman wajib selama pengembangan aplikasi Thesora. Seluruh A
 ## 3. Aturan Pengguna dan Hak Akses
 - Hanya ada dua pengguna aplikasi: **Mahasiswa** dan **Kaprodi**.
 - **Dosen tidak memiliki akun login** dan bukan pengguna aplikasi.
-- Mahasiswa hanya mengajukan judul tugas akhir beserta informasi penelitian yang diperlukan.
-- Mahasiswa **tidak memilih dosen pembimbing**.
-- Kaprodi mengelola data dosen dan menetapkan dua pembimbing.
+- Mahasiswa mengajukan judul tugas akhir beserta informasi penelitian; mahasiswa memilih P1/P2 hanya setelah judul `diterima`, lalu Kaprodi meninjau.
+- Mahasiswa hanya dapat memilih dosen pembimbing setelah pengajuan judul berstatus `diterima`.
+- Kaprodi mengelola data dosen dan meninjau pilihan P1/P2 mahasiswa; penetapan final dibuat hanya setelah persetujuan Kaprodi.
 - Data dosen dikelola oleh Kaprodi.
 - Setiap endpoint/API yang dilindungi wajib menerapkan autentikasi dan otorisasi berdasarkan peran.
 - Akses data harus dibatasi sesuai hak pengguna.
