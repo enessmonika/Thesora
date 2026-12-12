@@ -1,10 +1,12 @@
 ﻿import asyncio
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -20,6 +22,7 @@ from app.api.routes.mahasiswa_supervisors import router as mahasiswa_supervisors
 from app.api.routes.notifications import (
     kaprodi_notifications_router,
     mahasiswa_notifications_router,
+    notifications_ws_router,
 )
 from app.api.routes.profile import router as profile_router
 from app.api.routes.thesis_submissions import router as thesis_submissions_router
@@ -142,14 +145,15 @@ app.include_router(kaprodi_password_reset_router)
 app.include_router(kaprodi_profile_router)
 app.include_router(kaprodi_notifications_router)
 app.include_router(mahasiswa_notifications_router)
+app.include_router(notifications_ws_router)
 app.include_router(lecturers_router)
 app.include_router(mahasiswa_supervisors_router)
 app.include_router(academic_card_images_router)
 app.include_router(profile_router)
 
 
-@app.get("/")
-def root():
+@app.get("/api")
+def api_root():
     return {
         "message": "Selamat datang di Thesora API",
         "status": "running"
@@ -179,3 +183,50 @@ def health_db_check(db: Session = Depends(get_db)):
             status_code=503,
             detail="Koneksi database tidak tersedia.",
         )
+
+
+# ---------------------------------------------------------------------------
+# Frontend React (hasil `npm run build` di frontend/dist) disajikan FastAPI
+# pada origin yang sama. Fallback SPA dilakukan lewat middleware yang HANYA
+# mengganti respons 404 untuk GET/HEAD non-API, sehingga route API, dokumentasi,
+# health check, dan route yang ditambahkan kemudian tetap berprioritas.
+# ---------------------------------------------------------------------------
+FRONTEND_DIST_DIR = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+FRONTEND_ASSETS_DIR = FRONTEND_DIST_DIR / "assets"
+_RESERVED_PREFIXES = ("/api", "/docs", "/redoc", "/openapi.json", "/health")
+
+if FRONTEND_DIST_DIR.is_dir():
+    if FRONTEND_ASSETS_DIR.is_dir():
+        app.mount("/assets", StaticFiles(directory=FRONTEND_ASSETS_DIR), name="frontend-assets")
+
+    @app.middleware("http")
+    async def spa_fallback_middleware(request: Request, call_next):
+        response = await call_next(request)
+        if request.method not in ("GET", "HEAD") or response.status_code != 404:
+            return response
+        path = request.url.path
+        if path.startswith(_RESERVED_PREFIXES):
+            return response
+
+        dist_root = FRONTEND_DIST_DIR.resolve()
+        candidate = (dist_root / path.lstrip("/")).resolve()
+        headers = {}
+        request_id = response.headers.get("X-Request-ID")
+        if request_id:
+            headers["X-Request-ID"] = request_id
+        try:
+            candidate.relative_to(dist_root)
+        except ValueError:
+            return response
+        if candidate.is_file():
+            return FileResponse(candidate, headers=headers)
+
+        index_file = dist_root / "index.html"
+        if index_file.is_file():
+            return FileResponse(index_file, headers=headers)
+        return response
+
+
+
+
+

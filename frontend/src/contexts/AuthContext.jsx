@@ -1,6 +1,7 @@
 ﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { AUTH_EXPIRED_EVENT, clearAuthToken, clearStoredAuth, getAuthToken, setAuthToken } from '../services/api.js'
 import * as authService from '../services/authService.js'
+import { bindNotificationRealtimeLifecycle, startNotificationRealtime, stopNotificationRealtime } from '../services/notificationRealtime.js'
 
 const AuthContext = createContext(null)
 const PROFILE_STORAGE_KEY = 'thesora.auth.profile'
@@ -80,6 +81,7 @@ export function AuthProvider({ children }) {
   const [profilePhotoVersion, setProfilePhotoVersion] = useState(0)
 
   const logout = useCallback(() => {
+    stopNotificationRealtime()
     clearStoredAuth()
     setToken(null)
     setUser(null)
@@ -91,11 +93,17 @@ export function AuthProvider({ children }) {
     setToken(nextToken)
     setUser(normalized)
     writeStoredProfile(normalized)
+    startNotificationRealtime()
+  }, [])
+
+  useEffect(() => {
+    bindNotificationRealtimeLifecycle()
   }, [])
 
   useEffect(() => {
     function handleAuthExpired() {
       // Sesi kedaluwarsa/invalid: bersihkan state agar ProtectedRoute redirect ke /login.
+      stopNotificationRealtime()
       setToken(null)
       setUser(null)
     }
@@ -122,6 +130,7 @@ export function AuthProvider({ children }) {
         const normalized = normalizeUser(profile)
         setUser(normalized)
         writeStoredProfile(normalized)
+        startNotificationRealtime()
       } catch (error) {
         if (!active) return
 
@@ -131,6 +140,7 @@ export function AuthProvider({ children }) {
             const restored = { ...stored, mustChangePassword: true }
             setUser(restored)
             writeStoredProfile(restored)
+            startNotificationRealtime()
             return
           }
         }
@@ -171,6 +181,7 @@ export function AuthProvider({ children }) {
       setToken(nextToken)
       setUser(profile)
       writeStoredProfile(profile)
+      startNotificationRealtime()
       return { ok: true, profile }
     } catch (error) {
       clearAuthToken()

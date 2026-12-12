@@ -94,8 +94,9 @@ def create_submission(
 
         # Notifikasi otomatis ke Kaprodi aktif (event-driven, idempotent, transaksi sama).
         kaprodi_user_ids = get_active_kaprodi_user_ids(db)
+        notif_result = None
         if kaprodi_user_ids:
-            create_event_notification(
+            notif_result = create_event_notification(
                 db,
                 sender_user_id=locked_student.user_id,
                 title="Pengajuan judul skripsi baru",
@@ -113,6 +114,9 @@ def create_submission(
 
         db.commit()
         db.refresh(submission)
+        if notif_result and notif_result.get("recipient_user_ids"):
+            from app.core.notification_realtime import publish_notification_new
+            publish_notification_new(notif_result["recipient_user_ids"], notification_id=notif_result.get("id"), event_type=notif_result.get("event_type"))
         return submission
     except (ThesisSubmissionConflictError, ThesisSubmissionValidationError):
         db.rollback()

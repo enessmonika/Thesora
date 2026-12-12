@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import PasswordInput from '../../components/common/PasswordInput.jsx'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import {
   fetchKaprodiProfilePhotoBlob,
@@ -58,9 +57,6 @@ export default function ProfilKaprodiPage() {
   const [photoViewOpen, setPhotoViewOpen] = useState(false)
   const [cropOpen, setCropOpen] = useState(false)
 
-  const [currentPasswordDraft, setCurrentPasswordDraft] = useState('')
-  const [newPasswordDraft, setNewPasswordDraft] = useState('')
-  const [confirmPasswordDraft, setConfirmPasswordDraft] = useState('')
   const [cropSrc, setCropSrc] = useState(null)
   const [cropFileName, setCropFileName] = useState('profile-photo.jpg')
   const [cropMime, setCropMime] = useState('image/jpeg')
@@ -209,18 +205,11 @@ export default function ProfilKaprodiPage() {
     return fallback
   }
 
-  function resetPasswordDrafts() {
-    setCurrentPasswordDraft('')
-    setNewPasswordDraft('')
-    setConfirmPasswordDraft('')
-  }
-
   function openProfileSettings() {
     clearMessagesOnProfileOpen()
     setNameDraft(profile?.name ?? '')
     setNipDraft(profile?.nip ?? '')
     setEmailDraft(profile?.email ?? '')
-    resetPasswordDrafts()
     setSettingsOpen(true)
   }
 
@@ -236,13 +225,6 @@ export default function ProfilKaprodiPage() {
     if (!trimmedNip) { showProfileMessage('NIP wajib diisi.', 'error'); return }
     if (!isEmailValid) { showProfileMessage('Format email tidak valid.', 'error'); return }
 
-    const changingPassword = newPasswordDraft !== ''
-    if (changingPassword) {
-      if (!currentPasswordDraft) { showProfileMessage('Password saat ini wajib diisi.', 'error'); return }
-      if (newPasswordDraft.length < 8) { showProfileMessage('Password baru minimal 8 karakter.', 'error'); return }
-      if (newPasswordDraft !== confirmPasswordDraft) { showProfileMessage('Konfirmasi password tidak sama.', 'error'); return }
-    }
-
     setSavingProfile(true)
     setProfileMessage('')
     try {
@@ -250,16 +232,12 @@ export default function ProfilKaprodiPage() {
         name: trimmedName,
         nip: trimmedNip,
         email: trimmedEmail.toLowerCase(),
-        current_password: changingPassword ? currentPasswordDraft : '',
-        new_password: changingPassword ? newPasswordDraft : '',
-        confirm_password: changingPassword ? confirmPasswordDraft : '',
       }
       const updated = await updateKaprodiProfile(payload)
       setProfile((prev) => ({ ...prev, ...updated }))
       setNameDraft(updated?.name ?? trimmedName)
       setNipDraft(updated?.nip ?? trimmedNip)
       setEmailDraft(updated?.email ?? trimmedEmail.toLowerCase())
-      resetPasswordDrafts()
       try { await refreshMe() } catch { /* data profil sudah tersimpan di server */ }
       setSettingsOpen(false)
       showProfileMessage('Perubahan profil berhasil disimpan.', 'success')
@@ -269,11 +247,11 @@ export default function ProfilKaprodiPage() {
       setSavingProfile(false)
     }
   }
+
   function handleCancelProfile() {
     setNameDraft(profile?.name ?? '')
     setNipDraft(profile?.nip ?? '')
     setEmailDraft(profile?.email ?? '')
-    resetPasswordDrafts()
     setProfileMessage('')
     setSettingsOpen(false)
   }
@@ -632,7 +610,7 @@ export default function ProfilKaprodiPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="font-serif text-lg font-semibold text-brand-900">Pengaturan Profil Kaprodi</h3>
-                <p className="mt-1 text-xs leading-5 text-brand-500">Perbarui identitas akun dan, jika diperlukan, password login.</p>
+                <p className="mt-1 text-xs leading-5 text-brand-500">Perbarui identitas akun Kaprodi.</p>
               </div>
               <button type="button" onClick={handleCancelProfile} disabled={savingProfile} className="inline-flex size-8 items-center justify-center rounded-lg text-brand-500 hover:bg-[#F7F2EA] disabled:opacity-50" aria-label="Tutup">x</button>
             </div>
@@ -656,24 +634,6 @@ export default function ProfilKaprodiPage() {
                 <span className="mb-1.5 block text-sm font-medium text-brand-800">Email</span>
                 <input type="email" value={emailDraft} onChange={(e) => setEmailDraft(e.target.value)} disabled={savingProfile} maxLength={191} className="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
               </label>
-
-              <div className="rounded-xl border border-brand-100 bg-[#FCFAF6] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-500">Ganti password <span className="normal-case tracking-normal">(opsional)</span></p>
-                <div className="mt-3 space-y-3">
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-brand-800">Password Saat Ini</span>
-                    <PasswordInput id="currentPassword" name="currentPassword" autoComplete="current-password" value={currentPasswordDraft} onChange={(e) => setCurrentPasswordDraft(e.target.value)} disabled={savingProfile} placeholder="Wajib jika password baru diisi" inputClassName="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 pr-12 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-brand-800">Password Baru</span>
-                    <PasswordInput id="newPassword" name="newPassword" autoComplete="new-password" value={newPasswordDraft} onChange={(e) => setNewPasswordDraft(e.target.value)} disabled={savingProfile} placeholder="Kosongkan jika tidak mengubah password" inputClassName="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 pr-12 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-brand-800">Konfirmasi Password Baru</span>
-                    <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" value={confirmPasswordDraft} onChange={(e) => setConfirmPasswordDraft(e.target.value)} disabled={savingProfile} placeholder="Ulangi password baru" inputClassName="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 pr-12 text-sm text-brand-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-brand-50" />
-                  </label>
-                </div>
-              </div>
 
               <div className="flex flex-wrap justify-end gap-2 pt-1">
                 <button type="button" onClick={handleCancelProfile} disabled={savingProfile} className="rounded-lg border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Batal</button>

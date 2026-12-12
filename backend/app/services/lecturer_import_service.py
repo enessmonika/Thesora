@@ -291,6 +291,8 @@ def parse_import_workbook(filename: str | None, content: bytes) -> ParsedImport:
                 row.errors.append("Kuota maksimal wajib berupa bilangan bulat minimal 0.")
             elif row.max_quota < 0:
                 row.errors.append("Kuota maksimal tidak boleh negatif.")
+            elif row.max_quota > 5:
+                row.errors.append("Kuota maksimal dosen tidak boleh lebih dari 5.")
 
             if status is None:
                 row.errors.append("Status aktif harus Ya atau Tidak.")

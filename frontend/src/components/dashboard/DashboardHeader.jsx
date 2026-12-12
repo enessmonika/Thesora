@@ -66,6 +66,7 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [selectedNotification, setSelectedNotification] = useState(null)
   const rootRef = useRef(null)
 
   async function loadMahasiswaNotifications({ withList = false } = {}) {
@@ -136,10 +137,12 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
     const notificationId = item.notification_id ?? item.id
     if (!notificationId) return
     const target = role === 'kaprodi' ? notificationTarget(item) : null
+    let nextItem = item
     if (!item.is_read) {
       try {
         const res = role === 'kaprodi' ? await markKaprodiNotificationRead(notificationId) : await markMahasiswaNotificationRead(notificationId)
         const readAt = res?.read_at || new Date().toISOString()
+        nextItem = { ...item, is_read: true, read_at: readAt }
         if (role === 'mahasiswa') {
           setItems((prev) => prev.map((n) => n.notification_id === notificationId ? { ...n, is_read: true, read_at: readAt } : n))
         } else {
@@ -154,6 +157,11 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
     if (role === 'kaprodi' && target) {
       setOpen(false)
       navigate(target)
+      return
+    }
+    if (role === 'mahasiswa') {
+      setOpen(false)
+      setSelectedNotification(nextItem)
     }
   }
 
@@ -176,6 +184,7 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
   const showBadge = (role === 'mahasiswa' || role === 'kaprodi') && unreadCount > 0
 
   return (
+    <>
     <header className="sticky top-0 z-20 border-b border-[#E6D8C8] bg-[#EFE6D8]/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <button type="button" onClick={onOpenMenu} className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#DDD0BE] bg-[#F7F2EA] text-brand-700 hover:bg-[#F0E8DC] lg:hidden" aria-label="Buka menu">
@@ -236,6 +245,42 @@ export default function DashboardHeader({ eyebrow = 'Portal Mahasiswa', title = 
           </div>
         </div>
       </div>
+
     </header>
+
+      {selectedNotification && role === 'mahasiswa' ? (
+        <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Detail Pemberitahuan">
+          <button type="button" aria-label="Tutup overlay" className="fixed inset-0 bg-[#1f120b]/45 backdrop-blur-[1px]" onClick={() => setSelectedNotification(null)} />
+          <div className="fixed left-1/2 top-1/2 z-[101] w-[calc(100vw-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3 border-b border-brand-100 px-5 py-4">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500">Detail Pemberitahuan</p>
+                <h2 className="mt-1 font-serif text-xl font-semibold leading-snug text-brand-900 break-words">{selectedNotification.title || 'Pemberitahuan'}</h2>
+              </div>
+              <button type="button" onClick={() => setSelectedNotification(null)} className="inline-flex shrink-0 items-center rounded-lg border border-brand-200 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Tutup</button>
+            </div>
+
+            <div className="max-h-[calc(90dvh-5.5rem)] overflow-y-auto px-5 py-4">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-brand-500">
+                <span className="font-medium text-brand-700">{selectedNotification.sender_name || 'Sistem Thesora'}</span>
+                <span aria-hidden="true">•</span>
+                <span>{formatDateTime(selectedNotification.created_at)}</span>
+                <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${selectedNotification.is_read ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>
+                  {selectedNotification.is_read ? 'Sudah Dibaca' : 'Belum Dibaca'}
+                </span>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-brand-100 bg-[#FCFAF6] p-4">
+                <p className="whitespace-pre-wrap break-words text-sm leading-7 text-brand-800">{selectedNotification.body || selectedNotification.body_preview || '-'}</p>
+              </div>
+
+              <div className="mt-4 flex justify-end">
+                <button type="button" onClick={() => setSelectedNotification(null)} className="rounded-lg bg-brand-900 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Kembali</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   )
 }

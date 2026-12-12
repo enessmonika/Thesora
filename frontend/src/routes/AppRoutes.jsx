@@ -26,7 +26,7 @@ import ProfilKaprodiPage from '../pages/kaprodi/ProfilKaprodiPage.jsx'
 import PemberitahuanMahasiswaPage from '../pages/mahasiswa/PemberitahuanMahasiswaPage.jsx'
 import DashboardPlaceholderPage from '../pages/dashboard/DashboardPlaceholderPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
-import { BellIcon, BookIcon, CapIcon, ChartIcon, DocIcon, HomeIcon, UsersIcon } from '../components/common/icons.jsx'
+import { BellIcon, BookIcon, CapIcon, DocIcon, HomeIcon, UsersIcon } from '../components/common/icons.jsx'
 
 function ProtectedRoute({ allowedRole, children }) {
   const { isAuthenticated, user, isInitializing } = useAuth()
@@ -55,7 +55,6 @@ const mahasiswaItems = [
   { to: '/mahasiswa/ajukan-judul', label: 'Pengajuan Judul', icon: DocIcon },
   { to: '/mahasiswa/tugas-akhir', label: 'Tugas Akhir', icon: BookIcon },
   { to: '/mahasiswa/pembimbing', label: 'Dosen Pembimbing', icon: UsersIcon },
-  { to: '/mahasiswa/progres', label: 'Progres Bimbingan', icon: ChartIcon },
 ]
 
 const kaprodiItems = [
@@ -63,7 +62,7 @@ const kaprodiItems = [
   { to: '/kaprodi/mahasiswa', label: 'Data Mahasiswa', icon: UsersIcon },
   { to: '/kaprodi/dosen', label: 'Data Dosen', icon: CapIcon },
   { to: '/kaprodi/pengajuan', label: 'Peninjauan Pengajuan', icon: DocIcon },
-  { to: '/kaprodi/penetapan-pembimbing', label: 'Peninjauan Pembimbing', icon: UsersIcon },
+  { to: '/kaprodi/penetapan-pembimbing', label: 'Monitoring Pembimbing', icon: UsersIcon },
   { to: '/kaprodi/pemberitahuan', label: 'Pemberitahuan', icon: BellIcon },
 ]
 
@@ -134,3 +133,4 @@ export default function AppRoutes() {
     </Routes>
   )
 }
+

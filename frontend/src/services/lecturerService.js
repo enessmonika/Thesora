@@ -5,6 +5,11 @@ export async function getStudentLecturers() {
   return response.data
 }
 
+export async function getRegisteredLecturersForStudent() {
+  const response = await api.get('/api/mahasiswa/lecturers/registered')
+  return response.data
+}
+
 export async function registerSupervisors(payload) {
   const response = await api.post('/api/mahasiswa/supervisor-registrations', payload)
   return response.data

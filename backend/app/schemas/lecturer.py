@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 class LecturerQuotaPayload(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    max_quota: int = Field(ge=0)
+    max_quota: int = Field(ge=0, le=5)
 
 
 class LecturerCreate(BaseModel):
@@ -20,7 +20,7 @@ class LecturerCreate(BaseModel):
     faculty: str | None = Field(default=None, max_length=150)
     study_program: str | None = Field(default=None, max_length=150)
     is_active: bool = True
-    max_quota: int = Field(default=0, ge=0)
+    max_quota: int = Field(default=0, ge=0, le=5)
 
     @field_validator("lecturer_number", "full_name")
     @classmethod
@@ -94,6 +94,7 @@ class LecturerQuotaResponse(BaseModel):
 class LecturerResponse(BaseModel):
     id: int
     lecturer_number: str
+    nip: str | None = None
     full_name: str
     email: str | None
     is_active: bool
@@ -105,6 +106,7 @@ class LecturerResponse(BaseModel):
 class StudentLecturerOptionResponse(BaseModel):
     id: int
     lecturer_number: str
+    nip: str | None = None
     full_name: str
     email: str | None
     is_active: bool

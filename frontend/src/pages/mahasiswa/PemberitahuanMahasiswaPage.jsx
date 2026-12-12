@@ -4,6 +4,7 @@ import {
   markAllMahasiswaNotificationsRead,
   markMahasiswaNotificationRead,
 } from '../../services/notificationService.js'
+import { NOTIFICATIONS_UPDATED_EVENT } from '../../services/notificationRealtime.js'
 
 function formatDateTime(value) {
   if (!value) return '-'
@@ -33,6 +34,12 @@ export default function PemberitahuanMahasiswaPage() {
   }
 
   useEffect(() => { load() }, [])
+
+  useEffect(() => {
+    function onUpdate() { load() }
+    window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, onUpdate)
+    return () => window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, onUpdate)
+  }, [])
 
   async function openItem(item) {
     setSelected(item)
@@ -64,7 +71,7 @@ export default function PemberitahuanMahasiswaPage() {
   const unread = items.filter((i) => !i.is_read).length
 
   return (
-    <div className="space-y-6">
+    <div className="flex min-h-[calc(100dvh-10rem)] flex-col justify-center py-2">
       <section className="rounded-2xl border border-brand-100 bg-white shadow-soft overflow-hidden">
         <div className="border-b border-brand-100 px-5 py-4 sm:px-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -102,14 +109,19 @@ export default function PemberitahuanMahasiswaPage() {
                 {!selected ? (
                   <p className="text-sm text-brand-500">Pilih pemberitahuan untuk melihat isi lengkap.</p>
                 ) : (
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-500">Detail Pemberitahuan</p>
-                    <h3 className="mt-2 font-serif text-xl font-semibold text-brand-900">{selected.title}</h3>
-                    <p className="mt-1 text-xs text-brand-500">{selected.sender_name || 'Kaprodi'} • {formatDateTime(selected.created_at)}</p>
-                    <div className="mt-3">
-                      <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${selected.is_read ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>{selected.is_read ? 'Sudah dibaca' : 'Belum dibaca'}</span>
+                  <div className="min-w-0">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-500">Detail Pemberitahuan</p>
+                      <button type="button" onClick={() => setSelected(null)} className="inline-flex shrink-0 items-center rounded-lg border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50">Kembali</button>
                     </div>
-                    <div className="mt-4 whitespace-pre-wrap text-sm leading-7 text-brand-800">{selected.body}</div>
+                    <h3 className="mt-2 font-serif text-xl font-semibold break-words text-brand-900">{selected.title}</h3>
+                    <p className="mt-1 text-xs text-brand-500">{selected.sender_name || 'Sistem Thesora'} • {formatDateTime(selected.created_at)}</p>
+                    <div className="mt-3">
+                      <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${selected.is_read ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-100 text-amber-800'}`}>{selected.is_read ? 'Sudah dibaca' : 'Belum dibaca'}</span>
+                    </div>
+                    <div className="mt-4 max-h-[60vh] overflow-y-auto pr-1">
+                      <div className="whitespace-pre-wrap break-words text-sm leading-7 text-brand-800">{selected.body || selected.body_preview || '-'}</div>
+                    </div>
                   </div>
                 )}
               </div>

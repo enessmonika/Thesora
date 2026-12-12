@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getKaprodiNotificationDetail, getKaprodiNotifications, markAllKaprodiNotificationsRead, markKaprodiNotificationRead } from '../../services/notificationService.js'
+import { NOTIFICATIONS_UPDATED_EVENT } from '../../services/notificationRealtime.js'
 
 function formatDateTime(value) {
   if (!value) return '-'
@@ -68,6 +69,12 @@ export default function PemberitahuanKaprodiPage() {
   }
 
   useEffect(() => { load() }, [])
+
+  useEffect(() => {
+    function onUpdate() { load() }
+    window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, onUpdate)
+    return () => window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, onUpdate)
+  }, [])
 
   async function openDetail(id) {
     setDetailOpen(true)

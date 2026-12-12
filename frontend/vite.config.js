@@ -7,5 +7,13 @@ export default defineConfig({
   server: {
     port: 3000,
     strictPort: true,
+    proxy: {
+      // Same-origin saat dev: API & WebSocket diteruskan ke backend FastAPI.
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: false,
+        ws: true,
+      },
+    },
   },
 })

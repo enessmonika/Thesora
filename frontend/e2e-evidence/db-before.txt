@@ -1,0 +1,4 @@
+QUOTAS_BEFORE (('Dr. Sinta Wulandari', 5, 4, 0), ('Dr. Bayu Saputra', 5, 1, 2), ('Dr. Maya Kusuma', 5, 1, 1), ('Dr. Rudi Hartono', 2, 2, 0), ('Dr. Nia Rahmawati', 5, 0, 1), ('Dr. Agus Salim', 5, 0, 0))
+ASSIGNMENTS_BEFORE 4
+SELECTIONS_BEFORE 7
+SUBMISSIONS_BEFORE 11

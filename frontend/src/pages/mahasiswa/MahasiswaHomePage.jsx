@@ -2,6 +2,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext.jsx'
 import { getMySubmissions } from '../../services/thesisSubmissionService.js'
+import { getMySupervisorAssignment } from '../../services/lecturerService.js'
 import { getAcademicCardImages } from '../../services/academicCardImageService.js'
 import { fetchMyProfilePhotoBlob } from '../../services/profileService.js'
 import { API_BASE_URL } from '../../services/api.js'
@@ -67,6 +68,7 @@ export default function MahasiswaHomePage() {
   const { user, logout, refreshMe, profilePhotoVersion } = useAuth()
   const navigate = useNavigate()
   const [submissions, setSubmissions] = useState([])
+  const [assignment, setAssignment] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [cardImages, setCardImages] = useState({})
@@ -155,9 +157,13 @@ export default function MahasiswaHomePage() {
       setIsLoading(true)
       setErrorMessage('')
       try {
-        const data = await getMySubmissions()
+        const [data, assignmentData] = await Promise.all([
+          getMySubmissions(),
+          getMySupervisorAssignment().catch(() => null),
+        ])
         if (!active) return
         setSubmissions(Array.isArray(data) ? data : [])
+        setAssignment(assignmentData && typeof assignmentData === 'object' ? assignmentData : null)
       } catch (error) {
         if (!active) return
         const status = error?.response?.status
@@ -177,13 +183,26 @@ export default function MahasiswaHomePage() {
   const latestSubmittedDate = formatDate(latest?.submitted_at)
 
   const supervisors = useMemo(() => {
-    const s1Name = latest?.supervisor_1_name?.trim() || ''
-    const s2Name = latest?.supervisor_2_name?.trim() || ''
+    // Sumber: penetapan final (SupervisorAssignment) milik mahasiswa login.
+    const s1 = assignment?.supervisor_1 || null
+    const s2 = assignment?.supervisor_2 || null
+    const normalize = (slot, fallbackLabel) => {
+      const assigned = Boolean(assignment && slot && (slot.id || slot.full_name))
+      const name = typeof slot?.full_name === 'string' ? slot.full_name.trim() : ''
+      const nip = typeof slot?.nip === 'string' && slot.nip.trim() ? slot.nip.trim()
+        : (typeof slot?.lecturer_number === 'string' && slot.lecturer_number.trim() ? slot.lecturer_number.trim() : '')
+      return {
+        label: fallbackLabel,
+        name,
+        nip,
+        assigned,
+      }
+    }
     return [
-      { label: 'Pembimbing 1', name: s1Name, assigned: Boolean(s1Name) },
-      { label: 'Pembimbing 2', name: s2Name, assigned: Boolean(s2Name) },
+      normalize(s1, 'DOSEN PEMBIMBING 1'),
+      normalize(s2, 'DOSEN PEMBIMBING 2'),
     ]
-  }, [latest])
+  }, [assignment])
   const assignedSupervisorCount = supervisors.filter((s) => s.assigned).length
   const hasBothSupervisors = assignedSupervisorCount === 2
 
@@ -350,11 +369,14 @@ export default function MahasiswaHomePage() {
                     <p className="text-sm font-semibold text-brand-900">{p.label}</p>
                   </div>
                   <p className={`mt-1 text-sm ${p.assigned ? 'font-medium text-brand-800' : 'text-brand-500'}`}>
-                    {p.assigned ? p.name : 'Belum ditetapkan'}
+                    {p.assigned ? (p.name || '-') : 'Belum ditetapkan'}
                   </p>
                   <p className="mt-1 text-xs text-brand-500">
-                    {p.assigned ? 'Dosen pembimbing telah ditetapkan oleh Kaprodi.' : 'Menunggu penetapan oleh Kaprodi.'}
+                    {p.assigned ? `NIP: ${p.nip || '-'}` : 'Menunggu penetapan oleh Kaprodi.'}
                   </p>
+                  {p.assigned ? (
+                    <p className="mt-1 text-xs text-brand-500">Dosen pembimbing telah ditetapkan oleh Kaprodi.</p>
+                  ) : null}
                 </div>
                 <span className={`inline-flex shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${p.assigned ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-amber-50 text-amber-800 ring-amber-200'}`}>
                   {p.assigned ? 'Ditetapkan' : 'Menunggu'}

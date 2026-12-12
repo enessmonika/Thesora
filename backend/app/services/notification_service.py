@@ -12,6 +12,7 @@ from app.models.notification import Notification
 from app.models.notification_recipient import NotificationRecipient
 from app.models.student import Student
 from app.models.user import User
+from app.core.notification_realtime import publish_notification_new, publish_notification_read
 
 
 class NotificationError(Exception):
@@ -111,12 +112,16 @@ def create_event_notification(
             db.rollback()
         raise
 
-    return {
-        "id": notification.id,
+    result = {
+        "id": int(notification.id),
         "title": notification.title,
         "event_type": notification.event_type,
         "recipient_count": len(valid_ids),
+        "recipient_user_ids": valid_ids,
     }
+    if auto_commit:
+        publish_notification_new(valid_ids, notification_id=int(notification.id), event_type=notification.event_type)
+    return result
 
 
 def list_active_student_recipient_options(db: Session) -> list[dict]:
@@ -229,6 +234,8 @@ def create_notification(
 
         db.commit()
         db.refresh(notification)
+        recipient_user_ids = [int(r["recipient_user_id"]) for r in recipients]
+        publish_notification_new(recipient_user_ids, notification_id=int(notification.id), event_type=None)
         return {
             "id": notification.id,
             "title": notification.title,
@@ -418,15 +425,19 @@ def mark_mahasiswa_notification_read(db: Session, *, recipient_user_id: int, not
     rec = db.execute(stmt).scalar_one_or_none()
     if rec is None:
         raise NotificationError("Pemberitahuan tidak ditemukan.", status_code=404)
+    changed = False
     if rec.read_at is None:
         rec.read_at = datetime.now()
         try:
             db.add(rec)
             db.commit()
             db.refresh(rec)
+            changed = True
         except Exception:
             db.rollback()
             raise
+    if changed:
+        publish_notification_read(int(recipient_user_id), notification_id=int(notification_id), all_read=False)
     return {"notification_id": notification_id, "is_read": True, "read_at": rec.read_at}
 
 
@@ -445,7 +456,8 @@ def mark_all_mahasiswa_notifications_read(db: Session, *, recipient_user_id: int
             rec.read_at = now
             db.add(rec)
         db.commit()
-        return len(rows)
     except Exception:
         db.rollback()
         raise
+    publish_notification_read(int(recipient_user_id), notification_id=None, all_read=True)
+    return len(rows)

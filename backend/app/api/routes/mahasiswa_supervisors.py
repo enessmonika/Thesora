@@ -11,7 +11,7 @@ from app.models.lecturer_quota import LecturerQuota
 from app.models.supervisor_assignment import SupervisorAssignment
 from app.models.thesis_submission import ThesisSubmission
 from app.models.user import User
-from app.schemas.lecturer import StudentLecturerOptionResponse
+from app.schemas.lecturer import LecturerResponse, StudentLecturerOptionResponse
 from app.schemas.supervisor_assignment import (
     MySupervisorAssignmentResponse,
     SupervisorAssignmentCreate,
@@ -22,7 +22,7 @@ from app.schemas.supervisor_selection import (
     SelectionRequestLecturer,
     SupervisorSelectionRequestResponse,
 )
-from app.services.lecturer_service import list_lecturers, serialize_student_lecturer_option
+from app.services.lecturer_service import list_lecturers, serialize_lecturer, serialize_student_lecturer_option
 from app.services.supervisor_selection_service import (
     SupervisorSelectionError,
     create_selection_request,
@@ -40,6 +40,16 @@ def list_available_lecturers(
     """Daftar dosen aktif beserta kuota untuk mahasiswa yang memilih pembimbing."""
     lecturers = list_lecturers(db, active_only=True)
     return [StudentLecturerOptionResponse(**serialize_student_lecturer_option(lec)) for lec in lecturers]
+
+
+@router.get("/lecturers/registered", response_model=list[LecturerResponse])
+def list_registered_lecturers_for_student(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_mahasiswa),
+) -> list[LecturerResponse]:
+    """Daftar seluruh dosen terdaftar (read-only) untuk tampilan mahasiswa."""
+    lecturers = list_lecturers(db, active_only=False)
+    return [LecturerResponse(**serialize_lecturer(lec)) for lec in lecturers]
 
 
 @router.post("/supervisor-registrations", response_model=SupervisorSelectionRequestResponse, status_code=status.HTTP_201_CREATED)
@@ -79,7 +89,7 @@ def register_supervisors(
         max_q = int(q.max_quota) if q else 0
         used_q = int(q.used_quota) if q else 0
         reserved_q = int(getattr(q, 'reserved_quota', 0) or 0) if q else 0
-        return SelectionRequestLecturer(id=lec.id, full_name=lec.full_name, max_quota=max_q, used_quota=used_q, reserved_quota=reserved_q, remaining_quota=max(max_q-used_q-reserved_q,0))
+        return SelectionRequestLecturer(id=lec.id, full_name=lec.full_name, nip=getattr(lec, 'lecturer_number', None), lecturer_number=getattr(lec, 'lecturer_number', None), max_quota=max_q, used_quota=used_q, reserved_quota=reserved_q, remaining_quota=max(max_q-used_q-reserved_q,0))
     return SupervisorSelectionRequestResponse(
         id=req.id,
         submission_id=req.submission_id,
@@ -118,7 +128,7 @@ def get_my_supervisor_selection(
         max_q = int(q.max_quota) if q else 0
         used_q = int(q.used_quota) if q else 0
         reserved_q = int(getattr(q, 'reserved_quota', 0) or 0) if q else 0
-        return SelectionRequestLecturer(id=lec.id, full_name=lec.full_name, max_quota=max_q, used_quota=used_q, reserved_quota=reserved_q, remaining_quota=max(max_q-used_q-reserved_q,0))
+        return SelectionRequestLecturer(id=lec.id, full_name=lec.full_name, nip=getattr(lec, 'lecturer_number', None), lecturer_number=getattr(lec, 'lecturer_number', None), max_quota=max_q, used_quota=used_q, reserved_quota=reserved_q, remaining_quota=max(max_q-used_q-reserved_q,0))
     return MySupervisorSelectionResponse(
         id=req.id,
         submission_id=req.submission_id,
@@ -163,7 +173,7 @@ def get_my_supervisor_assignment(
         submission_status=submission.status,
         title=submission.title,
         submitted_at=submission.submitted_at,
-        supervisor_1=SupervisorAssignmentLecturerResponse(id=sup1.id, full_name=sup1.full_name),
-        supervisor_2=SupervisorAssignmentLecturerResponse(id=sup2.id, full_name=sup2.full_name),
+        supervisor_1=SupervisorAssignmentLecturerResponse(id=sup1.id, full_name=sup1.full_name, nip=getattr(sup1, 'lecturer_number', None), lecturer_number=getattr(sup1, 'lecturer_number', None)),
+        supervisor_2=SupervisorAssignmentLecturerResponse(id=sup2.id, full_name=sup2.full_name, nip=getattr(sup2, 'lecturer_number', None), lecturer_number=getattr(sup2, 'lecturer_number', None)),
         assigned_at=assignment.assigned_at,
     )

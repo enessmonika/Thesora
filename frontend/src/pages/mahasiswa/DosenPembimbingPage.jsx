@@ -60,20 +60,22 @@ export default function DosenPembimbingPage() {
   const selectionPending = selection?.status === 'menunggu_peninjauan'
   const selectionReturned = selection?.status === 'perlu_perbaikan'
   const selectionApproved = selection?.status === 'disetujui'
-  const canRegister = Boolean(accepted) && !assigned && !selectionPending && !selectionApproved
+  // Boleh memilih saat judul menunggu peninjauan ATAU sudah diterima (backend memvalidasi & memproses otomatis).
+  const submissionForRegistration = accepted || waitingReview || null
+  const canRegister = Boolean(submissionForRegistration) && !assigned && !selectionPending && !selectionApproved
   const selectedSame = p1 && p2 && p1 === p2
 
   async function onSubmit(e) {
     e.preventDefault()
     if (saving || !canRegister) return
     setNotice(null)
-    if (!accepted) { setNotice({ type: 'error', text: 'Belum ada pengajuan yang diterima Kaprodi. Pemilihan pembimbing tersedia setelah pengajuan diterima.' }); return }
+    if (!submissionForRegistration) { setNotice({ type: 'error', text: 'Belum ada pengajuan judul aktif. Ajukan judul terlebih dahulu sebelum memilih dosen pembimbing.' }); return }
     if (!p1 || !p2) { setNotice({ type: 'error', text: 'Pilih Pembimbing 1 dan Pembimbing 2 terlebih dahulu.' }); return }
     if (p1 === p2) { setNotice({ type: 'error', text: 'Pembimbing 1 dan Pembimbing 2 harus berbeda.' }); return }
     setSaving(true)
     try {
       const result = await registerSupervisors({ supervisor_1_id: Number(p1), supervisor_2_id: Number(p2) })
-      setNotice({ type: 'success', text: `Pilihan Pembimbing 1 ${result.supervisor_1?.full_name || '-'} dan Pembimbing 2 ${result.supervisor_2?.full_name || '-'} dikirim. Status menunggu peninjauan Kaprodi; belum menjadi penetapan final.` })
+      const _st = result?.status; const _msg = _st === 'disetujui' ? `Pilihan disetujui otomatis. Pembimbing 1: ${result.supervisor_1?.full_name || '-'}, Pembimbing 2: ${result.supervisor_2?.full_name || '-'} (final).` : _st === 'perlu_perbaikan' ? `Pilihan perlu diperbaiki. ${result?.review_notes || 'Silakan pilih dosen pengganti yang tersedia.'}` : `Pilihan Pembimbing 1 ${result.supervisor_1?.full_name || '-'} dan Pembimbing 2 ${result.supervisor_2?.full_name || '-'} dikirim. Status menunggu proses otomatis (belum final sebelum judul disetujui dan kuota tervalidasi).`; setNotice({ type: _st === 'perlu_perbaikan' ? 'error' : 'success', text: _msg })
       setP1(''); setP2('')
       await load()
     } catch (err) {
@@ -185,10 +187,14 @@ export default function DosenPembimbingPage() {
             <button type="submit" disabled={!canRegister || saving || selectedSame} className="rounded-xl bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50">
               {saving ? 'Memproses...' : 'Kirim Pendaftaran'}
             </button>
-            {!canRegister ? <p className="text-xs text-brand-500">Pendaftaran hanya tersedia setelah pengajuan diterima Kaprodi dan sebelum pembimbing ditetapkan.</p> : null}
+            {!canRegister ? <p className="text-xs text-brand-500">Pendaftaran tersedia saat pengajuan menunggu peninjauan/diterima, dan sebelum pembimbing ditetapkan.</p> : null}
           </div>
         </form>
       </section>
     </div>
   )
 }
+
+
+
+

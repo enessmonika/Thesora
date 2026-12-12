@@ -86,6 +86,8 @@ def _set_lecturer_extra(db: Session, lecturer_id: int, *, faculty: str | None, s
 
 
 def _ensure_quota_row(db: Session, lecturer: Lecturer, *, max_quota: int) -> LecturerQuota:
+    if int(max_quota) > 5:
+        raise LecturerServiceError("Kuota maksimal dosen tidak boleh lebih dari 5.", status_code=422)
     quota = lecturer.quota
     if quota is None:
         quota = LecturerQuota(lecturer_id=lecturer.id, max_quota=max_quota, used_quota=0)
@@ -122,6 +124,7 @@ def serialize_lecturer(lecturer: Lecturer) -> dict:
     return {
         "id": lecturer.id,
         "lecturer_number": lecturer.lecturer_number,
+        "nip": lecturer.lecturer_number,
         "full_name": lecturer.full_name,
         "email": lecturer.email,
         "is_active": bool(lecturer.is_active),

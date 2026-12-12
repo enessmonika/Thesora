@@ -1,0 +1,54 @@
+[
+  {
+    "page": "mhsC",
+    "type": "console",
+    "text": "Access to XMLHttpRequest at 'http://127.0.0.1:8011/api/academic-card-images' from origin 'http://127.0.0.1:5175' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "page": "mhsC",
+    "type": "console",
+    "text": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "page": "kaprodi",
+    "type": "console",
+    "text": "Access to XMLHttpRequest at 'http://127.0.0.1:8011/api/academic-card-images' from origin 'http://127.0.0.1:5175' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "page": "kaprodi",
+    "type": "console",
+    "text": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "page": "kaprodi",
+    "type": "console",
+    "text": "Access to XMLHttpRequest at 'http://127.0.0.1:8011/api/academic-card-images' from origin 'http://127.0.0.1:5175' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+  },
+  {
+    "page": "kaprodi",
+    "type": "console",
+    "text": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+    "page": "mhsB",
+    "type": "http",
+    "status": 503,
+    "url": "http://127.0.0.1:8011/api/mahasiswa/supervisor-registrations"
+  },
+  {
+    "page": "mhsB",
+    "type": "console",
+    "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "page": "mhsA",
+    "type": "http",
+    "status": 503,
+    "url": "http://127.0.0.1:8011/api/mahasiswa/supervisor-registrations"
+  },
+  {
+    "page": "mhsA",
+    "type": "console",
+    "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  }
+]

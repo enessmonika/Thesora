@@ -11,6 +11,8 @@ class SelectionRequestStudent(BaseModel):
 class SelectionRequestLecturer(BaseModel):
     id: int
     full_name: str
+    nip: str | None = None
+    lecturer_number: str | None = None
     max_quota: int = 0
     used_quota: int = 0
     reserved_quota: int = 0

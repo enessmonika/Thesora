@@ -100,9 +100,10 @@ def assign_supervisors(
             .join(ThesisSubmission, ThesisSubmission.student_id == Student.id)
             .where(ThesisSubmission.id == submission_id)
         ).one_or_none()
+        notif_result = None
         if row and row[0]:
             student_user_id, submission_title = row
-            create_event_notification(
+            notif_result = create_event_notification(
                 db,
                 sender_user_id=assigned_by_user_id,
                 title="Dosen pembimbing telah ditetapkan",
@@ -119,6 +120,9 @@ def assign_supervisors(
             )
 
         db.commit()
+        if notif_result and notif_result.get("recipient_user_ids"):
+            from app.core.notification_realtime import publish_notification_new
+            publish_notification_new(notif_result["recipient_user_ids"], notification_id=notif_result.get("id"), event_type=notif_result.get("event_type"))
         return result
     except SupervisorAssignmentError:
         db.rollback()

@@ -1,0 +1,43 @@
+{
+  "statuses": {
+    "A": 503,
+    "B": 503,
+    "C": 201
+  },
+  "timings": [
+    {
+      "name": "A",
+      "event": "request",
+      "t": 1797101832744
+    },
+    {
+      "name": "B",
+      "event": "request",
+      "t": 1797101832744
+    },
+    {
+      "name": "C",
+      "event": "request",
+      "t": 1797101832747
+    },
+    {
+      "name": "B",
+      "event": "response",
+      "t": 1797101832839,
+      "status": 503
+    },
+    {
+      "name": "A",
+      "event": "response",
+      "t": 1797101832849,
+      "status": 503
+    },
+    {
+      "name": "C",
+      "event": "response",
+      "t": 1797101832976,
+      "status": 201
+    }
+  ],
+  "requestsBeforeFirstResponse": 3
+}

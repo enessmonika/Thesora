@@ -396,13 +396,44 @@ def update_thesis_submission_status(
         submission.reviewed_at = now
         submission.reviewed_by_user_id = current_user.id
         # notes tidak diubah; biarkan catatan sebelumnya (jika ada) tetap tersimpan.
-        notif_title = "Pengajuan judul skripsi diterima"
-        notif_body = (
-            f"Pengajuan judul skripsi Anda \"{submission.title}\" telah diterima oleh Kaprodi. "
-            f"Silakan lanjut memilih Dosen Pembimbing 1 dan 2."
-        )
-        notif_event_type = "submission_accepted"
-        notif_event_key = f"submission_accepted:{submission.id}"
+
+        # Otomatis proses pilihan dosen pembimbing (jika sudah diajukan mahasiswa).
+        auto_result = {"status": "no_selection"}
+        try:
+            from app.services.supervisor_selection_service import auto_process_pending_selection_for_submission
+            auto_result = auto_process_pending_selection_for_submission(
+                db, submission=submission, reviewer_user_id=current_user.id,
+            )
+        except Exception:
+            # biarkan exception propagasi ke handler umum (rollback) agar tidak ada state parsial
+            raise
+
+        if auto_result.get("status") == "assigned":
+            notif_title = "Judul diterima & dosen pembimbing ditetapkan otomatis"
+            notif_body = (
+                f"Pengajuan judul skripsi Anda \"{submission.title}\" telah diterima oleh Kaprodi. "
+                f"Sistem otomatis menetapkan dua dosen pembimbing berdasarkan pilihan Anda dan ketersediaan kuota (first-come, first-served)."
+            )
+            notif_event_type = "submission_accepted"
+            notif_event_key = f"submission_accepted_assigned:{submission.id}"
+        elif auto_result.get("status") == "needs_fix":
+            reasons = "; ".join(auto_result.get("reasons") or [])
+            notif_title = "Judul diterima, pilihan dosen perlu diganti"
+            notif_body = (
+                f"Pengajuan judul skripsi Anda \"{submission.title}\" telah diterima oleh Kaprodi. "
+                f"Namun pilihan dosen pembimbing tidak dapat ditetapkan otomatis karena: {reasons}. "
+                f"Silakan pilih dosen pengganti yang masih tersedia (pilihan tidak diganti otomatis)."
+            )
+            notif_event_type = "submission_accepted"
+            notif_event_key = f"submission_accepted_needs_fix:{submission.id}"
+        else:
+            notif_title = "Pengajuan judul skripsi diterima"
+            notif_body = (
+                f"Pengajuan judul skripsi Anda \"{submission.title}\" telah diterima oleh Kaprodi. "
+                f"Silakan lanjut memilih Dosen Pembimbing 1 dan 2."
+            )
+            notif_event_type = "submission_accepted"
+            notif_event_key = f"submission_accepted:{submission.id}"
         fail_detail = "Gagal menyimpan penerimaan pengajuan."
     else:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Status tidak valid.")

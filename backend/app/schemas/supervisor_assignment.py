@@ -39,6 +39,8 @@ class SupervisorAssignmentLecturerResponse(BaseModel):
 
     id: int
     full_name: str
+    nip: str | None = None
+    lecturer_number: str | None = None
 
 
 class SupervisorAssignmentResponse(BaseModel):

@@ -100,13 +100,12 @@ def approve_supervisor_selection_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_kaprodi),
 ):
-    try:
-        result = approve_selection_request(db, request_id=request_id, reviewer_user_id=current_user.id)
-    except SupervisorSelectionError as exc:
-        raise _http_error(exc) from exc
-    req = result["request"]
-    assignment = result["assignment"]
-    return {"id": req.id, "status": req.status, "assignment_id": assignment.id, "message": "Pilihan dosen pembimbing disetujui."}
+    # Endpoint manual dinonaktifkan: penetapan pembimbing sekarang otomatis oleh sistem.
+    # Path dipertahankan untuk kompatibilitas; tidak ada mutasi data.
+    raise HTTPException(
+        status_code=409,
+        detail="Persetujuan manual dosen pembimbing sudah dinonaktifkan. Penetapan dilakukan otomatis oleh sistem setelah judul disetujui dan kuota tersedia.",
+    )
 
 
 @router.post("/supervisor-selection-requests/{request_id}/return")
@@ -116,8 +115,9 @@ def return_supervisor_selection_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_kaprodi),
 ):
-    try:
-        req = return_selection_request(db, request_id=request_id, reviewer_user_id=current_user.id, notes=payload.notes)
-    except SupervisorSelectionError as exc:
-        raise _http_error(exc) from exc
-    return {"id": req.id, "status": req.status, "review_notes": req.review_notes, "message": "Pilihan dikembalikan untuk perbaikan."}
+    # Endpoint manual dinonaktifkan: penolakan/pengembalian pilihan pembimbing sekarang otomatis oleh sistem.
+    # Path dipertahankan untuk kompatibilitas; tidak ada mutasi data.
+    raise HTTPException(
+        status_code=409,
+        detail="Pengembalian manual pilihan dosen pembimbing sudah dinonaktifkan. Sistem otomatis menolak pilihan yang kuotanya penuh dan meminta mahasiswa memilih dosen pengganti.",
+    )

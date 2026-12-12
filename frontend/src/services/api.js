@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-const FALLBACK_BASE_URL = 'http://127.0.0.1:8000'
+// Same-origin: pada build produksi, frontend disajikan FastAPI sehingga API
+// memakai origin yang sama. Pada mode dev, Vite mem-proxy /api ke backend.
+const FALLBACK_BASE_URL = ''
 const TOKEN_STORAGE_KEY = 'thesora.auth.token'
 const PROFILE_STORAGE_KEY = 'thesora.auth.profile'
 export const AUTH_EXPIRED_EVENT = 'thesora:auth-expired'
