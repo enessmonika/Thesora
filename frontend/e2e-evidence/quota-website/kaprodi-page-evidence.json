@@ -1,0 +1,54 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "kaprodi": "198501012026011001",
+  "httpErrors": [],
+  "steps": [
+    {
+      "step": "login",
+      "ok": true,
+      "url": "http://127.0.0.1:8000/kaprodi"
+    }
+  ],
+  "monitoring": {
+    "cards": [
+      "PERLU DOSEN PENGGANTI 0",
+      "DITETAPKAN OTOMATIS 9",
+      "MENUNGGU PROSES / JUDUL 0"
+    ],
+    "rows": [
+      "Citra Maharani 2022001002 Sistem Informasi Deteksi Anomali Data Keuangan Menggunakan Algoritma Statistik Dr. Maya Lestari, S.E., M.M. 5 terpakai / 5 maks (sisa 0) Ir. Andi Pratama, M.Kom. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.21 Proses: 13/12/2026, 16.11.21",
+      "Intan Permata Sari 2024001003 Sistem Informasi Optimasi Proses Bisnis Perpustakaan Kampus Dr. Maya Lestari, S.E., M.M. 5 terpakai / 5 maks (sisa 0) Ir. Andi Pratama, M.Kom. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.21 Proses: 13/12/2026, 16.11.21",
+      "Rafi Alfarizi 2024001002 Sistem Informasi Perancangan Dashboard Analitik Kinerja Mahasiswa Dr. Maya Lestari, S.E., M.M. 5 terpakai / 5 maks (sisa 0) Dra. Siti Rahmawati, M.Pd. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.21 Proses: 13/12/2026, 16.11.21",
+      "Dewi Anggraini 2024001001 Sistem Informasi Evaluasi Kualitas Layanan Akademik Berbasis Survei Digital Dr. Maya Lestari, S.E., M.M. 5 terpakai / 5 maks (sisa 0) Dra. Siti Rahmawati, M.Pd. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.21 Proses: 13/12/2026, 16.11.21",
+      "Fajar Maulana 2023001005 Sistem Informasi Sistem Informasi Inventaris Laboratorium Terintegrasi Dr. H. Nurdin, S.Sos., M.Si. 5 terpakai / 5 maks (sisa 0) Ir. Andi Pratama, M.Kom. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.20 Proses: 13/12/2026, 16.11.20",
+      "Salsabila Aulia 2023001004 Sistem Informasi Klasifikasi Sentimen Ulasan Akademik dengan Machine Learning Dr. H. Nurdin, S.Sos., M.Si. 5 terpakai / 5 maks (sisa 0) Ir. Andi Pratama, M.Kom. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.20 Proses: 13/12/2026, 16.11.20",
+      "Muhammad Rizky Ramadhan 2023001003 Sistem Informasi Pengembangan Aplikasi Monitoring Tugas Akhir Dr. H. Nurdin, S.Sos., M.Si. 5 terpakai / 5 maks (sisa 0) Dra. Siti Rahmawati, M.Pd. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.20 Proses: 13/12/2026, 16.11.20",
+      "Nadia Putri Lestari 2023001002 Sistem Informasi Analisis Sistem Rekomendasi Beasiswa Berbasis Web Dr. H. Nurdin, S.Sos., M.Si. 5 terpakai / 5 maks (sisa 0) Dra. Siti Rahmawati, M.Pd. 4 terpakai / 5 maks (sisa 1) Ditetapkan Ditetapkan otomatis Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served). Kirim: 13/12/2026, 16.11.20 Proses: 13/12/2026, 16.11.20",
+      "Rendra Wijaya 2025001004 Sistem Informasi betek Dr. H. Nurdin, S.Sos., M.Si. 5 terpakai / 5 maks (sisa 0) Dr. Maya Lestari, S.E., M.M. 5 terpakai / 5 maks (sisa 0) Ditetapkan Ditetapkan otomatis Kirim: 12/12/2026, 23.54.11 Proses: 12/12/2026, 23.54.47"
+    ]
+  },
+  "screenshots": {
+    "monitoring": "e2e-evidence/quota-website/kaprodi-monitoring-pembimbing.png",
+    "dataDosen": "e2e-evidence/quota-website/kaprodi-data-dosen-kuota.png"
+  },
+  "dataDosen": {
+    "headers": [
+      "NO",
+      "NAMA DOSEN",
+      "NIP",
+      "FAKULTAS",
+      "PROGRAM STUDI",
+      "KUOTA MAKSIMAL",
+      "KUOTA TERPAKAI",
+      "SISA KUOTA",
+      "STATUS",
+      "AKSI"
+    ],
+    "rows": [
+      "1 Dr. H. Nurdin, S.Sos., M.Si. 197809152006041012 Ilmu Sosial dan Ilmu Politik Administrasi Publik 5 5 0 Penuh Detail Edit Hapus",
+      "2 Dr. Maya Lestari, S.E., M.M. 197705082005012009 Ekonomi dan Bisnis Manajemen 5 5 0 Penuh Detail Edit Hapus",
+      "3 Dra. Siti Rahmawati, M.Pd. 198203122008012015 Keguruan dan Ilmu Pendidikan Pendidikan Bahasa Indonesia 5 4 1 Tersedia Detail Edit Hapus",
+      "4 Ir. Andi Pratama, M.Kom. 198611202014041003 Teknik Sistem Informasi 5 4 1 Tersedia Detail Edit Hapus"
+    ]
+  }
+}

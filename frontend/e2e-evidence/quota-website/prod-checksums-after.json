@@ -1,0 +1,31 @@
+{
+  "checksums": {
+    "academic_card_images": 0,
+    "lecturer_quotas": 4261285598,
+    "lecturers": 280773785,
+    "notification_recipients": 148560354,
+    "notifications": 1832155506,
+    "students": 3305627149,
+    "supervisor_assignments": 2335506832,
+    "supervisor_selection_requests": 678300081,
+    "thesis_decrees": 0,
+    "thesis_submissions": 3290407814,
+    "users": 1673447425
+  },
+  "counts": {
+    "academic_card_images": 0,
+    "lecturer_quotas": 4,
+    "lecturers": 4,
+    "notification_recipients": 6,
+    "notifications": 4,
+    "students": 37,
+    "supervisor_assignments": 1,
+    "supervisor_selection_requests": 1,
+    "thesis_decrees": 0,
+    "thesis_submissions": 1,
+    "users": 39
+  },
+  "database": "thesora_db",
+  "server": "127.0.0.1:3314",
+  "tables": 11
+}

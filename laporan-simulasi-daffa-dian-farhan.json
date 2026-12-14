@@ -1,0 +1,192 @@
+{
+    "generatedAt":  "2026-12-14T05:14:55.1318157+08:00",
+    "apiBaseUrl":  "http://127.0.0.1:8000",
+    "students":  [
+                     {
+                         "nim":  "2022001005",
+                         "name":  "Farhan Akbar",
+                         "submissionId":  33
+                     },
+                     {
+                         "nim":  "2022001010",
+                         "name":  "Daffa Alamsyah",
+                         "submissionId":  34
+                     },
+                     {
+                         "nim":  "2024001005",
+                         "name":  "Dian Puspitasari",
+                         "submissionId":  35
+                     }
+                 ],
+    "requests":  [
+                     {
+                         "path":  "/health/db",
+                         "method":  "GET",
+                         "status":  200,
+                         "elapsedMs":  1,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/auth/login",
+                         "method":  "POST",
+                         "status":  200,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/auth/login",
+                         "method":  "POST",
+                         "status":  200,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/auth/login",
+                         "method":  "POST",
+                         "status":  200,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/auth/login",
+                         "method":  "POST",
+                         "status":  200,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/thesis-submissions/my",
+                         "method":  "GET",
+                         "status":  200,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/thesis-submissions",
+                         "method":  "POST",
+                         "status":  201,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/thesis-submissions/my",
+                         "method":  "GET",
+                         "status":  200,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/thesis-submissions",
+                         "method":  "POST",
+                         "status":  201,
+                         "elapsedMs":  0,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/thesis-submissions/my",
+                         "method":  "GET",
+                         "status":  200,
+                         "elapsedMs":  1,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/thesis-submissions",
+                         "method":  "POST",
+                         "status":  201,
+                         "elapsedMs":  1,
+                         "meta":  {
+
+                                  }
+                     },
+                     {
+                         "path":  "/api/mahasiswa/supervisor-registrations",
+                         "method":  "POST",
+                         "status":  409,
+                         "elapsedMs":  41.3,
+                         "meta":  {
+                                      "nim":  "2024001005",
+                                      "submissionId":  35
+                                  }
+                     },
+                     {
+                         "path":  "/api/mahasiswa/supervisor-registrations",
+                         "method":  "POST",
+                         "status":  409,
+                         "elapsedMs":  42.7,
+                         "meta":  {
+                                      "nim":  "2022001010",
+                                      "submissionId":  34
+                                  }
+                     },
+                     {
+                         "path":  "/api/mahasiswa/supervisor-registrations",
+                         "method":  "POST",
+                         "status":  409,
+                         "elapsedMs":  43.7,
+                         "meta":  {
+                                      "nim":  "2022001005",
+                                      "submissionId":  33
+                                  }
+                     }
+                 ],
+    "databaseVerification":  [
+                                 {
+                                     "name":  "kuota_dosen",
+                                     "rows":  [
+                                                  "4\t5\t5\t0\t5",
+                                                  "7\t5\t5\t0\t5"
+                                              ]
+                                 },
+                                 {
+                                     "name":  "assignment_per_submission",
+                                     "rows":  [
+
+                                              ]
+                                 },
+                                 {
+                                     "name":  "assignment_ganda",
+                                     "pass":  true,
+                                     "rows":  [
+
+                                              ]
+                                 },
+                                 {
+                                     "name":  "overbooking",
+                                     "pass":  true,
+                                     "rows":  [
+
+                                              ]
+                                 }
+                             ],
+    "status":  "PASS",
+    "summary":  {
+                    "studentsProcessed":  3,
+                    "raceRequests":  3,
+                    "raceSuccess":  0,
+                    "raceConflicts":  3,
+                    "raceServerErrors":  0,
+                    "allOverlap":  true,
+                    "quotaOverbooked":  false,
+                    "duplicateAssignments":  false
+                }
+}

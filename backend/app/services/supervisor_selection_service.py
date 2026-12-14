@@ -1,5 +1,7 @@
 ﻿from __future__ import annotations
 
+import random
+import time
 from datetime import datetime
 
 from sqlalchemy import func, select
@@ -23,6 +25,43 @@ REQ_PENDING = "menunggu_peninjauan"
 REQ_APPROVED = "disetujui"
 REQ_NEEDS_FIX = "perlu_perbaikan"
 
+# Kontensi normal (lock wait timeout / deadlock) aman dicoba ulang beberapa kali.
+# Error database lain tidak boleh di-retry membabi buta.
+_CONTENTION_RETRY_ATTEMPTS = 3
+_CONTENTION_RETRY_BASE_DELAY_SECONDS = 0.05
+_RETRYABLE_OPERATIONAL_ERRNOS = frozenset({1205, 1213})
+
+
+def _is_retryable_contention_error(exc: OperationalError) -> bool:
+    """True hanya untuk lock wait timeout (1205) dan deadlock (1213) InnoDB."""
+    orig = getattr(exc, "orig", None)
+    args = getattr(orig, "args", None) or ()
+    if not args:
+        return False
+    try:
+        errno = int(args[0])
+    except (TypeError, ValueError):
+        return False
+    return errno in _RETRYABLE_OPERATIONAL_ERRNOS
+
+
+def _contention_backoff(attempt: int) -> None:
+    """Jeda pendek dengan jitter agar retry tidak langsung bertabrakan lagi."""
+    delay = _CONTENTION_RETRY_BASE_DELAY_SECONDS * (2 ** attempt)
+    delay += random.uniform(0, _CONTENTION_RETRY_BASE_DELAY_SECONDS)
+    time.sleep(delay)
+
+
+def _integrity_error_detail(exc: IntegrityError) -> str:
+    """Pesan 409 yang spesifik untuk constraint duplikat yang diketahui."""
+    orig = getattr(exc, "orig", None)
+    message = str(orig) if orig is not None else str(exc)
+    if "uq_supervisor_assignments_submission_id" in message:
+        return "Pembimbing sudah ditetapkan untuk pengajuan ini."
+    if "uq_ssr_active_submission" in message:
+        return "Pilihan pembimbing Anda sudah dikirim dan sedang menunggu peninjauan Kaprodi."
+    return "Pilihan/kuota tidak dapat direservasi karena konflik data. Muat ulang lalu coba lagi."
+
 
 class SupervisorSelectionError(Exception):
     def __init__(self, detail: str, *, status_code: int = 409) -> None:
@@ -38,6 +77,9 @@ def _lock_quota_rows(db: Session, supervisor_1_id: int, supervisor_2_id: int):
         .where(LecturerQuota.lecturer_id.in_((supervisor_1_id, supervisor_2_id)))
         .order_by(LecturerQuota.lecturer_id.asc())
         .with_for_update()
+        # Locking read adalah current read. populate_existing memaksa nilai
+        # ORM di-refresh dari hasil baca terbaru setelah menunggu lock.
+        .execution_options(populate_existing=True)
     ).all()
     if len(rows) != 2:
         raise SupervisorSelectionError("Salah satu dosen tidak memiliki data kuota.")
@@ -66,186 +108,236 @@ def create_selection_request(
     if supervisor_1_id == supervisor_2_id:
         raise SupervisorSelectionError("Pembimbing 1 dan Pembimbing 2 harus berbeda.", status_code=422)
 
-    try:
-        locked_student = db.execute(
-            select(Student).where(Student.id == student.id).with_for_update()
-        ).scalar_one_or_none()
-        if locked_student is None:
-            raise SupervisorSelectionError("Profil mahasiswa tidak ditemukan.", status_code=404)
+    student_id = int(student.id)
+    req: SupervisorSelectionRequest | None = None
+    notif_result: dict | None = None
 
-        submission = db.execute(
-            select(ThesisSubmission)
-            .where(ThesisSubmission.student_id == student.id)
-            .order_by(ThesisSubmission.submitted_at.desc(), ThesisSubmission.id.desc())
-            .with_for_update()
-        ).scalars().first()
-        if submission is None:
-            raise SupervisorSelectionError("Belum ada pengajuan judul. Ajukan judul terlebih dahulu.")
-        if submission.status not in {ACCEPTED_SUBMISSION, PENDING_SUBMISSION}:
-            if submission.status == REJECTED_SUBMISSION:
-                raise SupervisorSelectionError("Pengajuan judul Anda ditolak. Ajukan judul kembali sebelum memilih pembimbing.")
-            if submission.status == ASSIGNED_SUBMISSION:
-                raise SupervisorSelectionError("Pembimbing sudah ditetapkan untuk pengajuan ini.")
-            raise SupervisorSelectionError("Status pengajuan tidak memungkinkan pemilihan pembimbing.")
-
-        existing_pending = db.execute(
-            select(SupervisorSelectionRequest)
-            .where(SupervisorSelectionRequest.submission_id == submission.id, SupervisorSelectionRequest.status == REQ_PENDING)
-            .with_for_update()
-        ).scalars().first()
-        if existing_pending is not None:
-            raise SupervisorSelectionError("Pilihan pembimbing Anda sudah dikirim dan sedang menunggu peninjauan Kaprodi.")
-
-        existing_returned = db.execute(
-            select(SupervisorSelectionRequest.id)
-            .where(SupervisorSelectionRequest.submission_id == submission.id, SupervisorSelectionRequest.status == REQ_NEEDS_FIX)
-        ).scalar_one_or_none()
-        notif_event_type = "supervisor_selection_resubmitted" if existing_returned is not None else "supervisor_selection_submitted"
-
-        existing_assignment = db.execute(
-            select(SupervisorAssignment).where(SupervisorAssignment.submission_id == submission.id).with_for_update()
-        ).scalar_one_or_none()
-        if existing_assignment is not None:
-            raise SupervisorSelectionError("Pembimbing sudah ditetapkan untuk pengajuan ini.")
-
-        (q1, lec1), (q2, lec2) = _lock_quota_rows(db, supervisor_1_id, supervisor_2_id)
-        _validate_lecturer_for_reservation(q1, lec1, "Dosen pembimbing 1")
-        _validate_lecturer_for_reservation(q2, lec2, "Dosen pembimbing 2")
-
-        q1.reserved_quota = int(q1.reserved_quota or 0) + 1
-        q2.reserved_quota = int(q2.reserved_quota or 0) + 1
-        db.add(q1)
-        db.add(q2)
-
-        requested_at_value = datetime.now()
-        req = SupervisorSelectionRequest(
-            submission_id=submission.id,
-            student_id=student.id,
-            supervisor_1_id=supervisor_1_id,
-            supervisor_2_id=supervisor_2_id,
-            status=REQ_PENDING,
-            requested_at=requested_at_value,
-        )
-        db.add(req)
-        db.flush()
-
-        kaprodi_ids = get_active_kaprodi_user_ids(db)
-        notif_result = None
-        if kaprodi_ids:
-            notif_result = create_event_notification(
+    for attempt in range(_CONTENTION_RETRY_ATTEMPTS):
+        try:
+            req, notif_result = _create_selection_request_once(
                 db,
-                sender_user_id=requested_by_user_id,
-                title="Pengajuan ulang pilihan dosen pembimbing" if existing_returned is not None else "Pengajuan pilihan dosen pembimbing",
-                body=(
-                    f"Mahasiswa {student.full_name} ({student.student_number}) {'mengirim ulang' if existing_returned is not None else 'telah mengajukan'} pilihan dosen pembimbing "
-                    f"untuk penelitian berjudul \"{submission.title}\".\n"
-                    f"Program Studi: {student.study_program or '-'}\n"
-                    f"Pembimbing 1: {lec1.full_name}\n"
-                    f"Pembimbing 2: {lec2.full_name}\n"
-                    f"Tanggal pengajuan pilihan: {requested_at_value.strftime('%Y-%m-%d %H:%M:%S')}\n"
-                    f"ID pengajuan: {submission.id}; ID pilihan pembimbing: {req.id}\n"
-                    f"Status: Menunggu persetujuan judul / proses otomatis sistem."
-                ),
-                event_type=notif_event_type,
-                event_key=f"{notif_event_type}:{req.id}",
-                recipient_user_ids=kaprodi_ids,
-                auto_commit=False,
+                student_id=student_id,
+                supervisor_1_id=supervisor_1_id,
+                supervisor_2_id=supervisor_2_id,
+                requested_by_user_id=requested_by_user_id,
             )
+            break
+        except SupervisorSelectionError:
+            db.rollback()
+            raise
+        except IntegrityError as exc:
+            db.rollback()
+            raise SupervisorSelectionError(_integrity_error_detail(exc)) from exc
+        except OperationalError as exc:
+            db.rollback()
+            if _is_retryable_contention_error(exc) and attempt + 1 < _CONTENTION_RETRY_ATTEMPTS:
+                _contention_backoff(attempt)
+                continue
+            raise SupervisorSelectionError(
+                "Proses kuota sedang sibuk. Silakan coba lagi.",
+                status_code=503,
+            ) from exc
+        except Exception:
+            db.rollback()
+            raise
 
-        # Jika judul sudah DITERIMA, otomatis tetapkan pembimbing (tanpa approval manual Kaprodi).
-        # Reservasi sudah dipegang atomik pada transaksi ini (first-come, first-served).
-        if submission.status == ACCEPTED_SUBMISSION:
-            if int(q1.reserved_quota or 0) <= 0 or int(q2.reserved_quota or 0) <= 0:
-                _release_reservation(q1, q2)
-                db.add(q1); db.add(q2)
-                req.status = REQ_NEEDS_FIX
-                req.reviewed_at = func.current_timestamp()
-                req.reviewed_by_user_id = requested_by_user_id
-                req.review_notes = "Ditolak otomatis oleh sistem: reservasi kuota tidak valid. Silakan pilih ulang dosen pembimbing."
-                db.add(req)
-            elif int(q1.used_quota) + 1 > int(q1.max_quota) or int(q2.used_quota) + 1 > int(q2.max_quota):
-                _release_reservation(q1, q2)
-                db.add(q1); db.add(q2)
-                req.status = REQ_NEEDS_FIX
-                req.reviewed_at = func.current_timestamp()
-                req.reviewed_by_user_id = requested_by_user_id
-                req.review_notes = "Ditolak otomatis oleh sistem: kuota dosen sudah penuh. Silakan pilih dosen pengganti yang tersedia."
-                db.add(req)
-                if student.user_id:
-                    create_event_notification(
-                        db,
-                        sender_user_id=requested_by_user_id,
-                        title="Pilihan dosen pembimbing perlu diganti (kuota penuh)",
-                        body=(
-                            f"Pilihan dosen pembimbing untuk judul \"{submission.title}\" tidak dapat ditetapkan karena kuota penuh.\n"
-                            f"Pilihan Anda tidak diganti otomatis. Silakan pilih dosen pengganti yang masih tersedia."
-                        ),
-                        event_type="supervisor_selection_returned",
-                        event_key=f"supervisor_selection_auto_returned:{req.id}",
-                        recipient_user_ids=[int(student.user_id)],
-                        auto_commit=False,
-                    )
-            else:
-                q1.reserved_quota = int(q1.reserved_quota) - 1
-                q2.reserved_quota = int(q2.reserved_quota) - 1
-                q1.used_quota = int(q1.used_quota) + 1
-                q2.used_quota = int(q2.used_quota) + 1
-                db.add(q1); db.add(q2)
-                assignment = SupervisorAssignment(
-                    submission_id=submission.id,
-                    supervisor_1_id=req.supervisor_1_id,
-                    supervisor_2_id=req.supervisor_2_id,
-                    assigned_by_user_id=requested_by_user_id,
-                    assigned_at=func.current_timestamp(),
-                )
-                db.add(assignment)
-                req.status = REQ_APPROVED
-                req.reviewed_at = func.current_timestamp()
-                req.reviewed_by_user_id = requested_by_user_id
-                req.review_notes = "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
-                db.add(req)
-                submission.status = ASSIGNED_SUBMISSION
-                db.add(submission)
-                if student.user_id:
-                    create_event_notification(
-                        db,
-                        sender_user_id=requested_by_user_id,
-                        title="Dosen pembimbing ditetapkan otomatis",
-                        body=(
-                            f"Pilihan dosen pembimbing Anda untuk judul \"{submission.title}\" diterima otomatis oleh sistem karena kuota tersedia.\n"
-                            f"Pembimbing 1: {lec1.full_name}\n"
-                            f"Pembimbing 2: {lec2.full_name}\n"
-                            f"Status: Ditetapkan otomatis (first-come, first-served)."
-                        ),
-                        event_type="supervisor_selection_approved",
-                        event_key=f"supervisor_selection_auto_approved:{req.id}",
-                        recipient_user_ids=[int(student.user_id)],
-                        auto_commit=False,
-                    )
-
-        db.commit()
-        db.refresh(req)
-        if notif_result and notif_result.get("recipient_user_ids"):
-            from app.core.notification_realtime import publish_notification_new
-            publish_notification_new(notif_result["recipient_user_ids"], notification_id=notif_result.get("id"), event_type=notif_result.get("event_type"))
-        return req
-    except SupervisorSelectionError:
-        db.rollback()
-        raise
-    except IntegrityError as exc:
-        db.rollback()
-        raise SupervisorSelectionError(
-            "Pilihan/kuota tidak dapat direservasi karena konflik data. Muat ulang lalu coba lagi."
-        ) from exc
-    except OperationalError as exc:
-        db.rollback()
+    if req is None:
         raise SupervisorSelectionError(
             "Proses kuota sedang sibuk. Silakan coba lagi.",
             status_code=503,
-        ) from exc
-    except Exception:
-        db.rollback()
-        raise
+        )
+
+    db.refresh(req)
+    if notif_result and notif_result.get("recipient_user_ids"):
+        from app.core.notification_realtime import publish_notification_new
+        publish_notification_new(
+            notif_result["recipient_user_ids"],
+            notification_id=notif_result.get("id"),
+            event_type=notif_result.get("event_type"),
+        )
+    return req
+
+
+def _create_selection_request_once(
+    db: Session,
+    *,
+    student_id: int,
+    supervisor_1_id: int,
+    supervisor_2_id: int,
+    requested_by_user_id: int,
+) -> tuple[SupervisorSelectionRequest, dict | None]:
+    locked_student = db.execute(
+        select(Student).where(Student.id == student_id).with_for_update()
+    ).scalar_one_or_none()
+    if locked_student is None:
+        raise SupervisorSelectionError("Profil mahasiswa tidak ditemukan.", status_code=404)
+
+    submission = db.execute(
+        select(ThesisSubmission)
+        .where(ThesisSubmission.student_id == locked_student.id)
+        .order_by(ThesisSubmission.submitted_at.desc(), ThesisSubmission.id.desc())
+        .with_for_update()
+    ).scalars().first()
+    if submission is None:
+        raise SupervisorSelectionError("Belum ada pengajuan judul. Ajukan judul terlebih dahulu.")
+    if submission.status not in {ACCEPTED_SUBMISSION, PENDING_SUBMISSION}:
+        if submission.status == REJECTED_SUBMISSION:
+            raise SupervisorSelectionError("Pengajuan judul Anda ditolak. Ajukan judul kembali sebelum memilih pembimbing.")
+        if submission.status == ASSIGNED_SUBMISSION:
+            raise SupervisorSelectionError("Pembimbing sudah ditetapkan untuk pengajuan ini.")
+        raise SupervisorSelectionError("Status pengajuan tidak memungkinkan pemilihan pembimbing.")
+
+    # Pengecekan ini sengaja TANPA FOR UPDATE. Locking read pada index non-unik
+    # (submission_id, status) mengambil gap lock dan dapat memicu deadlock
+    # dengan INSERT pada tabel yang sama. Duplikasi tetap dicegah oleh
+    # uq_ssr_active_submission + lock baris submission, dan duplikasi assignment
+    # dicegah oleh uq_supervisor_assignments_submission_id.
+    existing_pending = db.execute(
+        select(SupervisorSelectionRequest.id)
+        .where(
+            SupervisorSelectionRequest.submission_id == submission.id,
+            SupervisorSelectionRequest.status == REQ_PENDING,
+        )
+        .limit(1)
+    ).scalar_one_or_none()
+    if existing_pending is not None:
+        raise SupervisorSelectionError("Pilihan pembimbing Anda sudah dikirim dan sedang menunggu peninjauan Kaprodi.")
+
+    existing_returned = db.execute(
+        select(SupervisorSelectionRequest.id)
+        .where(
+            SupervisorSelectionRequest.submission_id == submission.id,
+            SupervisorSelectionRequest.status == REQ_NEEDS_FIX,
+        )
+        .limit(1)
+    ).scalar_one_or_none()
+    notif_event_type = "supervisor_selection_resubmitted" if existing_returned is not None else "supervisor_selection_submitted"
+
+    existing_assignment = db.execute(
+        select(SupervisorAssignment.id)
+        .where(SupervisorAssignment.submission_id == submission.id)
+        .limit(1)
+    ).scalar_one_or_none()
+    if existing_assignment is not None:
+        raise SupervisorSelectionError("Pembimbing sudah ditetapkan untuk pengajuan ini.")
+
+    (q1, lec1), (q2, lec2) = _lock_quota_rows(db, supervisor_1_id, supervisor_2_id)
+    _validate_lecturer_for_reservation(q1, lec1, "Dosen pembimbing 1")
+    _validate_lecturer_for_reservation(q2, lec2, "Dosen pembimbing 2")
+
+    q1.reserved_quota = int(q1.reserved_quota or 0) + 1
+    q2.reserved_quota = int(q2.reserved_quota or 0) + 1
+    db.add(q1)
+    db.add(q2)
+
+    requested_at_value = datetime.now()
+    req = SupervisorSelectionRequest(
+        submission_id=submission.id,
+        student_id=locked_student.id,
+        supervisor_1_id=supervisor_1_id,
+        supervisor_2_id=supervisor_2_id,
+        status=REQ_PENDING,
+        requested_at=requested_at_value,
+    )
+    db.add(req)
+    db.flush()
+
+    kaprodi_ids = get_active_kaprodi_user_ids(db)
+    notif_result = None
+    if kaprodi_ids:
+        notif_result = create_event_notification(
+            db,
+            sender_user_id=requested_by_user_id,
+            title="Pengajuan ulang pilihan dosen pembimbing" if existing_returned is not None else "Pengajuan pilihan dosen pembimbing",
+            body=(
+                f"Mahasiswa {locked_student.full_name} ({locked_student.student_number}) {'mengirim ulang' if existing_returned is not None else 'telah mengajukan'} pilihan dosen pembimbing "
+                f"untuk penelitian berjudul \"{submission.title}\".\n"
+                f"Program Studi: {locked_student.study_program or '-'}\n"
+                f"Pembimbing 1: {lec1.full_name}\n"
+                f"Pembimbing 2: {lec2.full_name}\n"
+                f"Tanggal pengajuan pilihan: {requested_at_value.strftime('%Y-%m-%d %H:%M:%S')}\n"
+                f"ID pengajuan: {submission.id}; ID pilihan pembimbing: {req.id}\n"
+                f"Status: Menunggu persetujuan judul / proses otomatis sistem."
+            ),
+            event_type=notif_event_type,
+            event_key=f"{notif_event_type}:{req.id}",
+            recipient_user_ids=kaprodi_ids,
+            auto_commit=False,
+        )
+
+    # Jika judul sudah DITERIMA, otomatis tetapkan pembimbing (tanpa approval manual Kaprodi).
+    # Reservasi sudah dipegang atomik pada transaksi ini (first-come, first-served).
+    if submission.status == ACCEPTED_SUBMISSION:
+        if int(q1.reserved_quota or 0) <= 0 or int(q2.reserved_quota or 0) <= 0:
+            _release_reservation(q1, q2)
+            db.add(q1); db.add(q2)
+            req.status = REQ_NEEDS_FIX
+            req.reviewed_at = func.current_timestamp()
+            req.reviewed_by_user_id = requested_by_user_id
+            req.review_notes = "Ditolak otomatis oleh sistem: reservasi kuota tidak valid. Silakan pilih ulang dosen pembimbing."
+            db.add(req)
+        elif int(q1.used_quota) + 1 > int(q1.max_quota) or int(q2.used_quota) + 1 > int(q2.max_quota):
+            _release_reservation(q1, q2)
+            db.add(q1); db.add(q2)
+            req.status = REQ_NEEDS_FIX
+            req.reviewed_at = func.current_timestamp()
+            req.reviewed_by_user_id = requested_by_user_id
+            req.review_notes = "Ditolak otomatis oleh sistem: kuota dosen sudah penuh. Silakan pilih dosen pengganti yang tersedia."
+            db.add(req)
+            if locked_student.user_id:
+                create_event_notification(
+                    db,
+                    sender_user_id=requested_by_user_id,
+                    title="Pilihan dosen pembimbing perlu diganti (kuota penuh)",
+                    body=(
+                        f"Pilihan dosen pembimbing untuk judul \"{submission.title}\" tidak dapat ditetapkan karena kuota penuh.\n"
+                        f"Pilihan Anda tidak diganti otomatis. Silakan pilih dosen pengganti yang masih tersedia."
+                    ),
+                    event_type="supervisor_selection_returned",
+                    event_key=f"supervisor_selection_auto_returned:{req.id}",
+                    recipient_user_ids=[int(locked_student.user_id)],
+                    auto_commit=False,
+                )
+        else:
+            q1.reserved_quota = int(q1.reserved_quota) - 1
+            q2.reserved_quota = int(q2.reserved_quota) - 1
+            q1.used_quota = int(q1.used_quota) + 1
+            q2.used_quota = int(q2.used_quota) + 1
+            db.add(q1); db.add(q2)
+            assignment = SupervisorAssignment(
+                submission_id=submission.id,
+                supervisor_1_id=req.supervisor_1_id,
+                supervisor_2_id=req.supervisor_2_id,
+                assigned_by_user_id=requested_by_user_id,
+                assigned_at=func.current_timestamp(),
+            )
+            db.add(assignment)
+            req.status = REQ_APPROVED
+            req.reviewed_at = func.current_timestamp()
+            req.reviewed_by_user_id = requested_by_user_id
+            req.review_notes = "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+            db.add(req)
+            submission.status = ASSIGNED_SUBMISSION
+            db.add(submission)
+            if locked_student.user_id:
+                create_event_notification(
+                    db,
+                    sender_user_id=requested_by_user_id,
+                    title="Dosen pembimbing ditetapkan otomatis",
+                    body=(
+                        f"Pilihan dosen pembimbing Anda untuk judul \"{submission.title}\" diterima otomatis oleh sistem karena kuota tersedia.\n"
+                        f"Pembimbing 1: {lec1.full_name}\n"
+                        f"Pembimbing 2: {lec2.full_name}\n"
+                        f"Status: Ditetapkan otomatis (first-come, first-served)."
+                    ),
+                    event_type="supervisor_selection_approved",
+                    event_key=f"supervisor_selection_auto_approved:{req.id}",
+                    recipient_user_ids=[int(locked_student.user_id)],
+                    auto_commit=False,
+                )
+
+    db.commit()
+    return req, notif_result
 
 
 def get_latest_selection_for_student(db: Session, *, student_id: int) -> SupervisorSelectionRequest | None:

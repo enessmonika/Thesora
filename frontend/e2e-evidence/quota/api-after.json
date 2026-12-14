@@ -1,0 +1,588 @@
+{
+  "database": "thesora_quota_test",
+  "checks_total": 9,
+  "checks_failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "name": "health_db",
+      "method": "GET",
+      "path": "/health/db",
+      "status": 200,
+      "body": {
+        "status": "healthy",
+        "database": "thesora_quota_test"
+      }
+    },
+    {
+      "name": "kaprodi_lecturers",
+      "method": "GET",
+      "path": "/api/kaprodi/lecturers",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "lecturer_number": "197809152006041012",
+          "nip": "197809152006041012",
+          "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+          "email": "nurdin.sos@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0,
+            "is_full": true
+          },
+          "faculty": "Ilmu Sosial dan Ilmu Politik",
+          "study_program": "Administrasi Publik"
+        },
+        {
+          "id": 7,
+          "lecturer_number": "197705082005012009",
+          "nip": "197705082005012009",
+          "full_name": "Dr. Maya Lestari, S.E., M.M.",
+          "email": "maya.lestari@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0,
+            "is_full": true
+          },
+          "faculty": "Ekonomi dan Bisnis",
+          "study_program": "Manajemen"
+        },
+        {
+          "id": 5,
+          "lecturer_number": "198203122008012015",
+          "nip": "198203122008012015",
+          "full_name": "Dra. Siti Rahmawati, M.Pd.",
+          "email": "siti.rahmawati@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1,
+            "is_full": false
+          },
+          "faculty": "Keguruan dan Ilmu Pendidikan",
+          "study_program": "Pendidikan Bahasa Indonesia"
+        },
+        {
+          "id": 6,
+          "lecturer_number": "198611202014041003",
+          "nip": "198611202014041003",
+          "full_name": "Ir. Andi Pratama, M.Kom.",
+          "email": "andi.pratama@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1,
+            "is_full": false
+          },
+          "faculty": "Teknik",
+          "study_program": "Sistem Informasi"
+        }
+      ]
+    },
+    {
+      "name": "monitoring_summary",
+      "method": "GET",
+      "path": "/api/kaprodi/lecturers/monitoring/summary",
+      "status": 200,
+      "body": {
+        "lecturers_total": 4,
+        "lecturers_full": 2,
+        "lecturers_available": 2,
+        "quota_capacity_total": 20,
+        "quota_used_total": 18,
+        "quota_remaining_total": 2,
+        "submissions_total": 9,
+        "submissions_waiting": 0,
+        "submissions_accepted": 9,
+        "submissions_rejected": 0,
+        "assignments_total": 9
+      }
+    },
+    {
+      "name": "kaprodi_selection_approved",
+      "method": "GET",
+      "path": "/api/kaprodi/supervisor-selection-requests?selection_status=disetujui",
+      "status": 200,
+      "body": [
+        {
+          "id": 19,
+          "submission_id": 31,
+          "student_id": 13,
+          "supervisor_1_id": 7,
+          "supervisor_2_id": 6,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:21",
+          "reviewed_at": "2026-12-13T16:11:21",
+          "reviewed_by_user_id": 15,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 13,
+            "student_number": "2022001002",
+            "full_name": "Citra Maharani",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 31,
+            "title": "Deteksi Anomali Data Keuangan Menggunakan Algoritma Statistik",
+            "research_description": "Deskripsi penelitian untuk Citra Maharani: Deteksi Anomali Data Keuangan Menggunakan Algoritma Statistik. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:21"
+          },
+          "supervisor_1": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 6,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 18,
+          "submission_id": 30,
+          "student_id": 10,
+          "supervisor_1_id": 7,
+          "supervisor_2_id": 6,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:21",
+          "reviewed_at": "2026-12-13T16:11:21",
+          "reviewed_by_user_id": 12,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 10,
+            "student_number": "2024001003",
+            "full_name": "Intan Permata Sari",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 30,
+            "title": "Optimasi Proses Bisnis Perpustakaan Kampus",
+            "research_description": "Deskripsi penelitian untuk Intan Permata Sari: Optimasi Proses Bisnis Perpustakaan Kampus. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:21"
+          },
+          "supervisor_1": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 6,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 17,
+          "submission_id": 29,
+          "student_id": 9,
+          "supervisor_1_id": 7,
+          "supervisor_2_id": 5,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:21",
+          "reviewed_at": "2026-12-13T16:11:21",
+          "reviewed_by_user_id": 11,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 9,
+            "student_number": "2024001002",
+            "full_name": "Rafi Alfarizi",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 29,
+            "title": "Perancangan Dashboard Analitik Kinerja Mahasiswa",
+            "research_description": "Deskripsi penelitian untuk Rafi Alfarizi: Perancangan Dashboard Analitik Kinerja Mahasiswa. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:21"
+          },
+          "supervisor_1": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 5,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 16,
+          "submission_id": 28,
+          "student_id": 8,
+          "supervisor_1_id": 7,
+          "supervisor_2_id": 5,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:21",
+          "reviewed_at": "2026-12-13T16:11:21",
+          "reviewed_by_user_id": 10,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 8,
+            "student_number": "2024001001",
+            "full_name": "Dewi Anggraini",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 28,
+            "title": "Evaluasi Kualitas Layanan Akademik Berbasis Survei Digital",
+            "research_description": "Deskripsi penelitian untuk Dewi Anggraini: Evaluasi Kualitas Layanan Akademik Berbasis Survei Digital. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:20"
+          },
+          "supervisor_1": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 5,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 15,
+          "submission_id": 27,
+          "student_id": 7,
+          "supervisor_1_id": 4,
+          "supervisor_2_id": 6,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:20",
+          "reviewed_at": "2026-12-13T16:11:20",
+          "reviewed_by_user_id": 9,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 7,
+            "student_number": "2023001005",
+            "full_name": "Fajar Maulana",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 27,
+            "title": "Sistem Informasi Inventaris Laboratorium Terintegrasi",
+            "research_description": "Deskripsi penelitian untuk Fajar Maulana: Sistem Informasi Inventaris Laboratorium Terintegrasi. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:20"
+          },
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 6,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 14,
+          "submission_id": 26,
+          "student_id": 6,
+          "supervisor_1_id": 4,
+          "supervisor_2_id": 6,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:20",
+          "reviewed_at": "2026-12-13T16:11:20",
+          "reviewed_by_user_id": 8,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 6,
+            "student_number": "2023001004",
+            "full_name": "Salsabila Aulia",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 26,
+            "title": "Klasifikasi Sentimen Ulasan Akademik dengan Machine Learning",
+            "research_description": "Deskripsi penelitian untuk Salsabila Aulia: Klasifikasi Sentimen Ulasan Akademik dengan Machine Learning. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:20"
+          },
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 6,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 13,
+          "submission_id": 25,
+          "student_id": 5,
+          "supervisor_1_id": 4,
+          "supervisor_2_id": 5,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:20",
+          "reviewed_at": "2026-12-13T16:11:20",
+          "reviewed_by_user_id": 7,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 5,
+            "student_number": "2023001003",
+            "full_name": "Muhammad Rizky Ramadhan",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 25,
+            "title": "Pengembangan Aplikasi Monitoring Tugas Akhir",
+            "research_description": "Deskripsi penelitian untuk Muhammad Rizky Ramadhan: Pengembangan Aplikasi Monitoring Tugas Akhir. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:20"
+          },
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 5,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 12,
+          "submission_id": 24,
+          "student_id": 4,
+          "supervisor_1_id": 4,
+          "supervisor_2_id": 5,
+          "status": "disetujui",
+          "requested_at": "2026-12-13T16:11:20",
+          "reviewed_at": "2026-12-13T16:11:20",
+          "reviewed_by_user_id": 6,
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "student": {
+            "id": 4,
+            "student_number": "2023001002",
+            "full_name": "Nadia Putri Lestari",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 24,
+            "title": "Analisis Sistem Rekomendasi Beasiswa Berbasis Web",
+            "research_description": "Deskripsi penelitian untuk Nadia Putri Lestari: Analisis Sistem Rekomendasi Beasiswa Berbasis Web. Data fixture uji kuota pada database terisolasi.",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-13T16:11:20"
+          },
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 5,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "max_quota": 5,
+            "used_quota": 4,
+            "reserved_quota": 0,
+            "remaining_quota": 1
+          }
+        },
+        {
+          "id": 11,
+          "submission_id": 23,
+          "student_id": 20,
+          "supervisor_1_id": 4,
+          "supervisor_2_id": 7,
+          "status": "disetujui",
+          "requested_at": "2026-12-12T23:54:11",
+          "reviewed_at": "2026-12-12T23:54:47",
+          "reviewed_by_user_id": 4,
+          "review_notes": null,
+          "student": {
+            "id": 20,
+            "student_number": "2025001004",
+            "full_name": "Rendra Wijaya",
+            "study_program": "Sistem Informasi"
+          },
+          "submission": {
+            "id": 23,
+            "title": "betek",
+            "research_description": "Latar Belakang Penelitian:\nwkwkwk\n\nRumusan Masalah:\nheda ada hek papa",
+            "status": "ditetapkan",
+            "submitted_at": "2026-12-12T23:39:46"
+          },
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "kaprodi_selection_detail_12",
+      "method": "GET",
+      "path": "/api/kaprodi/supervisor-selection-requests/12",
+      "status": 200,
+      "body": {
+        "id": 12,
+        "submission_id": 24,
+        "student_id": 4,
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 5,
+        "status": "disetujui",
+        "requested_at": "2026-12-13T16:11:20",
+        "reviewed_at": "2026-12-13T16:11:20",
+        "reviewed_by_user_id": 6,
+        "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+        "student": {
+          "id": 4,
+          "student_number": "2023001002",
+          "full_name": "Nadia Putri Lestari",
+          "study_program": "Sistem Informasi"
+        },
+        "submission": {
+          "id": 24,
+          "title": "Analisis Sistem Rekomendasi Beasiswa Berbasis Web",
+          "research_description": "Deskripsi penelitian untuk Nadia Putri Lestari: Analisis Sistem Rekomendasi Beasiswa Berbasis Web. Data fixture uji kuota pada database terisolasi.",
+          "status": "ditetapkan",
+          "submitted_at": "2026-12-13T16:11:20"
+        },
+        "supervisor_1": {
+          "id": 4,
+          "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+          "max_quota": 5,
+          "used_quota": 5,
+          "reserved_quota": 0,
+          "remaining_quota": 0
+        },
+        "supervisor_2": {
+          "id": 5,
+          "full_name": "Dra. Siti Rahmawati, M.Pd.",
+          "max_quota": 5,
+          "used_quota": 4,
+          "reserved_quota": 0,
+          "remaining_quota": 1
+        },
+        "assignment_id": 9
+      }
+    },
+    {
+      "name": "mahasiswa_assignment_nadia",
+      "method": "GET",
+      "path": "/api/mahasiswa/supervisor-assignment",
+      "status": 200,
+      "body": {
+        "submission_id": 24,
+        "submission_status": "ditetapkan",
+        "title": "Analisis Sistem Rekomendasi Beasiswa Berbasis Web",
+        "submitted_at": "2026-12-13T16:11:20",
+        "supervisor_1": {
+          "id": 4,
+          "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+          "nip": "197809152006041012",
+          "lecturer_number": "197809152006041012"
+        },
+        "supervisor_2": {
+          "id": 5,
+          "full_name": "Dra. Siti Rahmawati, M.Pd.",
+          "nip": "198203122008012015",
+          "lecturer_number": "198203122008012015"
+        },
+        "assigned_at": "2026-12-13T16:11:20"
+      }
+    },
+    {
+      "name": "mahasiswa_assignment_unassigned",
+      "method": "GET",
+      "path": "/api/mahasiswa/supervisor-assignment",
+      "status": 200,
+      "body": null
+    },
+    {
+      "name": "kaprodi_without_token",
+      "method": "GET",
+      "path": "/api/kaprodi/lecturers",
+      "status": 401,
+      "body": {
+        "detail": "Token autentikasi tidak valid."
+      }
+    },
+    {
+      "name": "mahasiswa_token_on_kaprodi",
+      "method": "GET",
+      "path": "/api/kaprodi/lecturers",
+      "status": 403,
+      "body": {
+        "detail": "Anda tidak memiliki akses untuk role ini."
+      }
+    }
+  ]
+}

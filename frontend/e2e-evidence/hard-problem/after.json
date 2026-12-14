@@ -1,0 +1,657 @@
+{
+  "captured_at": "2026-12-13T09:02:18.316Z",
+  "database": "thesora_hard_problem_test",
+  "base_url": "http://127.0.0.1:8000",
+  "warning": "JWT dan password tidak disimpan di file bukti.",
+  "snapshot": {
+    "quotas": [
+      {
+        "lecturer_id": 4,
+        "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "label": "A (Nurdin)",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining": 0
+      },
+      {
+        "lecturer_id": 5,
+        "name": "Dra. Siti Rahmawati, M.Pd.",
+        "label": "C (Siti)",
+        "max_quota": 5,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "remaining": 4
+      },
+      {
+        "lecturer_id": 6,
+        "name": "Ir. Andi Pratama, M.Kom.",
+        "label": "D (Andi)",
+        "max_quota": 5,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "remaining": 4
+      },
+      {
+        "lecturer_id": 7,
+        "name": "Dr. Maya Lestari, S.E., M.M.",
+        "label": "B (Maya)",
+        "max_quota": 5,
+        "used_quota": 3,
+        "reserved_quota": 0,
+        "remaining": 2
+      }
+    ],
+    "assignments": [
+      {
+        "assignment_id": 8,
+        "submission_id": 23,
+        "student_id": 20,
+        "student_number": "2025001004",
+        "student_name": "Rendra Wijaya",
+        "p1": 4,
+        "p2": 7,
+        "assigned_at": "2026-12-12 23:54:47"
+      },
+      {
+        "assignment_id": 9,
+        "submission_id": 24,
+        "student_id": 4,
+        "student_number": "2023001002",
+        "student_name": "Nadia Putri Lestari",
+        "p1": 4,
+        "p2": 7,
+        "assigned_at": "2026-12-13 16:58:20"
+      },
+      {
+        "assignment_id": 10,
+        "submission_id": 25,
+        "student_id": 6,
+        "student_number": "2023001004",
+        "student_name": "Salsabila Aulia",
+        "p1": 4,
+        "p2": 5,
+        "assigned_at": "2026-12-13 16:58:20"
+      },
+      {
+        "assignment_id": 11,
+        "submission_id": 26,
+        "student_id": 7,
+        "student_number": "2023001005",
+        "student_name": "Fajar Maulana",
+        "p1": 4,
+        "p2": 6,
+        "assigned_at": "2026-12-13 16:58:20"
+      },
+      {
+        "assignment_id": 12,
+        "submission_id": 28,
+        "student_id": 8,
+        "student_number": "2024001001",
+        "student_name": "Dewi Anggraini",
+        "p1": 4,
+        "p2": 7,
+        "assigned_at": "2026-12-13 17:02:16"
+      }
+    ],
+    "selections": [
+      {
+        "selection_id": 11,
+        "submission_id": 23,
+        "student_number": "2025001004",
+        "student_name": "Rendra Wijaya",
+        "p1": 4,
+        "p2": 7,
+        "status": "disetujui",
+        "requested_at": "2026-12-12 23:54:11",
+        "reviewed_at": "2026-12-12 23:54:47",
+        "review_notes": null
+      },
+      {
+        "selection_id": 12,
+        "submission_id": 24,
+        "student_number": "2023001002",
+        "student_name": "Nadia Putri Lestari",
+        "p1": 4,
+        "p2": 7,
+        "status": "disetujui",
+        "requested_at": "2026-12-13 16:58:20",
+        "reviewed_at": "2026-12-13 16:58:20",
+        "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+      },
+      {
+        "selection_id": 13,
+        "submission_id": 25,
+        "student_number": "2023001004",
+        "student_name": "Salsabila Aulia",
+        "p1": 4,
+        "p2": 5,
+        "status": "disetujui",
+        "requested_at": "2026-12-13 16:58:20",
+        "reviewed_at": "2026-12-13 16:58:20",
+        "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+      },
+      {
+        "selection_id": 14,
+        "submission_id": 26,
+        "student_number": "2023001005",
+        "student_name": "Fajar Maulana",
+        "p1": 4,
+        "p2": 6,
+        "status": "disetujui",
+        "requested_at": "2026-12-13 16:58:20",
+        "reviewed_at": "2026-12-13 16:58:20",
+        "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+      },
+      {
+        "selection_id": 15,
+        "submission_id": 28,
+        "student_number": "2024001001",
+        "student_name": "Dewi Anggraini",
+        "p1": 4,
+        "p2": 7,
+        "status": "disetujui",
+        "requested_at": "2026-12-13 17:02:16",
+        "reviewed_at": "2026-12-13 17:02:16",
+        "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+      }
+    ],
+    "submissions": [
+      {
+        "submission_id": 23,
+        "student_number": "2025001004",
+        "student_name": "Rendra Wijaya",
+        "status": "ditetapkan",
+        "title": "betek",
+        "submitted_at": "2026-12-12 23:39:46"
+      },
+      {
+        "submission_id": 24,
+        "student_number": "2023001002",
+        "student_name": "Nadia Putri Lestari",
+        "status": "ditetapkan",
+        "title": "Analisis Penerapan Tata Kelola Data pada Layanan Akademik",
+        "submitted_at": "2026-12-13 16:58:20"
+      },
+      {
+        "submission_id": 25,
+        "student_number": "2023001004",
+        "student_name": "Salsabila Aulia",
+        "status": "ditetapkan",
+        "title": "Perancangan Sistem Pendukung Keputusan Penjadwalan Kuliah",
+        "submitted_at": "2026-12-13 16:58:20"
+      },
+      {
+        "submission_id": 26,
+        "student_number": "2023001005",
+        "student_name": "Fajar Maulana",
+        "status": "ditetapkan",
+        "title": "Pengembangan Portal Informasi Kemahasiswaan Terpadu",
+        "submitted_at": "2026-12-13 16:58:20"
+      },
+      {
+        "submission_id": 27,
+        "student_number": "2022001003",
+        "student_name": "Dimas Kurniawan",
+        "status": "diterima",
+        "title": "Uji Konkurensi Kuota Pembimbing A dan B",
+        "submitted_at": "2026-12-13 16:58:20"
+      },
+      {
+        "submission_id": 28,
+        "student_number": "2024001001",
+        "student_name": "Dewi Anggraini",
+        "status": "ditetapkan",
+        "title": "Uji Konkurensi Reservasi Slot Terakhir Pembimbing A",
+        "submitted_at": "2026-12-13 16:58:20"
+      },
+      {
+        "submission_id": 29,
+        "student_number": "2024001003",
+        "student_name": "Intan Permata Sari",
+        "status": "diterima",
+        "title": "Uji Konkurensi Penetapan Pembimbing Otomatis",
+        "submitted_at": "2026-12-13 16:58:20"
+      }
+    ],
+    "notification_counts": {
+      "submission_accepted": 1,
+      "submission_created": 1,
+      "supervisor_selection_approved": 5,
+      "supervisor_selection_submitted": 5
+    },
+    "orphan_notification_recipients": 0
+  },
+  "invariants": {
+    "used_plus_reserved_within_max_all": true,
+    "max_quota_never_above_5": true,
+    "no_negative_quota": true,
+    "all_reserved_zero": true,
+    "no_duplicate_assignment_submission": true,
+    "no_duplicate_assigned_student": true,
+    "all_assignments_have_two_distinct_supervisors": true,
+    "no_same_p1_p2_in_assignments": true,
+    "no_same_p1_p2_in_selections": true,
+    "all_assigned_submissions_status_ditetapkan": true,
+    "all_assignments_have_approved_selection": true,
+    "test_students_with_assignment": [
+      "2024001001"
+    ],
+    "test_assignment_count": 1,
+    "no_orphan_notification_recipients": true,
+    "used_A_is_5": true,
+    "used_B_is_3": true,
+    "used_C_is_1": true,
+    "used_D_is_1": true,
+    "assignments_total_is_5": true
+  },
+  "api": {
+    "student_lecturers": {
+      "2022001003": {
+        "path": "/api/mahasiswa/lecturers",
+        "status": 200,
+        "duration_ms": 16.3,
+        "body": [
+          {
+            "id": 4,
+            "lecturer_number": "197809152006041012",
+            "nip": null,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "email": "nurdin.sos@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0,
+            "is_available": false
+          },
+          {
+            "id": 7,
+            "lecturer_number": "197705082005012009",
+            "nip": null,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "email": "maya.lestari@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 3,
+            "reserved_quota": 0,
+            "remaining_quota": 2,
+            "is_available": true
+          },
+          {
+            "id": 5,
+            "lecturer_number": "198203122008012015",
+            "nip": null,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "email": "siti.rahmawati@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_available": true
+          },
+          {
+            "id": 6,
+            "lecturer_number": "198611202014041003",
+            "nip": null,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "email": "andi.pratama@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_available": true
+          }
+        ]
+      },
+      "2024001001": {
+        "path": "/api/mahasiswa/lecturers",
+        "status": 200,
+        "duration_ms": 14.6,
+        "body": [
+          {
+            "id": 4,
+            "lecturer_number": "197809152006041012",
+            "nip": null,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "email": "nurdin.sos@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0,
+            "is_available": false
+          },
+          {
+            "id": 7,
+            "lecturer_number": "197705082005012009",
+            "nip": null,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "email": "maya.lestari@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 3,
+            "reserved_quota": 0,
+            "remaining_quota": 2,
+            "is_available": true
+          },
+          {
+            "id": 5,
+            "lecturer_number": "198203122008012015",
+            "nip": null,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "email": "siti.rahmawati@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_available": true
+          },
+          {
+            "id": 6,
+            "lecturer_number": "198611202014041003",
+            "nip": null,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "email": "andi.pratama@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_available": true
+          }
+        ]
+      },
+      "2024001003": {
+        "path": "/api/mahasiswa/lecturers",
+        "status": 200,
+        "duration_ms": 14.5,
+        "body": [
+          {
+            "id": 4,
+            "lecturer_number": "197809152006041012",
+            "nip": null,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "email": "nurdin.sos@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0,
+            "is_available": false
+          },
+          {
+            "id": 7,
+            "lecturer_number": "197705082005012009",
+            "nip": null,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "email": "maya.lestari@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 3,
+            "reserved_quota": 0,
+            "remaining_quota": 2,
+            "is_available": true
+          },
+          {
+            "id": 5,
+            "lecturer_number": "198203122008012015",
+            "nip": null,
+            "full_name": "Dra. Siti Rahmawati, M.Pd.",
+            "email": "siti.rahmawati@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_available": true
+          },
+          {
+            "id": 6,
+            "lecturer_number": "198611202014041003",
+            "nip": null,
+            "full_name": "Ir. Andi Pratama, M.Kom.",
+            "email": "andi.pratama@example.com",
+            "is_active": true,
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_available": true
+          }
+        ]
+      }
+    },
+    "student_assignment": {
+      "2022001003": {
+        "path": "/api/mahasiswa/supervisor-assignment",
+        "status": 200,
+        "duration_ms": 30.9,
+        "body": null
+      },
+      "2024001001": {
+        "path": "/api/mahasiswa/supervisor-assignment",
+        "status": 200,
+        "duration_ms": 28.8,
+        "body": {
+          "submission_id": 28,
+          "submission_status": "ditetapkan",
+          "title": "Uji Konkurensi Reservasi Slot Terakhir Pembimbing A",
+          "submitted_at": "2026-12-13T16:58:20",
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "nip": "197809152006041012",
+            "lecturer_number": "197809152006041012"
+          },
+          "supervisor_2": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "nip": "197705082005012009",
+            "lecturer_number": "197705082005012009"
+          },
+          "assigned_at": "2026-12-13T17:02:16"
+        }
+      },
+      "2024001003": {
+        "path": "/api/mahasiswa/supervisor-assignment",
+        "status": 200,
+        "duration_ms": 14.6,
+        "body": null
+      }
+    },
+    "student_selection": {
+      "2022001003": {
+        "path": "/api/mahasiswa/supervisor-selection",
+        "status": 200,
+        "duration_ms": 13.2,
+        "body": null
+      },
+      "2024001001": {
+        "path": "/api/mahasiswa/supervisor-selection",
+        "status": 200,
+        "duration_ms": 12.3,
+        "body": {
+          "id": 15,
+          "submission_id": 28,
+          "submission_status": "ditetapkan",
+          "title": "Uji Konkurensi Reservasi Slot Terakhir Pembimbing A",
+          "status": "disetujui",
+          "requested_at": "2026-12-13T17:02:16",
+          "reviewed_at": "2026-12-13T17:02:16",
+          "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+          "supervisor_1": {
+            "id": 4,
+            "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+            "nip": "197809152006041012",
+            "lecturer_number": "197809152006041012",
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0
+          },
+          "supervisor_2": {
+            "id": 7,
+            "full_name": "Dr. Maya Lestari, S.E., M.M.",
+            "nip": "197705082005012009",
+            "lecturer_number": "197705082005012009",
+            "max_quota": 5,
+            "used_quota": 3,
+            "reserved_quota": 0,
+            "remaining_quota": 2
+          }
+        }
+      },
+      "2024001003": {
+        "path": "/api/mahasiswa/supervisor-selection",
+        "status": 200,
+        "duration_ms": 9.0,
+        "body": null
+      }
+    },
+    "kaprodi_monitoring": {
+      "summary": {
+        "path": "/api/kaprodi/lecturers/monitoring/summary",
+        "status": 200,
+        "duration_ms": 21.4,
+        "body": {
+          "lecturers_total": 4,
+          "lecturers_full": 1,
+          "lecturers_available": 3,
+          "quota_capacity_total": 20,
+          "quota_used_total": 10,
+          "quota_remaining_total": 10,
+          "submissions_total": 7,
+          "submissions_waiting": 0,
+          "submissions_accepted": 5,
+          "submissions_rejected": 0,
+          "assignments_total": 5
+        }
+      },
+      "selection_requests": {
+        "path": "/api/kaprodi/supervisor-selection-requests",
+        "status": 200,
+        "duration_ms": 7.6,
+        "body": []
+      }
+    },
+    "kaprodi_lecturers": {
+      "path": "/api/kaprodi/lecturers",
+      "status": 200,
+      "duration_ms": 13.6,
+      "body": [
+        {
+          "id": 4,
+          "lecturer_number": "197809152006041012",
+          "nip": "197809152006041012",
+          "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+          "email": "nurdin.sos@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 5,
+            "reserved_quota": 0,
+            "remaining_quota": 0,
+            "is_full": true
+          },
+          "faculty": "Ilmu Sosial dan Ilmu Politik",
+          "study_program": "Administrasi Publik"
+        },
+        {
+          "id": 7,
+          "lecturer_number": "197705082005012009",
+          "nip": "197705082005012009",
+          "full_name": "Dr. Maya Lestari, S.E., M.M.",
+          "email": "maya.lestari@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 3,
+            "reserved_quota": 0,
+            "remaining_quota": 2,
+            "is_full": false
+          },
+          "faculty": "Ekonomi dan Bisnis",
+          "study_program": "Manajemen"
+        },
+        {
+          "id": 5,
+          "lecturer_number": "198203122008012015",
+          "nip": "198203122008012015",
+          "full_name": "Dra. Siti Rahmawati, M.Pd.",
+          "email": "siti.rahmawati@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_full": false
+          },
+          "faculty": "Keguruan dan Ilmu Pendidikan",
+          "study_program": "Pendidikan Bahasa Indonesia"
+        },
+        {
+          "id": 6,
+          "lecturer_number": "198611202014041003",
+          "nip": "198611202014041003",
+          "full_name": "Ir. Andi Pratama, M.Kom.",
+          "email": "andi.pratama@example.com",
+          "is_active": true,
+          "quota": {
+            "max_quota": 5,
+            "used_quota": 1,
+            "reserved_quota": 0,
+            "remaining_quota": 4,
+            "is_full": false
+          },
+          "faculty": "Teknik",
+          "study_program": "Sistem Informasi"
+        }
+      ]
+    }
+  },
+  "outcome": {
+    "winner_student_numbers": [
+      "2024001001"
+    ],
+    "loser_student_numbers": [
+      "2022001003",
+      "2024001003"
+    ],
+    "http_status_counts": {
+      "201": 1,
+      "409": 0,
+      "503": 2,
+      "other": 0
+    },
+    "http_201_responses": [
+      {
+        "student_number": "2024001003",
+        "http_status": 503,
+        "response_status_field": null,
+        "db_selection_status": null,
+        "db_assignment_id": null
+      },
+      {
+        "student_number": "2022001003",
+        "http_status": 503,
+        "response_status_field": null,
+        "db_selection_status": null,
+        "db_assignment_id": null
+      },
+      {
+        "student_number": "2024001001",
+        "http_status": 201,
+        "response_status_field": "disetujui",
+        "db_selection_status": "disetujui",
+        "db_assignment_id": 12
+      }
+    ],
+    "one_success_two_rejected": true,
+    "all_invariants_hold": true
+  }
+}

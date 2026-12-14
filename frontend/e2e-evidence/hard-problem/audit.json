@@ -1,0 +1,760 @@
+{
+  "server": "127.0.0.1:3314",
+  "databases": [
+    "information_schema",
+    "mysql",
+    "performance_schema",
+    "phpmyadmin",
+    "test",
+    "thesora_db",
+    "thesora_quota_test"
+  ],
+  "thesora_db": {
+    "counts": {
+      "users": 39,
+      "students": 37,
+      "lecturers": 4,
+      "lecturer_quotas": 4,
+      "supervisor_assignments": 1,
+      "thesis_submissions": 1,
+      "supervisor_selection_requests": 1,
+      "notifications": 4,
+      "notification_recipients": 6
+    },
+    "quotas": [
+      {
+        "id": 4,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "max_quota": 5,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "remaining": "4"
+      },
+      {
+        "id": 5,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "max_quota": 5,
+        "used_quota": 0,
+        "reserved_quota": 0,
+        "remaining": "5"
+      },
+      {
+        "id": 6,
+        "full_name": "Ir. Andi Pratama, M.Kom.",
+        "max_quota": 5,
+        "used_quota": 0,
+        "reserved_quota": 0,
+        "remaining": "5"
+      },
+      {
+        "id": 7,
+        "full_name": "Dr. Maya Lestari, S.E., M.M.",
+        "max_quota": 5,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "remaining": "4"
+      }
+    ],
+    "assignments": [
+      {
+        "id": 8,
+        "submission_id": 23,
+        "student_id": 20,
+        "student_number": "2025001004",
+        "full_name": "Rendra Wijaya",
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 7,
+        "assigned_at": "2026-12-12 23:54:47"
+      }
+    ],
+    "submissions": [
+      {
+        "id": 23,
+        "student_id": 20,
+        "student_number": "2025001004",
+        "full_name": "Rendra Wijaya",
+        "status": "ditetapkan",
+        "title": "betek"
+      }
+    ],
+    "checksums": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 4261285598,
+      "supervisor_assignments": 2335506832,
+      "thesis_submissions": 3290407814,
+      "supervisor_selection_requests": 678300081,
+      "notifications": 1832155506,
+      "notification_recipients": 148560354
+    }
+  },
+  "thesora_quota_test": {
+    "counts": {
+      "users": 39,
+      "students": 37,
+      "lecturers": 4,
+      "lecturer_quotas": 4,
+      "supervisor_assignments": 10,
+      "thesis_submissions": 12,
+      "supervisor_selection_requests": 10,
+      "notifications": 28,
+      "notification_recipients": 42
+    },
+    "quotas": [
+      {
+        "id": 4,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining": "0"
+      },
+      {
+        "id": 5,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining": "0"
+      },
+      {
+        "id": 6,
+        "full_name": "Ir. Andi Pratama, M.Kom.",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining": "0"
+      },
+      {
+        "id": 7,
+        "full_name": "Dr. Maya Lestari, S.E., M.M.",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining": "0"
+      }
+    ],
+    "assignments": [
+      {
+        "id": 8,
+        "submission_id": 23,
+        "student_id": 20,
+        "student_number": "2025001004",
+        "full_name": "Rendra Wijaya",
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 7,
+        "assigned_at": "2026-12-12 23:54:47"
+      },
+      {
+        "id": 9,
+        "submission_id": 24,
+        "student_id": 4,
+        "student_number": "2023001002",
+        "full_name": "Nadia Putri Lestari",
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 5,
+        "assigned_at": "2026-12-13 16:11:20"
+      },
+      {
+        "id": 10,
+        "submission_id": 25,
+        "student_id": 5,
+        "student_number": "2023001003",
+        "full_name": "Muhammad Rizky Ramadhan",
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 5,
+        "assigned_at": "2026-12-13 16:11:20"
+      },
+      {
+        "id": 11,
+        "submission_id": 26,
+        "student_id": 6,
+        "student_number": "2023001004",
+        "full_name": "Salsabila Aulia",
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 6,
+        "assigned_at": "2026-12-13 16:11:20"
+      },
+      {
+        "id": 12,
+        "submission_id": 27,
+        "student_id": 7,
+        "student_number": "2023001005",
+        "full_name": "Fajar Maulana",
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 6,
+        "assigned_at": "2026-12-13 16:11:20"
+      },
+      {
+        "id": 13,
+        "submission_id": 28,
+        "student_id": 8,
+        "student_number": "2024001001",
+        "full_name": "Dewi Anggraini",
+        "supervisor_1_id": 7,
+        "supervisor_2_id": 5,
+        "assigned_at": "2026-12-13 16:11:21"
+      },
+      {
+        "id": 14,
+        "submission_id": 29,
+        "student_id": 9,
+        "student_number": "2024001002",
+        "full_name": "Rafi Alfarizi",
+        "supervisor_1_id": 7,
+        "supervisor_2_id": 5,
+        "assigned_at": "2026-12-13 16:11:21"
+      },
+      {
+        "id": 15,
+        "submission_id": 30,
+        "student_id": 10,
+        "student_number": "2024001003",
+        "full_name": "Intan Permata Sari",
+        "supervisor_1_id": 7,
+        "supervisor_2_id": 6,
+        "assigned_at": "2026-12-13 16:11:21"
+      },
+      {
+        "id": 16,
+        "submission_id": 31,
+        "student_id": 13,
+        "student_number": "2022001002",
+        "full_name": "Citra Maharani",
+        "supervisor_1_id": 7,
+        "supervisor_2_id": 6,
+        "assigned_at": "2026-12-13 16:11:21"
+      },
+      {
+        "id": 17,
+        "submission_id": 33,
+        "student_id": 37,
+        "student_number": "2025001006",
+        "full_name": "Syifa Azzahra",
+        "supervisor_1_id": 5,
+        "supervisor_2_id": 6,
+        "assigned_at": "2026-12-13 16:47:23"
+      }
+    ],
+    "submissions": [
+      {
+        "id": 23,
+        "student_id": 20,
+        "student_number": "2025001004",
+        "full_name": "Rendra Wijaya",
+        "status": "ditetapkan",
+        "title": "betek"
+      },
+      {
+        "id": 24,
+        "student_id": 4,
+        "student_number": "2023001002",
+        "full_name": "Nadia Putri Lestari",
+        "status": "ditetapkan",
+        "title": "Analisis Sistem Rekomendasi Beasiswa Berbasis Web"
+      },
+      {
+        "id": 25,
+        "student_id": 5,
+        "student_number": "2023001003",
+        "full_name": "Muhammad Rizky Ramadhan",
+        "status": "ditetapkan",
+        "title": "Pengembangan Aplikasi Monitoring Tugas Akhir"
+      },
+      {
+        "id": 26,
+        "student_id": 6,
+        "student_number": "2023001004",
+        "full_name": "Salsabila Aulia",
+        "status": "ditetapkan",
+        "title": "Klasifikasi Sentimen Ulasan Akademik dengan Machine Learning"
+      },
+      {
+        "id": 27,
+        "student_id": 7,
+        "student_number": "2023001005",
+        "full_name": "Fajar Maulana",
+        "status": "ditetapkan",
+        "title": "Sistem Informasi Inventaris Laboratorium Terintegrasi"
+      },
+      {
+        "id": 28,
+        "student_id": 8,
+        "student_number": "2024001001",
+        "full_name": "Dewi Anggraini",
+        "status": "ditetapkan",
+        "title": "Evaluasi Kualitas Layanan Akademik Berbasis Survei Digital"
+      },
+      {
+        "id": 29,
+        "student_id": 9,
+        "student_number": "2024001002",
+        "full_name": "Rafi Alfarizi",
+        "status": "ditetapkan",
+        "title": "Perancangan Dashboard Analitik Kinerja Mahasiswa"
+      },
+      {
+        "id": 30,
+        "student_id": 10,
+        "student_number": "2024001003",
+        "full_name": "Intan Permata Sari",
+        "status": "ditetapkan",
+        "title": "Optimasi Proses Bisnis Perpustakaan Kampus"
+      },
+      {
+        "id": 31,
+        "student_id": 13,
+        "student_number": "2022001002",
+        "full_name": "Citra Maharani",
+        "status": "ditetapkan",
+        "title": "Deteksi Anomali Data Keuangan Menggunakan Algoritma Statistik"
+      },
+      {
+        "id": 32,
+        "student_id": 31,
+        "student_number": "2024001009",
+        "full_name": "Vira Oktaviani",
+        "status": "diterima",
+        "title": "tess1"
+      },
+      {
+        "id": 33,
+        "student_id": 37,
+        "student_number": "2025001006",
+        "full_name": "Syifa Azzahra",
+        "status": "ditetapkan",
+        "title": "tes2"
+      },
+      {
+        "id": 34,
+        "student_id": 34,
+        "student_number": "2022001008",
+        "full_name": "Rizal Firmansyah",
+        "status": "diterima",
+        "title": "tes3"
+      }
+    ],
+    "checksums": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 251580338,
+      "supervisor_assignments": 3281143752,
+      "thesis_submissions": 3965701523,
+      "supervisor_selection_requests": 3865161076,
+      "notifications": 462982314,
+      "notification_recipients": 1280751384
+    }
+  },
+  "prod_candidates": [
+    {
+      "student_id": 1,
+      "user_id": 2,
+      "student_number": "MHS2026001",
+      "full_name": "Mahasiswa Satu",
+      "study_program": "Informatika",
+      "dob": "<REDACTED>",
+      "must_change_password": 0,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 4,
+      "user_id": 6,
+      "student_number": "2023001002",
+      "full_name": "Nadia Putri Lestari",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 5,
+      "user_id": 7,
+      "student_number": "2023001003",
+      "full_name": "Muhammad Rizky Ramadhan",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 6,
+      "user_id": 8,
+      "student_number": "2023001004",
+      "full_name": "Salsabila Aulia",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 7,
+      "user_id": 9,
+      "student_number": "2023001005",
+      "full_name": "Fajar Maulana",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 8,
+      "user_id": 10,
+      "student_number": "2024001001",
+      "full_name": "Dewi Anggraini",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 9,
+      "user_id": 11,
+      "student_number": "2024001002",
+      "full_name": "Rafi Alfarizi",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 10,
+      "user_id": 12,
+      "student_number": "2024001003",
+      "full_name": "Intan Permata Sari",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 13,
+      "user_id": 15,
+      "student_number": "2022001002",
+      "full_name": "Citra Maharani",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 14,
+      "user_id": 16,
+      "student_number": "2022001003",
+      "full_name": "Dimas Kurniawan",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 15,
+      "user_id": 17,
+      "student_number": "2022001004",
+      "full_name": "Ayu Sekar Wulandari",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 16,
+      "user_id": 18,
+      "student_number": "2022001005",
+      "full_name": "Farhan Akbar",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 17,
+      "user_id": 19,
+      "student_number": "2025001001",
+      "full_name": "Rania Khairunnisa",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 18,
+      "user_id": 20,
+      "student_number": "2025001002",
+      "full_name": "Bagas Dwi Prakoso",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 19,
+      "user_id": 21,
+      "student_number": "2025001003",
+      "full_name": "Laila Zahra",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 20,
+      "user_id": 22,
+      "student_number": "2025001004",
+      "full_name": "Rendra Wijaya",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 1,
+      "selections": 1
+    },
+    {
+      "student_id": 21,
+      "user_id": 23,
+      "student_number": "2025001005",
+      "full_name": "Putri Amelia",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 22,
+      "user_id": 24,
+      "student_number": "2023001006",
+      "full_name": "Ardiansyah Putra",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 23,
+      "user_id": 25,
+      "student_number": "2023001007",
+      "full_name": "Nabila Safira",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 24,
+      "user_id": 26,
+      "student_number": "2023001008",
+      "full_name": "Reza Pratama",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 25,
+      "user_id": 27,
+      "student_number": "2023001009",
+      "full_name": "Mutiara Aprilia",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 26,
+      "user_id": 28,
+      "student_number": "2023001010",
+      "full_name": "Gilang Ramadhan",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 27,
+      "user_id": 29,
+      "student_number": "2024001005",
+      "full_name": "Dian Puspitasari",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 28,
+      "user_id": 30,
+      "student_number": "2024001006",
+      "full_name": "Akbar Maulana",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 29,
+      "user_id": 31,
+      "student_number": "2024001007",
+      "full_name": "Nisa Rahmadani",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 30,
+      "user_id": 32,
+      "student_number": "2024001008",
+      "full_name": "Ilham Setiawan",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 31,
+      "user_id": 33,
+      "student_number": "2024001009",
+      "full_name": "Vira Oktaviani",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 32,
+      "user_id": 34,
+      "student_number": "2022001006",
+      "full_name": "Fikri Hidayat",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 33,
+      "user_id": 35,
+      "student_number": "2022001007",
+      "full_name": "Melati Kusuma",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 34,
+      "user_id": 36,
+      "student_number": "2022001008",
+      "full_name": "Rizal Firmansyah",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 35,
+      "user_id": 37,
+      "student_number": "2022001009",
+      "full_name": "Anisa Fitriani",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 36,
+      "user_id": 38,
+      "student_number": "2022001010",
+      "full_name": "Daffa Alamsyah",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 37,
+      "user_id": 39,
+      "student_number": "2025001006",
+      "full_name": "Syifa Azzahra",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 38,
+      "user_id": 40,
+      "student_number": "2025001007",
+      "full_name": "Rangga Pratama",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 39,
+      "user_id": 41,
+      "student_number": "2025001008",
+      "full_name": "Nadya Febriani",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 40,
+      "user_id": 42,
+      "student_number": "2025001009",
+      "full_name": "Hafiz Alfarizi",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    },
+    {
+      "student_id": 41,
+      "user_id": 43,
+      "student_number": "2025001010",
+      "full_name": "Aisyah Ramadhani",
+      "study_program": "Sistem Informasi",
+      "dob": "<REDACTED>",
+      "must_change_password": 1,
+      "submissions": 0,
+      "selections": 0
+    }
+  ],
+  "quota_test_checksums_match_previous": false
+}

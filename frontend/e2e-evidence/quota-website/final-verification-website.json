@@ -1,0 +1,115 @@
+{
+  "production": {
+    "database": "thesora_db",
+    "checksums_unchanged": true,
+    "before": {
+      "academic_card_images": 0,
+      "lecturer_quotas": 4261285598,
+      "lecturers": 280773785,
+      "notification_recipients": 148560354,
+      "notifications": 1832155506,
+      "students": 3305627149,
+      "supervisor_assignments": 2335506832,
+      "supervisor_selection_requests": 678300081,
+      "thesis_decrees": 0,
+      "thesis_submissions": 3290407814,
+      "users": 1673447425
+    },
+    "after": {
+      "academic_card_images": 0,
+      "lecturer_quotas": 4261285598,
+      "lecturers": 280773785,
+      "notification_recipients": 148560354,
+      "notifications": 1832155506,
+      "students": 3305627149,
+      "supervisor_assignments": 2335506832,
+      "supervisor_selection_requests": 678300081,
+      "thesis_decrees": 0,
+      "thesis_submissions": 3290407814,
+      "users": 1673447425
+    },
+    "counts": {
+      "academic_card_images": 0,
+      "lecturer_quotas": 4,
+      "lecturers": 4,
+      "notification_recipients": 6,
+      "notifications": 4,
+      "students": 37,
+      "supervisor_assignments": 1,
+      "supervisor_selection_requests": 1,
+      "thesis_decrees": 0,
+      "thesis_submissions": 1,
+      "users": 39
+    }
+  },
+  "test": {
+    "database": "thesora_quota_test",
+    "quotas": [
+      {
+        "id": 4,
+        "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "max": 5,
+        "used": 5,
+        "reserved": 0,
+        "remaining": 0
+      },
+      {
+        "id": 5,
+        "name": "Dra. Siti Rahmawati, M.Pd.",
+        "max": 5,
+        "used": 4,
+        "reserved": 0,
+        "remaining": 1
+      },
+      {
+        "id": 6,
+        "name": "Ir. Andi Pratama, M.Kom.",
+        "max": 5,
+        "used": 4,
+        "reserved": 0,
+        "remaining": 1
+      },
+      {
+        "id": 7,
+        "name": "Dr. Maya Lestari, S.E., M.M.",
+        "max": 5,
+        "used": 5,
+        "reserved": 0,
+        "remaining": 0
+      }
+    ],
+    "students_total": 37,
+    "assignments": 9,
+    "selections": 9,
+    "submissions": 9,
+    "unassigned": 28,
+    "reserved_all_zero": true,
+    "checksums_match_previous_validation": true,
+    "checksums": {
+      "academic_card_images": 0,
+      "lecturer_quotas": 251580530,
+      "lecturers": 280773785,
+      "notification_recipients": 2563038716,
+      "notifications": 640813234,
+      "students": 3305627149,
+      "supervisor_assignments": 3928578277,
+      "supervisor_selection_requests": 1977230644,
+      "thesis_decrees": 0,
+      "thesis_submissions": 3487683817,
+      "users": 1673447425
+    }
+  },
+  "checks": {
+    "prod_checksums_unchanged": true,
+    "fixture_checksums_match_previously_validated": true,
+    "lecturers_4": true,
+    "quota_targets": true,
+    "reserved_all_zero": true,
+    "assignments_9": true,
+    "selections_9": true,
+    "submissions_9": true,
+    "students_37": true,
+    "unassigned_28": true
+  },
+  "verdict": "PASS"
+}

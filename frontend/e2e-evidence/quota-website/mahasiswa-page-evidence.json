@@ -1,0 +1,75 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "student": "2022001003 (Dimas Kurniawan)",
+  "httpErrors": [],
+  "steps": [
+    {
+      "step": "login",
+      "ok": true,
+      "url": "http://127.0.0.1:8000/mahasiswa"
+    }
+  ],
+  "rows": [
+    "Dr. H. Nurdin, S.Sos., M.Si. nurdin.sos@example.com 197809152006041012 5 / 5 0 Kuota penuh",
+    "Dr. Maya Lestari, S.E., M.M. maya.lestari@example.com 197705082005012009 5 / 5 0 Kuota penuh",
+    "Dra. Siti Rahmawati, M.Pd. siti.rahmawati@example.com 198203122008012015 4 / 5 1 Tersedia",
+    "Ir. Andi Pratama, M.Kom. andi.pratama@example.com 198611202014041003 4 / 5 1 Tersedia"
+  ],
+  "selectOptions": [
+    {
+      "text": "Pilih dosen",
+      "disabled": false
+    },
+    {
+      "text": "Dr. H. Nurdin, S.Sos., M.Si. (197809152006041012) — sisa 0",
+      "disabled": true
+    },
+    {
+      "text": "Dr. Maya Lestari, S.E., M.M. (197705082005012009) — sisa 0",
+      "disabled": true
+    },
+    {
+      "text": "Dra. Siti Rahmawati, M.Pd. (198203122008012015) — sisa 1",
+      "disabled": false
+    },
+    {
+      "text": "Ir. Andi Pratama, M.Kom. (198611202014041003) — sisa 1",
+      "disabled": false
+    },
+    {
+      "text": "Pilih dosen",
+      "disabled": false
+    },
+    {
+      "text": "Dr. H. Nurdin, S.Sos., M.Si. (197809152006041012) — sisa 0",
+      "disabled": true
+    },
+    {
+      "text": "Dr. Maya Lestari, S.E., M.M. (197705082005012009) — sisa 0",
+      "disabled": true
+    },
+    {
+      "text": "Dra. Siti Rahmawati, M.Pd. (198203122008012015) — sisa 1",
+      "disabled": false
+    },
+    {
+      "text": "Ir. Andi Pratama, M.Kom. (198611202014041003) — sisa 1",
+      "disabled": false
+    }
+  ],
+  "formState": {
+    "p1_disabled": true,
+    "p2_disabled": true,
+    "submit_disabled": true,
+    "note": "Form nonaktif karena Dimas belum memiliki judul yang diterima; tidak ada submit/data diubah."
+  },
+  "pairRule": {
+    "a_full_option_disabled": true,
+    "b_full_option_disabled": true,
+    "c_available_option_enabled": true,
+    "d_available_option_enabled": true,
+    "ui_rule_same_lecturer_disabled": "option P2 disabled jika sama dengan P1 (DosenPembimbingPage.jsx)"
+  },
+  "pageText": "Dosen Pembimbing Pilih dosen pembimbing sesuai minat Anda. Sistem akan memvalidasi ketersediaan kuota secara otomatis saat pendaftaran dikirim. DOSEN AKTIF 4 KUOTA TERSEDIA 2 KUOTA PENUH 2 Status pendaftaran Anda Belum ada pengajuan judul. Ajukan judul terlebih dahulu sebelum memilih dosen pembimbing. Daftar Dosen Pembimbing Muat ulang DOSEN NIP/NIDN KUOTA SISA STATUS Dr. H. Nurdin, S.Sos., M.Si. nurdin.sos@example.com 197809152006041012 5 / 5 0 Kuota penuh Dr. Maya Lestari, S.E., M.M. maya.lestari@example.com 197705082005012009 5 / 5 0 Kuota penuh Dra. Siti Rahmawati, M.Pd. siti.rahmawati@example.com 198203122008012015 4 / 5 1 Tersedia Ir. Andi Pratama, M.Kom. andi.pratama@example.com 198611202014041003 4 / 5 1 Tersedia Daftarkan Pilihan Pembimbing Pilih Pembimbing 1 dan Pembimbing 2. Backend memvalidasi kuota; pilihan Anda perlu disetujui Kaprodi sebelum pembimbing ditetapkan final. PEMBIMBING 1 Pilih dosen Dr. H. Nurdin, S.Sos., M.Si. (197809152006041012) — sisa 0 Dr. Maya Lestari, S.E., M.M. (197705082005012009) — sisa 0 Dra. Siti Rahmawati, M.Pd. (198203122008012015) — sisa 1 Ir. Andi Pratama, M.Kom. (198611202014041003) — sisa 1 PEMBIMBING 2 Pilih dosen Dr. H. Nurdin, S.Sos., M.Si. (197809152006041012) — sisa 0 Dr. Maya Lestari, S.E., M.M. (197705082005012009) — sisa 0 Dra. Siti Rahmawati, M.Pd. (198203122008012015) — sisa 1 Ir. Andi Pratama, M.Kom. (198611202014041003) — sisa 1 Kirim Pendaftaran Pendaftaran tersedia saat pengajuan menunggu peninjauan/diterima, dan sebelum pembimbing ditetapkan.",
+  "screenshot": "e2e-evidence/quota-website/mahasiswa-daftar-dosen.png"
+}

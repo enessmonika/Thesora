@@ -1,0 +1,410 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "expected_db": "thesora_quota_test",
+  "db": {
+    "lecturers": [
+      {
+        "id": 4,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0
+      },
+      {
+        "id": 5,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1
+      },
+      {
+        "id": 6,
+        "full_name": "Ir. Andi Pratama, M.Kom.",
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1
+      },
+      {
+        "id": 7,
+        "full_name": "Dr. Maya Lestari, S.E., M.M.",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0
+      }
+    ],
+    "students_total": 37,
+    "students_assigned": 9,
+    "assignment_rows": 9,
+    "students_unassigned": 28
+  },
+  "health_db": {
+    "status": 200,
+    "body": {
+      "status": "healthy",
+      "database": "thesora_quota_test"
+    }
+  },
+  "login_nadia": {
+    "status": 200,
+    "role": "mahasiswa",
+    "must_change_password": true
+  },
+  "mahasiswa_lecturers": {
+    "status": 200,
+    "body": [
+      {
+        "id": 4,
+        "lecturer_number": "197809152006041012",
+        "nip": null,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "email": "nurdin.sos@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0,
+        "is_available": false
+      },
+      {
+        "id": 7,
+        "lecturer_number": "197705082005012009",
+        "nip": null,
+        "full_name": "Dr. Maya Lestari, S.E., M.M.",
+        "email": "maya.lestari@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0,
+        "is_available": false
+      },
+      {
+        "id": 5,
+        "lecturer_number": "198203122008012015",
+        "nip": null,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "email": "siti.rahmawati@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1,
+        "is_available": true
+      },
+      {
+        "id": 6,
+        "lecturer_number": "198611202014041003",
+        "nip": null,
+        "full_name": "Ir. Andi Pratama, M.Kom.",
+        "email": "andi.pratama@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1,
+        "is_available": true
+      }
+    ]
+  },
+  "nadia_selection": {
+    "status": 200,
+    "body": {
+      "id": 12,
+      "submission_id": 24,
+      "submission_status": "ditetapkan",
+      "title": "Analisis Sistem Rekomendasi Beasiswa Berbasis Web",
+      "status": "disetujui",
+      "requested_at": "2026-12-13T16:11:20",
+      "reviewed_at": "2026-12-13T16:11:20",
+      "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+      "supervisor_1": {
+        "id": 4,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "nip": "197809152006041012",
+        "lecturer_number": "197809152006041012",
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0
+      },
+      "supervisor_2": {
+        "id": 5,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "nip": "198203122008012015",
+        "lecturer_number": "198203122008012015",
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1
+      }
+    }
+  },
+  "nadia_assignment": {
+    "status": 200,
+    "body": {
+      "submission_id": 24,
+      "submission_status": "ditetapkan",
+      "title": "Analisis Sistem Rekomendasi Beasiswa Berbasis Web",
+      "submitted_at": "2026-12-13T16:11:20",
+      "supervisor_1": {
+        "id": 4,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "nip": "197809152006041012",
+        "lecturer_number": "197809152006041012"
+      },
+      "supervisor_2": {
+        "id": 5,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "nip": "198203122008012015",
+        "lecturer_number": "198203122008012015"
+      },
+      "assigned_at": "2026-12-13T16:11:20"
+    }
+  },
+  "login_dimas": {
+    "status": 200,
+    "role": "mahasiswa",
+    "must_change_password": true
+  },
+  "dimas_lecturers": {
+    "status": 200,
+    "body": [
+      {
+        "id": 4,
+        "lecturer_number": "197809152006041012",
+        "nip": null,
+        "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+        "email": "nurdin.sos@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0,
+        "is_available": false
+      },
+      {
+        "id": 7,
+        "lecturer_number": "197705082005012009",
+        "nip": null,
+        "full_name": "Dr. Maya Lestari, S.E., M.M.",
+        "email": "maya.lestari@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "remaining_quota": 0,
+        "is_available": false
+      },
+      {
+        "id": 5,
+        "lecturer_number": "198203122008012015",
+        "nip": null,
+        "full_name": "Dra. Siti Rahmawati, M.Pd.",
+        "email": "siti.rahmawati@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1,
+        "is_available": true
+      },
+      {
+        "id": 6,
+        "lecturer_number": "198611202014041003",
+        "nip": null,
+        "full_name": "Ir. Andi Pratama, M.Kom.",
+        "email": "andi.pratama@example.com",
+        "is_active": true,
+        "max_quota": 5,
+        "used_quota": 4,
+        "reserved_quota": 0,
+        "remaining_quota": 1,
+        "is_available": true
+      }
+    ]
+  },
+  "dimas_selection": {
+    "status": 200,
+    "body": null
+  },
+  "checks": [
+    {
+      "check": "db 4 dosen",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "check": "db 9 mahasiswa berpenugasan",
+      "ok": true,
+      "detail": {
+        "distinct": 9,
+        "rows": 9
+      }
+    },
+    {
+      "check": "db 28 mahasiswa belum",
+      "ok": true,
+      "detail": 28
+    },
+    {
+      "check": "db semua reserved_quota=0",
+      "ok": true,
+      "detail": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "check": "health/db database uji",
+      "ok": true,
+      "detail": {
+        "status": "healthy",
+        "database": "thesora_quota_test"
+      }
+    },
+    {
+      "check": "login mahasiswa Nadia",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "GET /api/mahasiswa/lecturers 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "4 dosen di endpoint mahasiswa",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "check": "kuota Dr. H. Nurdin, S.Sos., M.Si.",
+      "ok": true,
+      "detail": {
+        "got": [
+          5,
+          5,
+          0,
+          0,
+          false
+        ],
+        "expected": [
+          5,
+          5,
+          0,
+          0,
+          false
+        ]
+      }
+    },
+    {
+      "check": "kuota Dr. Maya Lestari, S.E., M.M.",
+      "ok": true,
+      "detail": {
+        "got": [
+          5,
+          5,
+          0,
+          0,
+          false
+        ],
+        "expected": [
+          5,
+          5,
+          0,
+          0,
+          false
+        ]
+      }
+    },
+    {
+      "check": "kuota Dra. Siti Rahmawati, M.Pd.",
+      "ok": true,
+      "detail": {
+        "got": [
+          5,
+          4,
+          0,
+          1,
+          true
+        ],
+        "expected": [
+          5,
+          4,
+          0,
+          1,
+          true
+        ]
+      }
+    },
+    {
+      "check": "kuota Ir. Andi Pratama, M.Kom.",
+      "ok": true,
+      "detail": {
+        "got": [
+          5,
+          4,
+          0,
+          1,
+          true
+        ],
+        "expected": [
+          5,
+          4,
+          0,
+          1,
+          true
+        ]
+      }
+    },
+    {
+      "check": "Nadia punya selection",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "Nadia punya penugasan",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "login mahasiswa Dimas",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "Dimas GET lecturers 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "check": "A/B tidak tersedia",
+      "ok": true,
+      "detail": {
+        "Dr. H. Nurdin, S.Sos., M.Si.": false,
+        "Dr. Maya Lestari, S.E., M.M.": false
+      }
+    },
+    {
+      "check": "C/D tersedia",
+      "ok": true,
+      "detail": {
+        "Dra. Siti Rahmawati, M.Pd.": true,
+        "Ir. Andi Pratama, M.Kom.": true
+      }
+    },
+    {
+      "check": "Dimas belum punya selection",
+      "ok": true,
+      "detail": 200
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS"
+}

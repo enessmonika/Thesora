@@ -1,0 +1,215 @@
+{
+  "captured_at": "2026-12-13T09:02:17.937Z",
+  "database": "thesora_hard_problem_test",
+  "mode": "API E2E, 3 real JWT from POST /api/auth/login, threading.Barrier, 3 separate httpx.Client",
+  "simulation_runs": 1,
+  "target_pair": {
+    "supervisor_1_id": 4,
+    "supervisor_2_id": 7
+  },
+  "run_started_at": "2026-12-13T09:02:16.165Z",
+  "run_finished_at": "2026-12-13T09:02:16.508Z",
+  "run_elapsed_ms": 343.1,
+  "barrier_parties": 3,
+  "artificial_delay_ms": 0,
+  "automatic_retry_used": false,
+  "request_count": 3,
+  "http_status_counts": {
+    "201": 1,
+    "409": 0,
+    "503": 2,
+    "other": 0
+  },
+  "requests_overlap_pairwise": [
+    true,
+    true,
+    true
+  ],
+  "all_three_requests_overlap": true,
+  "results_sorted_by_start": [
+    {
+      "student_number": "2024001003",
+      "student_name": "Intan Permata Sari",
+      "payload": {
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 7
+      },
+      "barrier_wait": null,
+      "barrier_released_at": "2026-12-13T09:02:16.166Z",
+      "request_started_at": "2026-12-13T09:02:16.166223Z",
+      "request_finished_at": "2026-12-13T09:02:16.394607Z",
+      "duration_ms": 228.4,
+      "http_status": 503,
+      "response_status_field": null,
+      "response_body": {
+        "detail": "Proses kuota sedang sibuk. Silakan coba lagi."
+      },
+      "db_outcome": {
+        "submission_id": 29,
+        "submission_status": "diterima",
+        "selection_id": null,
+        "selection_status": null,
+        "assignment_id": null,
+        "assigned_pair": null
+      }
+    },
+    {
+      "student_number": "2022001003",
+      "student_name": "Dimas Kurniawan",
+      "payload": {
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 7
+      },
+      "barrier_wait": null,
+      "barrier_released_at": "2026-12-13T09:02:16.166Z",
+      "request_started_at": "2026-12-13T09:02:16.166654Z",
+      "request_finished_at": "2026-12-13T09:02:16.417920Z",
+      "duration_ms": 251.3,
+      "http_status": 503,
+      "response_status_field": null,
+      "response_body": {
+        "detail": "Proses kuota sedang sibuk. Silakan coba lagi."
+      },
+      "db_outcome": {
+        "submission_id": 27,
+        "submission_status": "diterima",
+        "selection_id": null,
+        "selection_status": null,
+        "assignment_id": null,
+        "assigned_pair": null
+      }
+    },
+    {
+      "student_number": "2024001001",
+      "student_name": "Dewi Anggraini",
+      "payload": {
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 7
+      },
+      "barrier_wait": null,
+      "barrier_released_at": "2026-12-13T09:02:16.166Z",
+      "request_started_at": "2026-12-13T09:02:16.166964Z",
+      "request_finished_at": "2026-12-13T09:02:16.508267Z",
+      "duration_ms": 341.3,
+      "http_status": 201,
+      "response_status_field": "disetujui",
+      "response_body": {
+        "id": 15,
+        "submission_id": 28,
+        "student_id": 8,
+        "supervisor_1_id": 4,
+        "supervisor_2_id": 7,
+        "status": "disetujui",
+        "requested_at": "2026-12-13T17:02:16",
+        "reviewed_at": "2026-12-13T17:02:16",
+        "reviewed_by_user_id": 10,
+        "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served).",
+        "student": null,
+        "submission": {
+          "id": 28,
+          "title": "Uji Konkurensi Reservasi Slot Terakhir Pembimbing A",
+          "research_description": "Data pengujian tantangan kuota. Judul telah disetujui untuk keperluan pengujian konkurensi.",
+          "status": "ditetapkan",
+          "submitted_at": "2026-12-13T16:58:20"
+        },
+        "supervisor_1": {
+          "id": 4,
+          "full_name": "Dr. H. Nurdin, S.Sos., M.Si.",
+          "nip": "197809152006041012",
+          "lecturer_number": "197809152006041012",
+          "max_quota": 5,
+          "used_quota": 5,
+          "reserved_quota": 0,
+          "remaining_quota": 0
+        },
+        "supervisor_2": {
+          "id": 7,
+          "full_name": "Dr. Maya Lestari, S.E., M.M.",
+          "nip": "197705082005012009",
+          "lecturer_number": "197705082005012009",
+          "max_quota": 5,
+          "used_quota": 3,
+          "reserved_quota": 0,
+          "remaining_quota": 2
+        }
+      },
+      "db_outcome": {
+        "submission_id": 28,
+        "submission_status": "ditetapkan",
+        "selection_id": 15,
+        "selection_status": "disetujui",
+        "assignment_id": 12,
+        "assigned_pair": [
+          4,
+          7
+        ]
+      }
+    }
+  ],
+  "winner_student_numbers": [
+    "2024001001"
+  ],
+  "loser_student_numbers": [
+    "2022001003",
+    "2024001003"
+  ],
+  "test_assignments": [
+    {
+      "assignment_id": 12,
+      "submission_id": 28,
+      "student_id": 8,
+      "student_number": "2024001001",
+      "student_name": "Dewi Anggraini",
+      "p1": 4,
+      "p2": 7,
+      "assigned_at": "2026-12-13 17:02:16"
+    }
+  ],
+  "test_selections": [
+    {
+      "selection_id": 15,
+      "submission_id": 28,
+      "student_number": "2024001001",
+      "student_name": "Dewi Anggraini",
+      "p1": 4,
+      "p2": 7,
+      "status": "disetujui",
+      "requested_at": "2026-12-13 17:02:16",
+      "reviewed_at": "2026-12-13 17:02:16",
+      "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+    }
+  ],
+  "notifications": [
+    {
+      "id": 56,
+      "event_type": "supervisor_selection_submitted",
+      "event_key": "supervisor_selection_submitted:15",
+      "title": "Pengajuan pilihan dosen pembimbing"
+    },
+    {
+      "id": 57,
+      "event_type": "supervisor_selection_approved",
+      "event_key": "supervisor_selection_auto_approved:15",
+      "title": "Dosen pembimbing ditetapkan otomatis"
+    }
+  ],
+  "notification_recipient_counts": {
+    "supervisor_selection_submitted": 2,
+    "supervisor_selection_approved": 1
+  },
+  "checks": {
+    "exactly_one_winner": true,
+    "winner_pair_is_A_B": true,
+    "two_losers_have_no_assignment": true,
+    "losers_consistent_no_assignment_accepted_submission": true,
+    "losers_have_no_selection_or_needs_fix": true,
+    "losers_submission_still_accepted": true,
+    "no_partial_assignment": true,
+    "no_duplicate_assignment": true,
+    "reserved_all_zero_after": true,
+    "all_invariants_hold": true,
+    "http_codes_are_201_409_or_503": true,
+    "all_http_201": false,
+    "http_201_winner_only": false
+  }
+}

@@ -1,0 +1,63 @@
+{
+    "generatedAt":  "2026-12-14T06:38:12.8324337+08:00",
+    "mode":  "CheckOnly",
+    "status":  "FAIL",
+    "database":  "thesora_db",
+    "checks":  [
+                   {
+                       "name":  "PowerShell",
+                       "status":  "PASS",
+                       "detail":  "versi 5.1.26100.10248"
+                   },
+                   {
+                       "name":  "mysql.exe",
+                       "status":  "PASS",
+                       "detail":  "C:\\xampp\\mysql\\bin\\mysql.exe"
+                   },
+                   {
+                       "name":  "Database target",
+                       "status":  "PASS",
+                       "detail":  "thesora_db @ 127.0.0.1:3314 (dari backend/.env, bukan database uji)"
+                   },
+                   {
+                       "name":  "Data master",
+                       "status":  "PASS",
+                       "detail":  "mahasiswa=36 dosen=6 akun=38"
+                   },
+                   {
+                       "name":  "Kuota \u0026 assignment konsisten",
+                       "status":  "PASS",
+                       "detail":  "tanpa overbooking/reservasi menggantung"
+                   },
+                   {
+                       "name":  "Backend",
+                       "status":  "PASS",
+                       "detail":  "http://127.0.0.1:8000 HTTP 200"
+                   },
+                   {
+                       "name":  "Backend memakai database asli",
+                       "status":  "PASS",
+                       "detail":  "aktif=\u0027thesora_db\u0027, target=\u0027thesora_db\u0027"
+                   },
+                   {
+                       "name":  "Frontend",
+                       "status":  "PASS",
+                       "detail":  "http://127.0.0.1:8000 HTTP 200"
+                   },
+                   {
+                       "name":  "Autentikasi mahasiswa asli",
+                       "status":  "PASS",
+                       "detail":  "password tanggal lahir: 36 dari 36 mahasiswa; Kaprodi: belum tersedia (butuh input tersembunyi saat runtime)"
+                   },
+                   {
+                       "name":  "Lock simulasi",
+                       "status":  "PASS",
+                       "detail":  "tidak ada proses simulasi lain"
+                   },
+                   {
+                       "name":  "Manifest run sebelumnya",
+                       "status":  "FAIL",
+                       "detail":  "ada manifest EXT-RUN-20261214025443; jalankan -Mode Cleanup sebelum Start baru"
+                   }
+               ]
+}

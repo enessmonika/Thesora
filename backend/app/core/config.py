@@ -49,6 +49,13 @@ class Settings:
             _get_env("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "900") or "900"
         )
 
+        # Delegasi pengujian integrasi (test-only, default MATI).
+        # Hanya aktif bila THESORA_TEST_DELEGATION=true pada server LOKAL;
+        # endpoint tetap mewajibkan JWT Kaprodi sah dan koneksi loopback.
+        self.test_delegation_enabled: bool = (
+            _get_env("THESORA_TEST_DELEGATION", "false") or "false"
+        ).lower() in {"1", "true", "yes", "on"}
+
         # Konfigurasi reset password Kaprodi + SMTP (opsional; tidak aktif jika kosong)
         self.smtp_host: str = _get_env("SMTP_HOST", "") or ""
         self.smtp_port: int = int(_get_env("SMTP_PORT", "587") or "587")

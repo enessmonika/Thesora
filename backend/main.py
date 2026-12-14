@@ -25,6 +25,7 @@ from app.api.routes.notifications import (
     notifications_ws_router,
 )
 from app.api.routes.profile import router as profile_router
+from app.api.routes.test_delegation import router as test_delegation_router
 from app.api.routes.thesis_submissions import router as thesis_submissions_router
 from app.core.database import get_db
 from app.core.mariadb import ensure_mariadb_ready
@@ -150,6 +151,7 @@ app.include_router(lecturers_router)
 app.include_router(mahasiswa_supervisors_router)
 app.include_router(academic_card_images_router)
 app.include_router(profile_router)
+app.include_router(test_delegation_router)
 
 
 @app.get("/api")

@@ -1,0 +1,19 @@
+{
+    "updatedAt":  "2026-12-13T23:10:55.8908158+08:00",
+    "servers":  [
+                    {
+                        "kind":  "backend",
+                        "source":  "started",
+                        "wrapperPid":  5172,
+                        "wrapperStart":  "2026-12-13T23:10:44.0703830+08:00",
+                        "wrapperPattern":  "start-test-server",
+                        "listenerPid":  7120,
+                        "listenerStart":  "2026-12-13T23:10:48.9445510+08:00",
+                        "listenerPattern":  "uvicorn",
+                        "listenerCommand":  "\"C:\\xampp\\htdocs\\Thesora\\backend\\.venv\\Scripts\\python.exe\" -m uvicorn main:app --host 127.0.0.1 --port 8000",
+                        "logOut":  "C:\\xampp\\htdocs\\Thesora\\scripts\\extreme-challenge-output\\logs\\backend-20261213-231044-out.log",
+                        "logErr":  "C:\\xampp\\htdocs\\Thesora\\scripts\\extreme-challenge-output\\logs\\backend-20261213-231044-err.log",
+                        "createdAt":  "2026-12-13T23:10:55.8811289+08:00"
+                    }
+                ]
+}

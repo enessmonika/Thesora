@@ -1,0 +1,45 @@
+InnoDB deadlock excerpt captured after the single hard-problem simulation.
+Source: SHOW ENGINE INNODB STATUS on 127.0.0.1:3314 (thesora_hard_problem_test, MariaDB 10.4.32).
+No credentials or JWT are present.
+
+LATEST DETECTED DEADLOCK
+------------------------
+2026-12-13 17:02:16 0x3374
+*** (1) TRANSACTION:
+TRANSACTION 9079, ACTIVE 0 sec inserting
+mysql tables in use 1, locked 1
+LOCK WAIT 15 lock struct(s), heap size 1128, 14 row lock(s), undo log entries 3
+MySQL thread id 114, OS thread handle 21792, query id 4596 localhost 127.0.0.1 root Update
+INSERT INTO supervisor_selection_requests (submission_id, student_id, supervisor_1_id, supervisor_2_id, status, requested_at, reviewed_at, reviewed_by_user_id, review_notes) VALUES (28, 8, 4, 7, 'menunggu_peninjauan', '2026-12-13 17:02:16.300857', NULL, NULL, NULL)
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 576 page no 6 n bits 72 index idx_ssr_submission_status of table `thesora_hard_problem_test`.`supervisor_selection_requests` trx id 9079 lock_mode X insert intention waiting
+Record lock, heap no 1 PHYSICAL RECORD: n_fields 1; compact format; info bits 0
+ 0: len 8; hex 73757072656d756d; asc supremum;;
+
+*** (2) TRANSACTION:
+TRANSACTION 9080, ACTIVE 0 sec starting index read
+mysql tables in use 2, locked 2
+12 lock struct(s), heap size 1128, 7 row lock(s)
+MySQL thread id 103, OS thread handle 13172, query id 4601 localhost 127.0.0.1 root Creating sort index
+SELECT lecturer_quotas.id, lecturer_quotas.lecturer_id, lecturer_quotas.max_quota, lecturer_quotas.used_quota, lecturer_quotas.reserved_quota, lecturer_quotas.updated_at, lecturers.id AS id_1, lecturers.lecturer_number, lecturers.full_name, lecturers.email, lecturers.faculty, lecturers.study_program, lecturers.is_active, lecturers.created_at, lecturers.updated_at AS updated_at_1 
+FROM lecturer_quotas INNER JOIN lecturers ON lecturers.id = lecturer_quotas.lecturer_id 
+WHERE lecturer_quotas.lecturer_id IN (4, 7) ORDER BY lecturer_quotas.lecturer_id ASC FOR UPDATE
+*** (2) HOLDS THE LOCK(S):
+RECORD LOCKS space id 576 page no 6 n bits 72 index idx_ssr_submission_status of table `thesora_hard_problem_test`.`supervisor_selection_requests` trx id 9080 lock_mode X
+Record lock, heap no 1 PHYSICAL RECORD: n_fields 1; compact format; info bits 0
+ 0: len 8; hex 73757072656d756d; asc supremum;;
+
+*** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 570 page no 3 n bits 72 index PRIMARY of table `thesora_hard_problem_test`.`lecturer_quotas` trx id 9080 lock_mode X waiting
+Record lock, heap no 2 PHYSICAL RECORD: n_fields 8; compact format; info bits 0
+ 0: len 8; hex 0000000000000004; asc         ;;
+ 1: len 6; hex 000000002377; asc     #w;;
+ 2: len 7; hex 14000001990110; asc        ;;
+ 3: len 8; hex 0000000000000004; asc         ;;
+ 4: len 4; hex 00000005; asc     ;;
+ 5: len 4; hex 00000004; asc     ;;
+ 6: len 4; hex 00000001; asc     ;;
+ 7: len 5; hex 99bb9b1090; asc      ;;
+
+*** WE ROLL BACK TRANSACTION (2)
+------------

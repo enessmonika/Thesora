@@ -1,0 +1,266 @@
+{
+  "prod_checksums": {
+    "academic_card_images": 0,
+    "lecturer_quotas": 4261285598,
+    "lecturers": 280773785,
+    "notification_recipients": 148560354,
+    "notifications": 1832155506,
+    "students": 3305627149,
+    "supervisor_assignments": 2335506832,
+    "supervisor_selection_requests": 678300081,
+    "thesis_decrees": 0,
+    "thesis_submissions": 3290407814,
+    "users": 1673447425
+  },
+  "prod_checksums_match_before": true,
+  "test_checksums": {
+    "academic_card_images": 0,
+    "lecturer_quotas": 251580530,
+    "lecturers": 280773785,
+    "notification_recipients": 2563038716,
+    "notifications": 640813234,
+    "students": 3305627149,
+    "supervisor_assignments": 3928578277,
+    "supervisor_selection_requests": 1977230644,
+    "thesis_decrees": 0,
+    "thesis_submissions": 3487683817,
+    "users": 1673447425
+  },
+  "table_sets_equal": true,
+  "production_counts": {
+    "users": 39,
+    "students": 37
+  },
+  "test_counts": {
+    "users": 39,
+    "students": 37,
+    "lecturers": 4,
+    "lecturer_quotas": 4,
+    "supervisor_assignments": 9,
+    "thesis_submissions": 9,
+    "supervisor_selection_requests": 9,
+    "notifications": 20,
+    "notification_recipients": 30
+  },
+  "test_quotas": [
+    {
+      "id": 4,
+      "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+      "max": 5,
+      "used": 5,
+      "reserved": 0,
+      "real_used": 5
+    },
+    {
+      "id": 5,
+      "name": "Dra. Siti Rahmawati, M.Pd.",
+      "max": 5,
+      "used": 4,
+      "reserved": 0,
+      "real_used": 4
+    },
+    {
+      "id": 6,
+      "name": "Ir. Andi Pratama, M.Kom.",
+      "max": 5,
+      "used": 4,
+      "reserved": 0,
+      "real_used": 4
+    },
+    {
+      "id": 7,
+      "name": "Dr. Maya Lestari, S.E., M.M.",
+      "max": 5,
+      "used": 5,
+      "reserved": 0,
+      "real_used": 5
+    }
+  ],
+  "existing_assignment_8": [
+    8,
+    23,
+    4,
+    7,
+    22,
+    "2026-12-12 23:54:47"
+  ],
+  "existing_submission_23": [
+    23,
+    20,
+    "ditetapkan",
+    4,
+    "2026-12-12 23:52:51"
+  ],
+  "existing_selection_11": [
+    11,
+    23,
+    "disetujui",
+    4,
+    "2026-12-12 23:54:47"
+  ],
+  "new_submissions": [
+    [
+      24,
+      4,
+      "ditetapkan"
+    ],
+    [
+      25,
+      5,
+      "ditetapkan"
+    ],
+    [
+      26,
+      6,
+      "ditetapkan"
+    ],
+    [
+      27,
+      7,
+      "ditetapkan"
+    ],
+    [
+      28,
+      8,
+      "ditetapkan"
+    ],
+    [
+      29,
+      9,
+      "ditetapkan"
+    ],
+    [
+      30,
+      10,
+      "ditetapkan"
+    ],
+    [
+      31,
+      13,
+      "ditetapkan"
+    ]
+  ],
+  "new_selections": [
+    [
+      12,
+      24,
+      4,
+      5,
+      "disetujui"
+    ],
+    [
+      13,
+      25,
+      4,
+      5,
+      "disetujui"
+    ],
+    [
+      14,
+      26,
+      4,
+      6,
+      "disetujui"
+    ],
+    [
+      15,
+      27,
+      4,
+      6,
+      "disetujui"
+    ],
+    [
+      16,
+      28,
+      7,
+      5,
+      "disetujui"
+    ],
+    [
+      17,
+      29,
+      7,
+      5,
+      "disetujui"
+    ],
+    [
+      18,
+      30,
+      7,
+      6,
+      "disetujui"
+    ],
+    [
+      19,
+      31,
+      7,
+      6,
+      "disetujui"
+    ]
+  ],
+  "new_assignments": [
+    [
+      9,
+      24,
+      4,
+      5
+    ],
+    [
+      10,
+      25,
+      4,
+      5
+    ],
+    [
+      11,
+      26,
+      4,
+      6
+    ],
+    [
+      12,
+      27,
+      4,
+      6
+    ],
+    [
+      13,
+      28,
+      7,
+      5
+    ],
+    [
+      14,
+      29,
+      7,
+      5
+    ],
+    [
+      15,
+      30,
+      7,
+      6
+    ],
+    [
+      16,
+      31,
+      7,
+      6
+    ]
+  ],
+  "unassigned_students": 28,
+  "backups": [
+    {
+      "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\thesora_quota_backup\\thesora_db_PROD_BEFORE_20261213_160827.sql",
+      "size": 37710,
+      "sha256": "1CAA94787551BA709B40066DBB2CF3093BBDC466C87FE865FE591FB9BD28BB4C"
+    },
+    {
+      "file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\thesora_quota_backup\\thesora_quota_test_BEFORE_20261213_160932.sql",
+      "size": 37734,
+      "sha256": "99F936CF9EE2428E2D891901AE96829FD5D847BC7EFB95396B63CDCB454A4EA5"
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS"
+}

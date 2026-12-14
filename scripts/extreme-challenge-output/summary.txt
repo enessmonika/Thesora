@@ -1,0 +1,9 @@
+Thesora extreme challenge - summary
+Generated : 2026-12-13 22:04:58
+Status    : FAILED
+Note      : Login dibatasi rate limit (HTTP 429). Naikkan LOGIN_RATE_LIMIT_PER_IP pada server uji sebelum menjalankan extreme challenge.
+Database  : thesora_hard_problem_test
+API       : http://127.0.0.1:8000
+Synthetic : prepared=500 used=50
+
+Stage results: belum ada (simulasi belum dijalankan).

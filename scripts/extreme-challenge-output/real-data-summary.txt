@@ -1,0 +1,13 @@
+Thesora Real Data Mode - summary
+Generated : 2026-12-14 00:17:57
+Status    : AUDIT_ONLY
+Database  : thesora_db (database asli)
+Mahasiswa : 37 | Dosen: 4
+Kandidat  : 0
+
+Tidak ada transaksi. Audit read-only saja.
+Kuota dosen (read-only):
+  4	197809152006041012	Dr. H. Nurdin, S.Sos., M.Si.	5	0	0
+  5	198203122008012015	Dra. Siti Rahmawati, M.Pd.	5	0	0
+  6	198611202014041003	Ir. Andi Pratama, M.Kom.	5	0	0
+  7	197705082005012009	Dr. Maya Lestari, S.E., M.M.	5	0	0

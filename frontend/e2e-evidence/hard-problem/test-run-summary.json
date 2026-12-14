@@ -1,0 +1,107 @@
+{
+  "run_started_at": "2026-12-13T09:02:16.165Z",
+  "run_finished_at": "2026-12-13T09:02:16.508Z",
+  "run_elapsed_ms": 343.1,
+  "http_statuses": {
+    "2024001003": 503,
+    "2022001003": 503,
+    "2024001001": 201
+  },
+  "http_201": 1,
+  "http_409": 0,
+  "http_503": 2,
+  "http_other": 0,
+  "winner": [
+    "2024001001"
+  ],
+  "losers": [
+    "2022001003",
+    "2024001003"
+  ],
+  "before_quotas": [
+    [
+      "A (Nurdin)",
+      4,
+      0
+    ],
+    [
+      "C (Siti)",
+      1,
+      0
+    ],
+    [
+      "D (Andi)",
+      1,
+      0
+    ],
+    [
+      "B (Maya)",
+      2,
+      0
+    ]
+  ],
+  "after_quotas": [
+    [
+      "A (Nurdin)",
+      5,
+      0
+    ],
+    [
+      "C (Siti)",
+      1,
+      0
+    ],
+    [
+      "D (Andi)",
+      1,
+      0
+    ],
+    [
+      "B (Maya)",
+      3,
+      0
+    ]
+  ],
+  "all_three_requests_overlap": true,
+  "checks": {
+    "exactly_one_winner": true,
+    "winner_pair_is_A_B": true,
+    "two_losers_have_no_assignment": true,
+    "losers_consistent_no_assignment_accepted_submission": true,
+    "losers_have_no_selection_or_needs_fix": true,
+    "losers_submission_still_accepted": true,
+    "no_partial_assignment": true,
+    "no_duplicate_assignment": true,
+    "reserved_all_zero_after": true,
+    "all_invariants_hold": true,
+    "http_codes_are_201_409_or_503": true,
+    "all_http_201": false,
+    "http_201_winner_only": false
+  },
+  "quota_expected_matches_actual": true,
+  "invariants": {
+    "used_plus_reserved_within_max_all": true,
+    "max_quota_never_above_5": true,
+    "no_negative_quota": true,
+    "all_reserved_zero": true,
+    "no_duplicate_assignment_submission": true,
+    "no_duplicate_assigned_student": true,
+    "all_assignments_have_two_distinct_supervisors": true,
+    "no_same_p1_p2_in_assignments": true,
+    "no_same_p1_p2_in_selections": true,
+    "all_assigned_submissions_status_ditetapkan": true,
+    "all_assignments_have_approved_selection": true,
+    "test_students_with_assignment": [
+      "2024001001"
+    ],
+    "test_assignment_count": 1,
+    "no_orphan_notification_recipients": true,
+    "used_A_is_5": true,
+    "used_B_is_3": true,
+    "used_C_is_1": true,
+    "used_D_is_1": true,
+    "assignments_total_is_5": true
+  },
+  "one_success_two_rejected": true,
+  "verdict_basis": "PASS if exactly one winner, two losers with no assignment, and all invariants hold."
+}

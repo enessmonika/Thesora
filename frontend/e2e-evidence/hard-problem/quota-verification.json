@@ -1,0 +1,97 @@
+{
+  "captured_at": "2026-12-13T09:02:17.937Z",
+  "rule": "used_quota + reserved_quota <= max_quota AND max_quota <= 5",
+  "before": [
+    {
+      "lecturer_id": 4,
+      "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+      "label": "A (Nurdin)",
+      "max_quota": 5,
+      "used_quota": 4,
+      "reserved_quota": 0,
+      "remaining": 1
+    },
+    {
+      "lecturer_id": 5,
+      "name": "Dra. Siti Rahmawati, M.Pd.",
+      "label": "C (Siti)",
+      "max_quota": 5,
+      "used_quota": 1,
+      "reserved_quota": 0,
+      "remaining": 4
+    },
+    {
+      "lecturer_id": 6,
+      "name": "Ir. Andi Pratama, M.Kom.",
+      "label": "D (Andi)",
+      "max_quota": 5,
+      "used_quota": 1,
+      "reserved_quota": 0,
+      "remaining": 4
+    },
+    {
+      "lecturer_id": 7,
+      "name": "Dr. Maya Lestari, S.E., M.M.",
+      "label": "B (Maya)",
+      "max_quota": 5,
+      "used_quota": 2,
+      "reserved_quota": 0,
+      "remaining": 3
+    }
+  ],
+  "after": [
+    {
+      "lecturer_id": 4,
+      "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+      "label": "A (Nurdin)",
+      "max_quota": 5,
+      "used_quota": 5,
+      "reserved_quota": 0,
+      "remaining": 0
+    },
+    {
+      "lecturer_id": 5,
+      "name": "Dra. Siti Rahmawati, M.Pd.",
+      "label": "C (Siti)",
+      "max_quota": 5,
+      "used_quota": 1,
+      "reserved_quota": 0,
+      "remaining": 4
+    },
+    {
+      "lecturer_id": 6,
+      "name": "Ir. Andi Pratama, M.Kom.",
+      "label": "D (Andi)",
+      "max_quota": 5,
+      "used_quota": 1,
+      "reserved_quota": 0,
+      "remaining": 4
+    },
+    {
+      "lecturer_id": 7,
+      "name": "Dr. Maya Lestari, S.E., M.M.",
+      "label": "B (Maya)",
+      "max_quota": 5,
+      "used_quota": 3,
+      "reserved_quota": 0,
+      "remaining": 2
+    }
+  ],
+  "expected_after": {
+    "A": 5,
+    "B": 3,
+    "C": 1,
+    "D": 1,
+    "reserved_all": 0
+  },
+  "actual_after": {
+    "A": 5,
+    "B": 3,
+    "C": 1,
+    "D": 1,
+    "reserved_all_zero": true
+  },
+  "all_used_plus_reserved_within_max": true,
+  "all_max_quota_5": true,
+  "expected_matches_actual": true
+}

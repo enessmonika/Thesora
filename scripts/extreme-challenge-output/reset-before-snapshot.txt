@@ -1,0 +1,11 @@
+COUNT.students	37
+COUNT.lecturers	4
+COUNT.users	39
+COUNT.lecturer_quotas	4
+thesora_db.students	3305627149
+thesora_db.lecturers	280773785
+thesora_db.users	1673447425
+MAX_QUOTA	4	5
+MAX_QUOTA	5	5
+MAX_QUOTA	6	5
+MAX_QUOTA	7	5

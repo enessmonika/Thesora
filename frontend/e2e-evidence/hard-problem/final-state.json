@@ -1,0 +1,207 @@
+{
+  "captured_at": "2026-12-13T09:11:00.206014+00:00",
+  "database": "thesora_hard_problem_test",
+  "phase": "after UI read-only validation and after single retry probe",
+  "quotas": [
+    {
+      "id": 4,
+      "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+      "max": 5,
+      "used": 5,
+      "reserved": 0,
+      "remaining": 0
+    },
+    {
+      "id": 5,
+      "name": "Dra. Siti Rahmawati, M.Pd.",
+      "max": 5,
+      "used": 1,
+      "reserved": 0,
+      "remaining": 4
+    },
+    {
+      "id": 6,
+      "name": "Ir. Andi Pratama, M.Kom.",
+      "max": 5,
+      "used": 1,
+      "reserved": 0,
+      "remaining": 4
+    },
+    {
+      "id": 7,
+      "name": "Dr. Maya Lestari, S.E., M.M.",
+      "max": 5,
+      "used": 3,
+      "reserved": 0,
+      "remaining": 2
+    }
+  ],
+  "assignments": [
+    {
+      "id": 8,
+      "submission_id": 23,
+      "student_number": "2025001004",
+      "student_name": "Rendra Wijaya",
+      "p1": 4,
+      "p2": 7
+    },
+    {
+      "id": 9,
+      "submission_id": 24,
+      "student_number": "2023001002",
+      "student_name": "Nadia Putri Lestari",
+      "p1": 4,
+      "p2": 7
+    },
+    {
+      "id": 10,
+      "submission_id": 25,
+      "student_number": "2023001004",
+      "student_name": "Salsabila Aulia",
+      "p1": 4,
+      "p2": 5
+    },
+    {
+      "id": 11,
+      "submission_id": 26,
+      "student_number": "2023001005",
+      "student_name": "Fajar Maulana",
+      "p1": 4,
+      "p2": 6
+    },
+    {
+      "id": 12,
+      "submission_id": 28,
+      "student_number": "2024001001",
+      "student_name": "Dewi Anggraini",
+      "p1": 4,
+      "p2": 7
+    }
+  ],
+  "selections": [
+    {
+      "id": 11,
+      "submission_id": 23,
+      "student_number": "2025001004",
+      "status": "disetujui",
+      "p1": 4,
+      "p2": 7
+    },
+    {
+      "id": 12,
+      "submission_id": 24,
+      "student_number": "2023001002",
+      "status": "disetujui",
+      "p1": 4,
+      "p2": 7
+    },
+    {
+      "id": 13,
+      "submission_id": 25,
+      "student_number": "2023001004",
+      "status": "disetujui",
+      "p1": 4,
+      "p2": 5
+    },
+    {
+      "id": 14,
+      "submission_id": 26,
+      "student_number": "2023001005",
+      "status": "disetujui",
+      "p1": 4,
+      "p2": 6
+    },
+    {
+      "id": 15,
+      "submission_id": 28,
+      "student_number": "2024001001",
+      "status": "disetujui",
+      "p1": 4,
+      "p2": 7
+    }
+  ],
+  "submissions": [
+    {
+      "id": 23,
+      "student_number": "2025001004",
+      "status": "ditetapkan"
+    },
+    {
+      "id": 24,
+      "student_number": "2023001002",
+      "status": "ditetapkan"
+    },
+    {
+      "id": 25,
+      "student_number": "2023001004",
+      "status": "ditetapkan"
+    },
+    {
+      "id": 26,
+      "student_number": "2023001005",
+      "status": "ditetapkan"
+    },
+    {
+      "id": 27,
+      "student_number": "2022001003",
+      "status": "diterima"
+    },
+    {
+      "id": 28,
+      "student_number": "2024001001",
+      "status": "ditetapkan"
+    },
+    {
+      "id": 29,
+      "student_number": "2024001003",
+      "status": "diterima"
+    }
+  ],
+  "notification_counts": {
+    "submission_accepted": 1,
+    "submission_created": 1,
+    "supervisor_selection_approved": 5,
+    "supervisor_selection_submitted": 5
+  },
+  "counts": {
+    "users": 39,
+    "students": 37,
+    "lecturers": 4,
+    "lecturer_quotas": 4,
+    "supervisor_assignments": 5,
+    "thesis_submissions": 7,
+    "supervisor_selection_requests": 5,
+    "notifications": 12,
+    "notification_recipients": 18
+  },
+  "checksums": {
+    "users": 1673447425,
+    "students": 3305627149,
+    "lecturers": 280773785,
+    "lecturer_quotas": 2174385993,
+    "supervisor_assignments": 2658060799,
+    "thesis_submissions": 1567461542,
+    "supervisor_selection_requests": 837531347,
+    "notifications": 659544547,
+    "notification_recipients": 1826265470
+  },
+  "checks": {
+    "quotas_match_after_json": true,
+    "assignments_match_after_json": true,
+    "selections_match_after_json": true,
+    "submissions_match_after_json": true,
+    "quota_A_5": true,
+    "quota_B_3": true,
+    "quota_C_1": true,
+    "quota_D_1": true,
+    "all_reserved_zero": true,
+    "all_max_5": true,
+    "no_over_quota": true,
+    "assignments_5": true,
+    "no_duplicate_submission": true,
+    "no_duplicate_student": true,
+    "no_partial": true,
+    "no_same_pair": true,
+    "test_losers_still_unassigned": true
+  }
+}

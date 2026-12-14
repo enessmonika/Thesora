@@ -1,0 +1,20 @@
+Thesora Extreme Challenge - real data mode
+Generated : 2026-12-14 06:38:12
+Mode      : CheckOnly
+Status    : FAIL
+Database  : thesora_db
+API       : http://127.0.0.1:8000
+Frontend  : http://127.0.0.1:8000
+
+== checks ==
+  [PASS] PowerShell versi 5.1.26100.10248
+  [PASS] mysql.exe C:\xampp\mysql\bin\mysql.exe
+  [PASS] Database target thesora_db @ 127.0.0.1:3314 (dari backend/.env, bukan database uji)
+  [PASS] Data master mahasiswa=36 dosen=6 akun=38
+  [PASS] Kuota & assignment konsisten tanpa overbooking/reservasi menggantung
+  [PASS] Backend http://127.0.0.1:8000 HTTP 200
+  [PASS] Backend memakai database asli aktif='thesora_db', target='thesora_db'
+  [PASS] Frontend http://127.0.0.1:8000 HTTP 200
+  [PASS] Autentikasi mahasiswa asli password tanggal lahir: 36 dari 36 mahasiswa; Kaprodi: belum tersedia (butuh input tersembunyi saat runtime)
+  [PASS] Lock simulasi tidak ada proses simulasi lain
+  [FAIL] Manifest run sebelumnya ada manifest EXT-RUN-20261214025443; jalankan -Mode Cleanup sebelum Start baru

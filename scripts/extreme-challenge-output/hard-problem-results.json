@@ -1,0 +1,79 @@
+{
+    "generatedAt":  "2026-12-14T02:55:10.0932679+08:00",
+    "status":  "ERROR",
+    "database":  "thesora_hard_problem_test",
+    "apiBaseUrl":  "http://127.0.0.1:8000",
+    "frontendUrl":  "http://localhost:3000",
+    "fixture":  null,
+    "infrastructure":  [
+
+                       ],
+    "quotaBefore":  [
+
+                    ],
+    "quotaAfter":  [
+
+                   ],
+    "sections":  [
+                     {
+                         "category":  "Infrastruktur",
+                         "checks":  [
+
+                                    ],
+                         "assertions":  [
+
+                                        ]
+                     },
+                     {
+                         "category":  "API",
+                         "checks":  [
+
+                                    ],
+                         "assertions":  [
+
+                                        ]
+                     },
+                     {
+                         "category":  "Konkurensi",
+                         "checks":  [
+
+                                    ],
+                         "assertions":  [
+
+                                        ]
+                     },
+                     {
+                         "category":  "Database",
+                         "checks":  [
+
+                                    ],
+                         "assertions":  [
+
+                                        ]
+                     },
+                     {
+                         "category":  "Integritas data asli",
+                         "checks":  [
+
+                                    ],
+                         "assertions":  [
+
+                                        ]
+                     }
+                 ],
+    "checks":  [
+
+               ],
+    "assertions":  [
+
+                   ],
+    "requests":  {
+
+                 },
+    "summary":  {
+                    "checks":  0,
+                    "checksFailed":  0,
+                    "assertions":  0,
+                    "assertionsFailed":  0
+                }
+}

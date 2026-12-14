@@ -1,0 +1,17 @@
+{
+    "generatedAt":  "2026-12-14T00:17:57.0272682+08:00",
+    "mode":  "RealData",
+    "status":  "AUDIT_ONLY",
+    "database":  "thesora_db",
+    "counts":  {
+                   "students":  37,
+                   "lecturers":  4
+               },
+    "quotasBefore":  [
+                         "4\t197809152006041012\tDr. H. Nurdin, S.Sos., M.Si.\t5\t0\t0",
+                         "5\t198203122008012015\tDra. Siti Rahmawati, M.Pd.\t5\t0\t0",
+                         "6\t198611202014041003\tIr. Andi Pratama, M.Kom.\t5\t0\t0",
+                         "7\t197705082005012009\tDr. Maya Lestari, S.E., M.M.\t5\t0\t0"
+                     ],
+    "candidateCount":  0
+}

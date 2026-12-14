@@ -1,0 +1,12 @@
+{
+    "generatedAt":  "2026-12-13T22:04:58.4139406+08:00",
+    "status":  "FAILED",
+    "note":  "Login dibatasi rate limit (HTTP 429). Naikkan LOGIN_RATE_LIMIT_PER_IP pada server uji sebelum menjalankan extreme challenge.",
+    "apiBaseUrl":  "http://127.0.0.1:8000",
+    "database":  "thesora_hard_problem_test",
+    "preparedStudents":  500,
+    "usedStudents":  50,
+    "stages":  [
+
+               ]
+}

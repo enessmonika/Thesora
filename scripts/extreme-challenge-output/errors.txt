@@ -1,0 +1,22 @@
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0030 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0031 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0032 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0033 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0034 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0035 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0036 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0037 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0038 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0039 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0040 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0041 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0042 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0043 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0044 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0045 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0046 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0047 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0048 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0049 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 [stage-50] login nim=EXTREME-EXT20261213220014-5811-0050 status=429 body={"detail":"Terlalu banyak percobaan login. Silakan coba lagi nanti."}
+2026-12-13 22:04:58 Login dibatasi rate limit (HTTP 429). Naikkan LOGIN_RATE_LIMIT_PER_IP pada server uji sebelum menjalankan extreme challenge.

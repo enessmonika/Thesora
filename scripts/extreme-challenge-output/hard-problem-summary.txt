@@ -1,0 +1,30 @@
+Thesora Hard Problem - summary
+Generated : 2026-12-14 02:55:10
+Status    : ERROR
+Database  : thesora_hard_problem_test
+API       : http://127.0.0.1:8000
+Frontend  : http://localhost:3000
+
+== Infrastruktur ==
+  (tidak ada server yang dibuat/dipakai)
+
+== Infrastruktur ==
+  (tidak ada data)
+
+== API ==
+  (tidak ada data)
+
+== Konkurensi ==
+  (tidak ada data)
+
+== Database ==
+  (tidak ada data)
+
+== Integritas data asli ==
+  (tidak ada data)
+
+Kuota sebelum (lecturer_id,max,used,reserved,assignments):
+Kuota sesudah:
+  (belum ada hasil simulasi)
+
+HTTP results (status, durasi, dan overlap):

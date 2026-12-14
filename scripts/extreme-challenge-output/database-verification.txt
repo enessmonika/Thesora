@@ -1,0 +1,23 @@
+Thesora extreme challenge - database verification
+Generated: 2026-12-13 22:00:16
+Database : thesora_hard_problem_test
+Manifest : C:\xampp\htdocs\Thesora\scripts\extreme-challenge-state\pool.json
+
+CHECK                                    EXPECTED     ACTUAL       RESULT
+health.database                          thesora_hard_problem_test thesora_hard_problem_test PASS
+manifest.students                        >0           500          PASS
+db.synthetic_students                    500          500          PASS
+db.synthetic_users                       500          500          PASS
+submissions.duplicate_active_per_student 0            0            PASS
+assignments.duplicate_per_submission     0            0            PASS
+quota.never_exceeded                     0            0            PASS
+quota.used_equals_assignments            0            0            PASS
+quota.reserved_after_settle              0            0            PASS
+
+Quota snapshot (read-only):
+  lecturer,max,used,reserved,assignments = 4	5	5	0	5
+  lecturer,max,used,reserved,assignments = 5	5	1	0	1
+  lecturer,max,used,reserved,assignments = 6	5	1	0	1
+  lecturer,max,used,reserved,assignments = 7	5	3	0	3
+
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,34 @@
+Thesora Hard Problem - LIVE VIEW (UI asli)
+Generated : 2026-12-13 23:53:02
+Frontend  : http://localhost:3000
+Backend   : http://127.0.0.1:8000
+Database  : thesora_hard_problem_test  (UJI - bukan produksi thesora_db)
+
+PENTING: UI asli menampilkan data dari database UJI, bukan produksi.
+Password akun sintetis = nilai parameter -SyntheticPassword (tidak dicetak).
+
+Akun mahasiswa sintetis (login dengan NIM):
+  HP-EXTREME-STU-HP20261213235300-3816-1  [KALAH (mendapat HTTP 409)]
+  HP-EXTREME-STU-HP20261213235300-3816-2  [PEMENANG (memiliki assignment)]
+  HP-EXTREME-STU-HP20261213235300-3816-3  [KALAH (mendapat HTTP 409)]
+  HP-EXTREME-STU-HP20261213235300-3816-4  [skenario dosen penuh]
+  HP-EXTREME-STU-HP20261213235300-3816-5  [skenario semua dosen penuh]
+
+Akun Kaprodi sintetis (login dengan NIP): HPK-HP20261213235300-3816
+
+Halaman mahasiswa (login NIM):
+  /mahasiswa/pembimbing    -> status pendaftaran, assignment, dan pesan kuota penuh
+  /mahasiswa/pemberitahuan -> notifikasi hasil
+  /mahasiswa/tugas-akhir   -> daftar pengajuan
+Halaman Kaprodi (login NIP):
+  /kaprodi/penetapan-pembimbing -> daftar permintaan pembimbing
+  /kaprodi/pemberitahuan        -> notifikasi
+  /kaprodi/mahasiswa dan /kaprodi/dosen -> data sintetis
+
+Melihat pesan HTTP 409 kuota penuh lewat UI asli:
+  1. Login sebagai salah satu akun KALAH.
+  2. Buka /mahasiswa/pembimbing, pilih Dosen A dan B, klik kirim.
+  3. Pesan "Ditolak karena kuota penuh..." dari backend tampil pada notice halaman.
+
+Membersihkan data sintetis setelah selesai:
+  .\scripts\run-hard-problem.ps1 -Mode Cleanup

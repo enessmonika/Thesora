@@ -1,0 +1,404 @@
+﻿[
+    {
+        "Path":  "/api/auth/login",
+        "Method":  "POST",
+        "Tags":  "auth",
+        "Summary":  "Login"
+    },
+    {
+        "Path":  "/api/auth/change-password",
+        "Method":  "POST",
+        "Tags":  "auth",
+        "Summary":  "Change Password"
+    },
+    {
+        "Path":  "/api/auth/me",
+        "Method":  "GET",
+        "Tags":  "auth",
+        "Summary":  "Me"
+    },
+    {
+        "Path":  "/api/thesis-submissions",
+        "Method":  "POST",
+        "Tags":  "thesis-submissions",
+        "Summary":  "Create Thesis Submission"
+    },
+    {
+        "Path":  "/api/thesis-submissions/my",
+        "Method":  "GET",
+        "Tags":  "thesis-submissions",
+        "Summary":  "List My Thesis Submissions"
+    },
+    {
+        "Path":  "/api/thesis-submissions/{submission_id}",
+        "Method":  "GET",
+        "Tags":  "thesis-submissions",
+        "Summary":  "Get My Thesis Submission"
+    },
+    {
+        "Path":  "/api/kaprodi/students",
+        "Method":  "GET",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi List Students"
+    },
+    {
+        "Path":  "/api/kaprodi/students",
+        "Method":  "POST",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Create Student"
+    },
+    {
+        "Path":  "/api/kaprodi/students/import-template",
+        "Method":  "GET",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Student Import Template"
+    },
+    {
+        "Path":  "/api/kaprodi/students/import-excel/preview",
+        "Method":  "POST",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Preview Student Import"
+    },
+    {
+        "Path":  "/api/kaprodi/students/import-excel",
+        "Method":  "POST",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Import Students"
+    },
+    {
+        "Path":  "/api/kaprodi/students/{student_id}",
+        "Method":  "GET",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Get Student"
+    },
+    {
+        "Path":  "/api/kaprodi/students/{student_id}",
+        "Method":  "PUT",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Update Student"
+    },
+    {
+        "Path":  "/api/kaprodi/students/{student_id}",
+        "Method":  "DELETE",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Delete Student"
+    },
+    {
+        "Path":  "/api/kaprodi/students/{student_id}/photo",
+        "Method":  "GET",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Get Student Photo"
+    },
+    {
+        "Path":  "/api/kaprodi/students/{student_id}/reset-password",
+        "Method":  "POST",
+        "Tags":  "kaprodi",
+        "Summary":  "Kaprodi Reset Student Password"
+    },
+    {
+        "Path":  "/api/kaprodi/thesis-submissions",
+        "Method":  "GET",
+        "Tags":  "kaprodi",
+        "Summary":  "List All Thesis Submissions"
+    },
+    {
+        "Path":  "/api/kaprodi/thesis-submissions/{submission_id}",
+        "Method":  "GET",
+        "Tags":  "kaprodi",
+        "Summary":  "Get Thesis Submission Detail"
+    },
+    {
+        "Path":  "/api/kaprodi/thesis-submissions/{submission_id}/status",
+        "Method":  "PATCH",
+        "Tags":  "kaprodi",
+        "Summary":  "Update Thesis Submission Status"
+    },
+    {
+        "Path":  "/api/kaprodi/thesis-submissions/{submission_id}/assignments",
+        "Method":  "POST",
+        "Tags":  "kaprodi",
+        "Summary":  "Create Supervisor Assignment"
+    },
+    {
+        "Path":  "/api/kaprodi/supervisor-selection-requests",
+        "Method":  "GET",
+        "Tags":  "kaprodi-supervisor-selection",
+        "Summary":  "List Supervisor Selection Requests"
+    },
+    {
+        "Path":  "/api/kaprodi/supervisor-selection-requests/{request_id}",
+        "Method":  "GET",
+        "Tags":  "kaprodi-supervisor-selection",
+        "Summary":  "Get Supervisor Selection Request"
+    },
+    {
+        "Path":  "/api/kaprodi/supervisor-selection-requests/{request_id}/approve",
+        "Method":  "POST",
+        "Tags":  "kaprodi-supervisor-selection",
+        "Summary":  "Approve Supervisor Selection Request"
+    },
+    {
+        "Path":  "/api/kaprodi/supervisor-selection-requests/{request_id}/return",
+        "Method":  "POST",
+        "Tags":  "kaprodi-supervisor-selection",
+        "Summary":  "Return Supervisor Selection Request"
+    },
+    {
+        "Path":  "/api/kaprodi/password-reset/issue-verified-token",
+        "Method":  "POST",
+        "Tags":  "kaprodi-password-reset",
+        "Summary":  "Kaprodi Issue Verified Password Reset Token"
+    },
+    {
+        "Path":  "/api/kaprodi/password-reset/direct-reset",
+        "Method":  "POST",
+        "Tags":  "kaprodi-password-reset",
+        "Summary":  "Kaprodi Direct Reset Password Development"
+    },
+    {
+        "Path":  "/api/kaprodi/password-reset/reset",
+        "Method":  "POST",
+        "Tags":  "kaprodi-password-reset",
+        "Summary":  "Kaprodi Reset Password"
+    },
+    {
+        "Path":  "/api/kaprodi/profile",
+        "Method":  "GET",
+        "Tags":  "kaprodi-profile",
+        "Summary":  "Get Kaprodi Profile"
+    },
+    {
+        "Path":  "/api/kaprodi/profile",
+        "Method":  "PUT",
+        "Tags":  "kaprodi-profile",
+        "Summary":  "Update Kaprodi Profile"
+    },
+    {
+        "Path":  "/api/kaprodi/profile/photo",
+        "Method":  "POST",
+        "Tags":  "kaprodi-profile",
+        "Summary":  "Upload Kaprodi Profile Photo"
+    },
+    {
+        "Path":  "/api/kaprodi/profile/photo/me",
+        "Method":  "GET",
+        "Tags":  "kaprodi-profile",
+        "Summary":  "Get My Kaprodi Profile Photo"
+    },
+    {
+        "Path":  "/api/kaprodi/notifications",
+        "Method":  "GET",
+        "Tags":  "kaprodi-notifications",
+        "Summary":  "Kaprodi List Notifications"
+    },
+    {
+        "Path":  "/api/kaprodi/notifications/unread-count",
+        "Method":  "GET",
+        "Tags":  "kaprodi-notifications",
+        "Summary":  "Kaprodi Unread Count"
+    },
+    {
+        "Path":  "/api/kaprodi/notifications/read-all",
+        "Method":  "PATCH",
+        "Tags":  "kaprodi-notifications",
+        "Summary":  "Kaprodi Mark All Read"
+    },
+    {
+        "Path":  "/api/kaprodi/notifications/{notification_id}",
+        "Method":  "GET",
+        "Tags":  "kaprodi-notifications",
+        "Summary":  "Kaprodi Get Notification Detail"
+    },
+    {
+        "Path":  "/api/kaprodi/notifications/{notification_id}/read",
+        "Method":  "PATCH",
+        "Tags":  "kaprodi-notifications",
+        "Summary":  "Kaprodi Mark Read"
+    },
+    {
+        "Path":  "/api/mahasiswa/notifications",
+        "Method":  "GET",
+        "Tags":  "mahasiswa-notifications",
+        "Summary":  "Mahasiswa List Notifications"
+    },
+    {
+        "Path":  "/api/mahasiswa/notifications/unread-count",
+        "Method":  "GET",
+        "Tags":  "mahasiswa-notifications",
+        "Summary":  "Mahasiswa Unread Count"
+    },
+    {
+        "Path":  "/api/mahasiswa/notifications/read-all",
+        "Method":  "PATCH",
+        "Tags":  "mahasiswa-notifications",
+        "Summary":  "Mahasiswa Mark All Read"
+    },
+    {
+        "Path":  "/api/mahasiswa/notifications/{notification_id}/read",
+        "Method":  "PATCH",
+        "Tags":  "mahasiswa-notifications",
+        "Summary":  "Mahasiswa Mark Read"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers",
+        "Method":  "GET",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi List Lecturers"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers",
+        "Method":  "POST",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Create Lecturer"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/{lecturer_id}",
+        "Method":  "PUT",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Update Lecturer"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/{lecturer_id}",
+        "Method":  "DELETE",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Delete Lecturer"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/{lecturer_id}",
+        "Method":  "GET",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Get Lecturer"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/import-template",
+        "Method":  "GET",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Lecturer Import Template"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/import-excel/preview",
+        "Method":  "POST",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Preview Lecturer Import"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/import-excel",
+        "Method":  "POST",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Import Lecturers"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/monitoring/summary",
+        "Method":  "GET",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Lecturer Monitoring"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/simulation/preview",
+        "Method":  "GET",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Preview Simulation Lecturers"
+    },
+    {
+        "Path":  "/api/kaprodi/lecturers/simulation",
+        "Method":  "DELETE",
+        "Tags":  "lecturers",
+        "Summary":  "Kaprodi Delete Simulation Lecturers"
+    },
+    {
+        "Path":  "/api/mahasiswa/lecturers",
+        "Method":  "GET",
+        "Tags":  "mahasiswa-supervisors",
+        "Summary":  "List Available Lecturers"
+    },
+    {
+        "Path":  "/api/mahasiswa/lecturers/registered",
+        "Method":  "GET",
+        "Tags":  "mahasiswa-supervisors",
+        "Summary":  "List Registered Lecturers For Student"
+    },
+    {
+        "Path":  "/api/mahasiswa/supervisor-registrations",
+        "Method":  "POST",
+        "Tags":  "mahasiswa-supervisors",
+        "Summary":  "Register Supervisors"
+    },
+    {
+        "Path":  "/api/mahasiswa/supervisor-selection",
+        "Method":  "GET",
+        "Tags":  "mahasiswa-supervisors",
+        "Summary":  "Get My Supervisor Selection"
+    },
+    {
+        "Path":  "/api/mahasiswa/supervisor-assignment",
+        "Method":  "GET",
+        "Tags":  "mahasiswa-supervisors",
+        "Summary":  "Get My Supervisor Assignment"
+    },
+    {
+        "Path":  "/api/academic-card-images",
+        "Method":  "GET",
+        "Tags":  "academic-card-images",
+        "Summary":  "List Academic Card Images"
+    },
+    {
+        "Path":  "/api/academic-card-images/{card_key}/file",
+        "Method":  "GET",
+        "Tags":  "academic-card-images",
+        "Summary":  "Get Academic Card Image File"
+    },
+    {
+        "Path":  "/api/academic-card-images/{card_key}",
+        "Method":  "POST",
+        "Tags":  "academic-card-images",
+        "Summary":  "Upload Academic Card Image"
+    },
+    {
+        "Path":  "/api/academic-card-images/{card_key}",
+        "Method":  "DELETE",
+        "Tags":  "academic-card-images",
+        "Summary":  "Delete Academic Card Image"
+    },
+    {
+        "Path":  "/api/profile/photo",
+        "Method":  "POST",
+        "Tags":  "profile",
+        "Summary":  "Upload Profile Photo"
+    },
+    {
+        "Path":  "/api/profile/photo/me",
+        "Method":  "GET",
+        "Tags":  "profile",
+        "Summary":  "Get My Profile Photo"
+    },
+    {
+        "Path":  "/api/test-delegation/mahasiswa/{student_number}/thesis-submissions",
+        "Method":  "POST",
+        "Tags":  "test-delegation",
+        "Summary":  "Delegated Create Submission"
+    },
+    {
+        "Path":  "/api/test-delegation/mahasiswa/{student_number}/supervisor-registrations",
+        "Method":  "POST",
+        "Tags":  "test-delegation",
+        "Summary":  "Delegated Register Supervisors"
+    },
+    {
+        "Path":  "/api",
+        "Method":  "GET",
+        "Tags":  "",
+        "Summary":  "Api Root"
+    },
+    {
+        "Path":  "/health",
+        "Method":  "GET",
+        "Tags":  "",
+        "Summary":  "Health Check"
+    },
+    {
+        "Path":  "/health/db",
+        "Method":  "GET",
+        "Tags":  "",
+        "Summary":  "Health Db Check"
+    }
+]

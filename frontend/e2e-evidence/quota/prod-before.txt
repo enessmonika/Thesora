@@ -1,0 +1,115 @@
+THESORA QUOTA FIXTURE SNAPSHOT
+DATABASE=thesora_db
+LABEL=prod-before
+GENERATED_AT=2026-12-13T16:09:56
+
+== TABLE COUNTS ==
+academic_card_images             0
+lecturer_quotas                  4
+lecturers                        4
+notification_recipients          6
+notifications                    4
+students                         37
+supervisor_assignments           1
+supervisor_selection_requests    1
+thesis_decrees                   0
+thesis_submissions               1
+users                            39
+
+== USERS BY ROLE ==
+kaprodi      2
+mahasiswa    37
+
+== LECTURERS AND QUOTAS ==
+ID   NAMA                               NIP        MAX      USED     RESERVED ASSIGNMENTS
+4    Dr. H. Nurdin, S.Sos., M.Si.       197809152006041012 5        1        0        1         
+5    Dra. Siti Rahmawati, M.Pd.         198203122008012015 5        0        0        0         
+6    Ir. Andi Pratama, M.Kom.           198611202014041003 5        0        0        0         
+7    Dr. Maya Lestari, S.E., M.M.       197705082005012009 5        1        0        1         
+
+== ASSIGNMENTS (1) ==
+ASG  SUB    NIM          MAHASISWA                  P1 / P2                    STATUS    
+8    23     2025001004   Rendra Wijaya              Dr. H. Nurdin, S.Sos., M.Si. [4] / Dr. Maya Lestari, S.E., M.M. [7] ditetapkan
+
+== STUDENTS (37) ==
+ID   NIM          NAMA                       AKTIF    ASSIGNED   STATUS  
+1    MHS2026001   Mahasiswa Satu             1        TIDAK      -       
+4    2023001002   Nadia Putri Lestari        1        TIDAK      -       
+5    2023001003   Muhammad Rizky Ramadhan    1        TIDAK      -       
+6    2023001004   Salsabila Aulia            1        TIDAK      -       
+7    2023001005   Fajar Maulana              1        TIDAK      -       
+8    2024001001   Dewi Anggraini             1        TIDAK      -       
+9    2024001002   Rafi Alfarizi              1        TIDAK      -       
+10   2024001003   Intan Permata Sari         1        TIDAK      -       
+13   2022001002   Citra Maharani             1        TIDAK      -       
+14   2022001003   Dimas Kurniawan            1        TIDAK      -       
+15   2022001004   Ayu Sekar Wulandari        1        TIDAK      -       
+16   2022001005   Farhan Akbar               1        TIDAK      -       
+17   2025001001   Rania Khairunnisa          1        TIDAK      -       
+18   2025001002   Bagas Dwi Prakoso          1        TIDAK      -       
+19   2025001003   Laila Zahra                1        TIDAK      -       
+20   2025001004   Rendra Wijaya              1        YA         ditetapkan
+21   2025001005   Putri Amelia               1        TIDAK      -       
+22   2023001006   Ardiansyah Putra           1        TIDAK      -       
+23   2023001007   Nabila Safira              1        TIDAK      -       
+24   2023001008   Reza Pratama               1        TIDAK      -       
+25   2023001009   Mutiara Aprilia            1        TIDAK      -       
+26   2023001010   Gilang Ramadhan            1        TIDAK      -       
+27   2024001005   Dian Puspitasari           1        TIDAK      -       
+28   2024001006   Akbar Maulana              1        TIDAK      -       
+29   2024001007   Nisa Rahmadani             1        TIDAK      -       
+30   2024001008   Ilham Setiawan             1        TIDAK      -       
+31   2024001009   Vira Oktaviani             1        TIDAK      -       
+32   2022001006   Fikri Hidayat              1        TIDAK      -       
+33   2022001007   Melati Kusuma              1        TIDAK      -       
+34   2022001008   Rizal Firmansyah           1        TIDAK      -       
+35   2022001009   Anisa Fitriani             1        TIDAK      -       
+36   2022001010   Daffa Alamsyah             1        TIDAK      -       
+37   2025001006   Syifa Azzahra              1        TIDAK      -       
+38   2025001007   Rangga Pratama             1        TIDAK      -       
+39   2025001008   Nadya Febriani             1        TIDAK      -       
+40   2025001009   Hafiz Alfarizi             1        TIDAK      -       
+41   2025001010   Aisyah Ramadhani           1        TIDAK      -       
+
+== SUBMISSION STATUS COUNTS ==
+ditetapkan           1
+
+== SELECTION STATUS COUNTS ==
+disetujui            1
+
+== INVARIANTS ==
+students_total                                37
+lecturers_total                               4
+quotas_total                                  4
+assignments_total                             1
+assigned_students_distinct                    1
+unassigned_students                           36
+students_with_multiple_assignments            0
+students_with_multiple_active_submissions     0
+duplicate_assignment_submission               0
+same_p1_p2_assignments                        0
+quota_over_capacity                           0
+quota_max_gt_5                                0
+quota_used_mismatch_assignments               0
+quota_reserved_mismatch_pending_selections    0
+assigned_submission_status_ok                 0
+assigned_selection_status_ok                  0
+
+== PER-LECTURER QUOTA CONSISTENCY ==
+id=4 Dr. H. Nurdin, S.Sos., M.Si.     max=5 used=1 real_used=0 reserved=1 real_reserved=0
+id=5 Dra. Siti Rahmawati, M.Pd.       max=5 used=0 real_used=0 reserved=0 real_reserved=0
+id=6 Ir. Andi Pratama, M.Kom.         max=5 used=0 real_used=0 reserved=0 real_reserved=0
+id=7 Dr. Maya Lestari, S.E., M.M.     max=5 used=1 real_used=0 reserved=1 real_reserved=0
+
+== CHECKSUMS ==
+thesora_db.academic_card_images
+thesora_db.lecturer_quotas
+thesora_db.lecturers
+thesora_db.notification_recipients
+thesora_db.notifications
+thesora_db.students
+thesora_db.supervisor_assignments
+thesora_db.supervisor_selection_requests
+thesora_db.thesis_decrees
+thesora_db.thesis_submissions
+thesora_db.users

@@ -232,6 +232,9 @@ def _assign_supervisors_in_transaction(
         )
         .order_by(LecturerQuota.lecturer_id)
         .with_for_update()
+        # Current read harus menimpa instance ORM lama di identity map,
+        # sama seperti jalur pemilihan pembimbing.
+        .execution_options(populate_existing=True)
     ).all()
 
     if len(quota_rows) != 2:
@@ -245,7 +248,9 @@ def _assign_supervisors_in_transaction(
             raise SupervisorAssignmentError(
                 "Salah satu dosen tidak aktif."
             )
-        if quota.used_quota >= quota.max_quota:
+        # Reservasi aktif juga mengoccupied kapasitas (konsisten dengan jalur
+        # pemilihan pembimbing), sehingga tidak boleh dilampaui jalur langsung.
+        if int(quota.used_quota or 0) + int(getattr(quota, "reserved_quota", 0) or 0) >= int(quota.max_quota):
             raise SupervisorAssignmentError(
                 "Kuota salah satu dosen sudah penuh."
             )

@@ -1,0 +1,3506 @@
+{
+    "createdAt":  "2026-12-13T22:00:16.0960583+08:00",
+    "dbName":  "thesora_hard_problem_test",
+    "students":  [
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0001",
+                         "studentId":  241,
+                         "userId":  243,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0002",
+                         "studentId":  242,
+                         "userId":  244,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0003",
+                         "studentId":  243,
+                         "userId":  245,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0004",
+                         "studentId":  244,
+                         "userId":  246,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0005",
+                         "studentId":  245,
+                         "userId":  247,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0006",
+                         "studentId":  246,
+                         "userId":  248,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0007",
+                         "studentId":  247,
+                         "userId":  249,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0008",
+                         "studentId":  248,
+                         "userId":  250,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0009",
+                         "studentId":  249,
+                         "userId":  251,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0010",
+                         "studentId":  250,
+                         "userId":  252,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0011",
+                         "studentId":  251,
+                         "userId":  253,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0012",
+                         "studentId":  252,
+                         "userId":  254,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0013",
+                         "studentId":  253,
+                         "userId":  255,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0014",
+                         "studentId":  254,
+                         "userId":  256,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0015",
+                         "studentId":  255,
+                         "userId":  257,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0016",
+                         "studentId":  256,
+                         "userId":  258,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0017",
+                         "studentId":  257,
+                         "userId":  259,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0018",
+                         "studentId":  258,
+                         "userId":  260,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0019",
+                         "studentId":  259,
+                         "userId":  261,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0020",
+                         "studentId":  260,
+                         "userId":  262,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0021",
+                         "studentId":  261,
+                         "userId":  263,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0022",
+                         "studentId":  262,
+                         "userId":  264,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0023",
+                         "studentId":  263,
+                         "userId":  265,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0024",
+                         "studentId":  264,
+                         "userId":  266,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0025",
+                         "studentId":  265,
+                         "userId":  267,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0026",
+                         "studentId":  266,
+                         "userId":  268,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0027",
+                         "studentId":  267,
+                         "userId":  269,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0028",
+                         "studentId":  268,
+                         "userId":  270,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0029",
+                         "studentId":  269,
+                         "userId":  271,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0030",
+                         "studentId":  270,
+                         "userId":  272,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0031",
+                         "studentId":  271,
+                         "userId":  273,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0032",
+                         "studentId":  272,
+                         "userId":  274,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0033",
+                         "studentId":  273,
+                         "userId":  275,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0034",
+                         "studentId":  274,
+                         "userId":  276,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0035",
+                         "studentId":  275,
+                         "userId":  277,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0036",
+                         "studentId":  276,
+                         "userId":  278,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0037",
+                         "studentId":  277,
+                         "userId":  279,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0038",
+                         "studentId":  278,
+                         "userId":  280,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0039",
+                         "studentId":  279,
+                         "userId":  281,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0040",
+                         "studentId":  280,
+                         "userId":  282,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0041",
+                         "studentId":  281,
+                         "userId":  283,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0042",
+                         "studentId":  282,
+                         "userId":  284,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0043",
+                         "studentId":  283,
+                         "userId":  285,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0044",
+                         "studentId":  284,
+                         "userId":  286,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0045",
+                         "studentId":  285,
+                         "userId":  287,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0046",
+                         "studentId":  286,
+                         "userId":  288,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0047",
+                         "studentId":  287,
+                         "userId":  289,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0048",
+                         "studentId":  288,
+                         "userId":  290,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0049",
+                         "studentId":  289,
+                         "userId":  291,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0050",
+                         "studentId":  290,
+                         "userId":  292,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  true
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0051",
+                         "studentId":  291,
+                         "userId":  293,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0052",
+                         "studentId":  292,
+                         "userId":  294,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0053",
+                         "studentId":  293,
+                         "userId":  295,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0054",
+                         "studentId":  294,
+                         "userId":  296,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0055",
+                         "studentId":  295,
+                         "userId":  297,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0056",
+                         "studentId":  296,
+                         "userId":  298,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0057",
+                         "studentId":  297,
+                         "userId":  299,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0058",
+                         "studentId":  298,
+                         "userId":  300,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0059",
+                         "studentId":  299,
+                         "userId":  301,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0060",
+                         "studentId":  300,
+                         "userId":  302,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0061",
+                         "studentId":  301,
+                         "userId":  303,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0062",
+                         "studentId":  302,
+                         "userId":  304,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0063",
+                         "studentId":  303,
+                         "userId":  305,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0064",
+                         "studentId":  304,
+                         "userId":  306,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0065",
+                         "studentId":  305,
+                         "userId":  307,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0066",
+                         "studentId":  306,
+                         "userId":  308,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0067",
+                         "studentId":  307,
+                         "userId":  309,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0068",
+                         "studentId":  308,
+                         "userId":  310,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0069",
+                         "studentId":  309,
+                         "userId":  311,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0070",
+                         "studentId":  310,
+                         "userId":  312,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0071",
+                         "studentId":  311,
+                         "userId":  313,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0072",
+                         "studentId":  312,
+                         "userId":  314,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0073",
+                         "studentId":  313,
+                         "userId":  315,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0074",
+                         "studentId":  314,
+                         "userId":  316,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0075",
+                         "studentId":  315,
+                         "userId":  317,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0076",
+                         "studentId":  316,
+                         "userId":  318,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0077",
+                         "studentId":  317,
+                         "userId":  319,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0078",
+                         "studentId":  318,
+                         "userId":  320,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0079",
+                         "studentId":  319,
+                         "userId":  321,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0080",
+                         "studentId":  320,
+                         "userId":  322,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0081",
+                         "studentId":  321,
+                         "userId":  323,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0082",
+                         "studentId":  322,
+                         "userId":  324,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0083",
+                         "studentId":  323,
+                         "userId":  325,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0084",
+                         "studentId":  324,
+                         "userId":  326,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0085",
+                         "studentId":  325,
+                         "userId":  327,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0086",
+                         "studentId":  326,
+                         "userId":  328,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0087",
+                         "studentId":  327,
+                         "userId":  329,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0088",
+                         "studentId":  328,
+                         "userId":  330,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0089",
+                         "studentId":  329,
+                         "userId":  331,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0090",
+                         "studentId":  330,
+                         "userId":  332,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0091",
+                         "studentId":  331,
+                         "userId":  333,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0092",
+                         "studentId":  332,
+                         "userId":  334,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0093",
+                         "studentId":  333,
+                         "userId":  335,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0094",
+                         "studentId":  334,
+                         "userId":  336,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0095",
+                         "studentId":  335,
+                         "userId":  337,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0096",
+                         "studentId":  336,
+                         "userId":  338,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0097",
+                         "studentId":  337,
+                         "userId":  339,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0098",
+                         "studentId":  338,
+                         "userId":  340,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0099",
+                         "studentId":  339,
+                         "userId":  341,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0100",
+                         "studentId":  340,
+                         "userId":  342,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0101",
+                         "studentId":  341,
+                         "userId":  343,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0102",
+                         "studentId":  342,
+                         "userId":  344,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0103",
+                         "studentId":  343,
+                         "userId":  345,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0104",
+                         "studentId":  344,
+                         "userId":  346,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0105",
+                         "studentId":  345,
+                         "userId":  347,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0106",
+                         "studentId":  346,
+                         "userId":  348,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0107",
+                         "studentId":  347,
+                         "userId":  349,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0108",
+                         "studentId":  348,
+                         "userId":  350,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0109",
+                         "studentId":  349,
+                         "userId":  351,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0110",
+                         "studentId":  350,
+                         "userId":  352,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0111",
+                         "studentId":  351,
+                         "userId":  353,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0112",
+                         "studentId":  352,
+                         "userId":  354,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0113",
+                         "studentId":  353,
+                         "userId":  355,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0114",
+                         "studentId":  354,
+                         "userId":  356,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0115",
+                         "studentId":  355,
+                         "userId":  357,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0116",
+                         "studentId":  356,
+                         "userId":  358,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0117",
+                         "studentId":  357,
+                         "userId":  359,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0118",
+                         "studentId":  358,
+                         "userId":  360,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0119",
+                         "studentId":  359,
+                         "userId":  361,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0120",
+                         "studentId":  360,
+                         "userId":  362,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0121",
+                         "studentId":  361,
+                         "userId":  363,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0122",
+                         "studentId":  362,
+                         "userId":  364,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0123",
+                         "studentId":  363,
+                         "userId":  365,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0124",
+                         "studentId":  364,
+                         "userId":  366,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0125",
+                         "studentId":  365,
+                         "userId":  367,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0126",
+                         "studentId":  366,
+                         "userId":  368,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0127",
+                         "studentId":  367,
+                         "userId":  369,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0128",
+                         "studentId":  368,
+                         "userId":  370,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0129",
+                         "studentId":  369,
+                         "userId":  371,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0130",
+                         "studentId":  370,
+                         "userId":  372,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0131",
+                         "studentId":  371,
+                         "userId":  373,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0132",
+                         "studentId":  372,
+                         "userId":  374,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0133",
+                         "studentId":  373,
+                         "userId":  375,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0134",
+                         "studentId":  374,
+                         "userId":  376,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0135",
+                         "studentId":  375,
+                         "userId":  377,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0136",
+                         "studentId":  376,
+                         "userId":  378,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0137",
+                         "studentId":  377,
+                         "userId":  379,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0138",
+                         "studentId":  378,
+                         "userId":  380,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0139",
+                         "studentId":  379,
+                         "userId":  381,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0140",
+                         "studentId":  380,
+                         "userId":  382,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0141",
+                         "studentId":  381,
+                         "userId":  383,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0142",
+                         "studentId":  382,
+                         "userId":  384,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0143",
+                         "studentId":  383,
+                         "userId":  385,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0144",
+                         "studentId":  384,
+                         "userId":  386,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0145",
+                         "studentId":  385,
+                         "userId":  387,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0146",
+                         "studentId":  386,
+                         "userId":  388,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0147",
+                         "studentId":  387,
+                         "userId":  389,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0148",
+                         "studentId":  388,
+                         "userId":  390,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0149",
+                         "studentId":  389,
+                         "userId":  391,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0150",
+                         "studentId":  390,
+                         "userId":  392,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0151",
+                         "studentId":  391,
+                         "userId":  393,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0152",
+                         "studentId":  392,
+                         "userId":  394,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0153",
+                         "studentId":  393,
+                         "userId":  395,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0154",
+                         "studentId":  394,
+                         "userId":  396,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0155",
+                         "studentId":  395,
+                         "userId":  397,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0156",
+                         "studentId":  396,
+                         "userId":  398,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0157",
+                         "studentId":  397,
+                         "userId":  399,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0158",
+                         "studentId":  398,
+                         "userId":  400,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0159",
+                         "studentId":  399,
+                         "userId":  401,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0160",
+                         "studentId":  400,
+                         "userId":  402,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0161",
+                         "studentId":  401,
+                         "userId":  403,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0162",
+                         "studentId":  402,
+                         "userId":  404,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0163",
+                         "studentId":  403,
+                         "userId":  405,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0164",
+                         "studentId":  404,
+                         "userId":  406,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0165",
+                         "studentId":  405,
+                         "userId":  407,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0166",
+                         "studentId":  406,
+                         "userId":  408,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0167",
+                         "studentId":  407,
+                         "userId":  409,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0168",
+                         "studentId":  408,
+                         "userId":  410,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0169",
+                         "studentId":  409,
+                         "userId":  411,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0170",
+                         "studentId":  410,
+                         "userId":  412,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0171",
+                         "studentId":  411,
+                         "userId":  413,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0172",
+                         "studentId":  412,
+                         "userId":  414,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0173",
+                         "studentId":  413,
+                         "userId":  415,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0174",
+                         "studentId":  414,
+                         "userId":  416,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0175",
+                         "studentId":  415,
+                         "userId":  417,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0176",
+                         "studentId":  416,
+                         "userId":  418,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0177",
+                         "studentId":  417,
+                         "userId":  419,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0178",
+                         "studentId":  418,
+                         "userId":  420,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0179",
+                         "studentId":  419,
+                         "userId":  421,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0180",
+                         "studentId":  420,
+                         "userId":  422,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0181",
+                         "studentId":  421,
+                         "userId":  423,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0182",
+                         "studentId":  422,
+                         "userId":  424,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0183",
+                         "studentId":  423,
+                         "userId":  425,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0184",
+                         "studentId":  424,
+                         "userId":  426,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0185",
+                         "studentId":  425,
+                         "userId":  427,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0186",
+                         "studentId":  426,
+                         "userId":  428,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0187",
+                         "studentId":  427,
+                         "userId":  429,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0188",
+                         "studentId":  428,
+                         "userId":  430,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0189",
+                         "studentId":  429,
+                         "userId":  431,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0190",
+                         "studentId":  430,
+                         "userId":  432,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0191",
+                         "studentId":  431,
+                         "userId":  433,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0192",
+                         "studentId":  432,
+                         "userId":  434,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0193",
+                         "studentId":  433,
+                         "userId":  435,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0194",
+                         "studentId":  434,
+                         "userId":  436,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0195",
+                         "studentId":  435,
+                         "userId":  437,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0196",
+                         "studentId":  436,
+                         "userId":  438,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0197",
+                         "studentId":  437,
+                         "userId":  439,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0198",
+                         "studentId":  438,
+                         "userId":  440,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0199",
+                         "studentId":  439,
+                         "userId":  441,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0200",
+                         "studentId":  440,
+                         "userId":  442,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0201",
+                         "studentId":  441,
+                         "userId":  443,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0202",
+                         "studentId":  442,
+                         "userId":  444,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0203",
+                         "studentId":  443,
+                         "userId":  445,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0204",
+                         "studentId":  444,
+                         "userId":  446,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0205",
+                         "studentId":  445,
+                         "userId":  447,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0206",
+                         "studentId":  446,
+                         "userId":  448,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0207",
+                         "studentId":  447,
+                         "userId":  449,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0208",
+                         "studentId":  448,
+                         "userId":  450,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0209",
+                         "studentId":  449,
+                         "userId":  451,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0210",
+                         "studentId":  450,
+                         "userId":  452,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0211",
+                         "studentId":  451,
+                         "userId":  453,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0212",
+                         "studentId":  452,
+                         "userId":  454,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0213",
+                         "studentId":  453,
+                         "userId":  455,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0214",
+                         "studentId":  454,
+                         "userId":  456,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0215",
+                         "studentId":  455,
+                         "userId":  457,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0216",
+                         "studentId":  456,
+                         "userId":  458,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0217",
+                         "studentId":  457,
+                         "userId":  459,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0218",
+                         "studentId":  458,
+                         "userId":  460,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0219",
+                         "studentId":  459,
+                         "userId":  461,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0220",
+                         "studentId":  460,
+                         "userId":  462,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0221",
+                         "studentId":  461,
+                         "userId":  463,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0222",
+                         "studentId":  462,
+                         "userId":  464,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0223",
+                         "studentId":  463,
+                         "userId":  465,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0224",
+                         "studentId":  464,
+                         "userId":  466,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0225",
+                         "studentId":  465,
+                         "userId":  467,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0226",
+                         "studentId":  466,
+                         "userId":  468,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0227",
+                         "studentId":  467,
+                         "userId":  469,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0228",
+                         "studentId":  468,
+                         "userId":  470,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0229",
+                         "studentId":  469,
+                         "userId":  471,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0230",
+                         "studentId":  470,
+                         "userId":  472,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0231",
+                         "studentId":  471,
+                         "userId":  473,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0232",
+                         "studentId":  472,
+                         "userId":  474,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0233",
+                         "studentId":  473,
+                         "userId":  475,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0234",
+                         "studentId":  474,
+                         "userId":  476,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0235",
+                         "studentId":  475,
+                         "userId":  477,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0236",
+                         "studentId":  476,
+                         "userId":  478,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0237",
+                         "studentId":  477,
+                         "userId":  479,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0238",
+                         "studentId":  478,
+                         "userId":  480,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0239",
+                         "studentId":  479,
+                         "userId":  481,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0240",
+                         "studentId":  480,
+                         "userId":  482,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0241",
+                         "studentId":  481,
+                         "userId":  483,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0242",
+                         "studentId":  482,
+                         "userId":  484,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0243",
+                         "studentId":  483,
+                         "userId":  485,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0244",
+                         "studentId":  484,
+                         "userId":  486,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0245",
+                         "studentId":  485,
+                         "userId":  487,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0246",
+                         "studentId":  486,
+                         "userId":  488,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0247",
+                         "studentId":  487,
+                         "userId":  489,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0248",
+                         "studentId":  488,
+                         "userId":  490,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0249",
+                         "studentId":  489,
+                         "userId":  491,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0250",
+                         "studentId":  490,
+                         "userId":  492,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0251",
+                         "studentId":  491,
+                         "userId":  493,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0252",
+                         "studentId":  492,
+                         "userId":  494,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0253",
+                         "studentId":  493,
+                         "userId":  495,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0254",
+                         "studentId":  494,
+                         "userId":  496,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0255",
+                         "studentId":  495,
+                         "userId":  497,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0256",
+                         "studentId":  496,
+                         "userId":  498,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0257",
+                         "studentId":  497,
+                         "userId":  499,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0258",
+                         "studentId":  498,
+                         "userId":  500,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0259",
+                         "studentId":  499,
+                         "userId":  501,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0260",
+                         "studentId":  500,
+                         "userId":  502,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0261",
+                         "studentId":  501,
+                         "userId":  503,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0262",
+                         "studentId":  502,
+                         "userId":  504,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0263",
+                         "studentId":  503,
+                         "userId":  505,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0264",
+                         "studentId":  504,
+                         "userId":  506,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0265",
+                         "studentId":  505,
+                         "userId":  507,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0266",
+                         "studentId":  506,
+                         "userId":  508,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0267",
+                         "studentId":  507,
+                         "userId":  509,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0268",
+                         "studentId":  508,
+                         "userId":  510,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0269",
+                         "studentId":  509,
+                         "userId":  511,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0270",
+                         "studentId":  510,
+                         "userId":  512,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0271",
+                         "studentId":  511,
+                         "userId":  513,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0272",
+                         "studentId":  512,
+                         "userId":  514,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0273",
+                         "studentId":  513,
+                         "userId":  515,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0274",
+                         "studentId":  514,
+                         "userId":  516,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0275",
+                         "studentId":  515,
+                         "userId":  517,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0276",
+                         "studentId":  516,
+                         "userId":  518,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0277",
+                         "studentId":  517,
+                         "userId":  519,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0278",
+                         "studentId":  518,
+                         "userId":  520,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0279",
+                         "studentId":  519,
+                         "userId":  521,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0280",
+                         "studentId":  520,
+                         "userId":  522,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0281",
+                         "studentId":  521,
+                         "userId":  523,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0282",
+                         "studentId":  522,
+                         "userId":  524,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0283",
+                         "studentId":  523,
+                         "userId":  525,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0284",
+                         "studentId":  524,
+                         "userId":  526,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0285",
+                         "studentId":  525,
+                         "userId":  527,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0286",
+                         "studentId":  526,
+                         "userId":  528,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0287",
+                         "studentId":  527,
+                         "userId":  529,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0288",
+                         "studentId":  528,
+                         "userId":  530,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0289",
+                         "studentId":  529,
+                         "userId":  531,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0290",
+                         "studentId":  530,
+                         "userId":  532,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0291",
+                         "studentId":  531,
+                         "userId":  533,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0292",
+                         "studentId":  532,
+                         "userId":  534,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0293",
+                         "studentId":  533,
+                         "userId":  535,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0294",
+                         "studentId":  534,
+                         "userId":  536,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0295",
+                         "studentId":  535,
+                         "userId":  537,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0296",
+                         "studentId":  536,
+                         "userId":  538,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0297",
+                         "studentId":  537,
+                         "userId":  539,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0298",
+                         "studentId":  538,
+                         "userId":  540,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0299",
+                         "studentId":  539,
+                         "userId":  541,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0300",
+                         "studentId":  540,
+                         "userId":  542,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0301",
+                         "studentId":  541,
+                         "userId":  543,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0302",
+                         "studentId":  542,
+                         "userId":  544,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0303",
+                         "studentId":  543,
+                         "userId":  545,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0304",
+                         "studentId":  544,
+                         "userId":  546,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0305",
+                         "studentId":  545,
+                         "userId":  547,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0306",
+                         "studentId":  546,
+                         "userId":  548,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0307",
+                         "studentId":  547,
+                         "userId":  549,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0308",
+                         "studentId":  548,
+                         "userId":  550,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0309",
+                         "studentId":  549,
+                         "userId":  551,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0310",
+                         "studentId":  550,
+                         "userId":  552,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0311",
+                         "studentId":  551,
+                         "userId":  553,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0312",
+                         "studentId":  552,
+                         "userId":  554,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0313",
+                         "studentId":  553,
+                         "userId":  555,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0314",
+                         "studentId":  554,
+                         "userId":  556,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0315",
+                         "studentId":  555,
+                         "userId":  557,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0316",
+                         "studentId":  556,
+                         "userId":  558,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0317",
+                         "studentId":  557,
+                         "userId":  559,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0318",
+                         "studentId":  558,
+                         "userId":  560,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0319",
+                         "studentId":  559,
+                         "userId":  561,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0320",
+                         "studentId":  560,
+                         "userId":  562,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0321",
+                         "studentId":  561,
+                         "userId":  563,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0322",
+                         "studentId":  562,
+                         "userId":  564,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0323",
+                         "studentId":  563,
+                         "userId":  565,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0324",
+                         "studentId":  564,
+                         "userId":  566,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0325",
+                         "studentId":  565,
+                         "userId":  567,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0326",
+                         "studentId":  566,
+                         "userId":  568,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0327",
+                         "studentId":  567,
+                         "userId":  569,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0328",
+                         "studentId":  568,
+                         "userId":  570,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0329",
+                         "studentId":  569,
+                         "userId":  571,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0330",
+                         "studentId":  570,
+                         "userId":  572,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0331",
+                         "studentId":  571,
+                         "userId":  573,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0332",
+                         "studentId":  572,
+                         "userId":  574,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0333",
+                         "studentId":  573,
+                         "userId":  575,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0334",
+                         "studentId":  574,
+                         "userId":  576,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0335",
+                         "studentId":  575,
+                         "userId":  577,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0336",
+                         "studentId":  576,
+                         "userId":  578,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0337",
+                         "studentId":  577,
+                         "userId":  579,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0338",
+                         "studentId":  578,
+                         "userId":  580,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0339",
+                         "studentId":  579,
+                         "userId":  581,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0340",
+                         "studentId":  580,
+                         "userId":  582,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0341",
+                         "studentId":  581,
+                         "userId":  583,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0342",
+                         "studentId":  582,
+                         "userId":  584,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0343",
+                         "studentId":  583,
+                         "userId":  585,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0344",
+                         "studentId":  584,
+                         "userId":  586,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0345",
+                         "studentId":  585,
+                         "userId":  587,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0346",
+                         "studentId":  586,
+                         "userId":  588,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0347",
+                         "studentId":  587,
+                         "userId":  589,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0348",
+                         "studentId":  588,
+                         "userId":  590,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0349",
+                         "studentId":  589,
+                         "userId":  591,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0350",
+                         "studentId":  590,
+                         "userId":  592,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0351",
+                         "studentId":  591,
+                         "userId":  593,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0352",
+                         "studentId":  592,
+                         "userId":  594,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0353",
+                         "studentId":  593,
+                         "userId":  595,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0354",
+                         "studentId":  594,
+                         "userId":  596,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0355",
+                         "studentId":  595,
+                         "userId":  597,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0356",
+                         "studentId":  596,
+                         "userId":  598,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0357",
+                         "studentId":  597,
+                         "userId":  599,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0358",
+                         "studentId":  598,
+                         "userId":  600,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0359",
+                         "studentId":  599,
+                         "userId":  601,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0360",
+                         "studentId":  600,
+                         "userId":  602,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0361",
+                         "studentId":  601,
+                         "userId":  603,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0362",
+                         "studentId":  602,
+                         "userId":  604,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0363",
+                         "studentId":  603,
+                         "userId":  605,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0364",
+                         "studentId":  604,
+                         "userId":  606,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0365",
+                         "studentId":  605,
+                         "userId":  607,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0366",
+                         "studentId":  606,
+                         "userId":  608,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0367",
+                         "studentId":  607,
+                         "userId":  609,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0368",
+                         "studentId":  608,
+                         "userId":  610,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0369",
+                         "studentId":  609,
+                         "userId":  611,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0370",
+                         "studentId":  610,
+                         "userId":  612,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0371",
+                         "studentId":  611,
+                         "userId":  613,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0372",
+                         "studentId":  612,
+                         "userId":  614,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0373",
+                         "studentId":  613,
+                         "userId":  615,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0374",
+                         "studentId":  614,
+                         "userId":  616,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0375",
+                         "studentId":  615,
+                         "userId":  617,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0376",
+                         "studentId":  616,
+                         "userId":  618,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0377",
+                         "studentId":  617,
+                         "userId":  619,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0378",
+                         "studentId":  618,
+                         "userId":  620,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0379",
+                         "studentId":  619,
+                         "userId":  621,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0380",
+                         "studentId":  620,
+                         "userId":  622,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0381",
+                         "studentId":  621,
+                         "userId":  623,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0382",
+                         "studentId":  622,
+                         "userId":  624,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0383",
+                         "studentId":  623,
+                         "userId":  625,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0384",
+                         "studentId":  624,
+                         "userId":  626,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0385",
+                         "studentId":  625,
+                         "userId":  627,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0386",
+                         "studentId":  626,
+                         "userId":  628,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0387",
+                         "studentId":  627,
+                         "userId":  629,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0388",
+                         "studentId":  628,
+                         "userId":  630,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0389",
+                         "studentId":  629,
+                         "userId":  631,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0390",
+                         "studentId":  630,
+                         "userId":  632,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0391",
+                         "studentId":  631,
+                         "userId":  633,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0392",
+                         "studentId":  632,
+                         "userId":  634,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0393",
+                         "studentId":  633,
+                         "userId":  635,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0394",
+                         "studentId":  634,
+                         "userId":  636,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0395",
+                         "studentId":  635,
+                         "userId":  637,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0396",
+                         "studentId":  636,
+                         "userId":  638,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0397",
+                         "studentId":  637,
+                         "userId":  639,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0398",
+                         "studentId":  638,
+                         "userId":  640,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0399",
+                         "studentId":  639,
+                         "userId":  641,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0400",
+                         "studentId":  640,
+                         "userId":  642,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0401",
+                         "studentId":  641,
+                         "userId":  643,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0402",
+                         "studentId":  642,
+                         "userId":  644,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0403",
+                         "studentId":  643,
+                         "userId":  645,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0404",
+                         "studentId":  644,
+                         "userId":  646,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0405",
+                         "studentId":  645,
+                         "userId":  647,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0406",
+                         "studentId":  646,
+                         "userId":  648,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0407",
+                         "studentId":  647,
+                         "userId":  649,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0408",
+                         "studentId":  648,
+                         "userId":  650,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0409",
+                         "studentId":  649,
+                         "userId":  651,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0410",
+                         "studentId":  650,
+                         "userId":  652,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0411",
+                         "studentId":  651,
+                         "userId":  653,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0412",
+                         "studentId":  652,
+                         "userId":  654,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0413",
+                         "studentId":  653,
+                         "userId":  655,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0414",
+                         "studentId":  654,
+                         "userId":  656,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0415",
+                         "studentId":  655,
+                         "userId":  657,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0416",
+                         "studentId":  656,
+                         "userId":  658,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0417",
+                         "studentId":  657,
+                         "userId":  659,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0418",
+                         "studentId":  658,
+                         "userId":  660,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0419",
+                         "studentId":  659,
+                         "userId":  661,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0420",
+                         "studentId":  660,
+                         "userId":  662,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0421",
+                         "studentId":  661,
+                         "userId":  663,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0422",
+                         "studentId":  662,
+                         "userId":  664,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0423",
+                         "studentId":  663,
+                         "userId":  665,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0424",
+                         "studentId":  664,
+                         "userId":  666,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0425",
+                         "studentId":  665,
+                         "userId":  667,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0426",
+                         "studentId":  666,
+                         "userId":  668,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0427",
+                         "studentId":  667,
+                         "userId":  669,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0428",
+                         "studentId":  668,
+                         "userId":  670,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0429",
+                         "studentId":  669,
+                         "userId":  671,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0430",
+                         "studentId":  670,
+                         "userId":  672,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0431",
+                         "studentId":  671,
+                         "userId":  673,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0432",
+                         "studentId":  672,
+                         "userId":  674,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0433",
+                         "studentId":  673,
+                         "userId":  675,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0434",
+                         "studentId":  674,
+                         "userId":  676,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0435",
+                         "studentId":  675,
+                         "userId":  677,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0436",
+                         "studentId":  676,
+                         "userId":  678,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0437",
+                         "studentId":  677,
+                         "userId":  679,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0438",
+                         "studentId":  678,
+                         "userId":  680,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0439",
+                         "studentId":  679,
+                         "userId":  681,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0440",
+                         "studentId":  680,
+                         "userId":  682,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0441",
+                         "studentId":  681,
+                         "userId":  683,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0442",
+                         "studentId":  682,
+                         "userId":  684,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0443",
+                         "studentId":  683,
+                         "userId":  685,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0444",
+                         "studentId":  684,
+                         "userId":  686,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0445",
+                         "studentId":  685,
+                         "userId":  687,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0446",
+                         "studentId":  686,
+                         "userId":  688,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0447",
+                         "studentId":  687,
+                         "userId":  689,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0448",
+                         "studentId":  688,
+                         "userId":  690,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0449",
+                         "studentId":  689,
+                         "userId":  691,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0450",
+                         "studentId":  690,
+                         "userId":  692,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0451",
+                         "studentId":  691,
+                         "userId":  693,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0452",
+                         "studentId":  692,
+                         "userId":  694,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0453",
+                         "studentId":  693,
+                         "userId":  695,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0454",
+                         "studentId":  694,
+                         "userId":  696,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0455",
+                         "studentId":  695,
+                         "userId":  697,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0456",
+                         "studentId":  696,
+                         "userId":  698,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0457",
+                         "studentId":  697,
+                         "userId":  699,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0458",
+                         "studentId":  698,
+                         "userId":  700,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0459",
+                         "studentId":  699,
+                         "userId":  701,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0460",
+                         "studentId":  700,
+                         "userId":  702,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0461",
+                         "studentId":  701,
+                         "userId":  703,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0462",
+                         "studentId":  702,
+                         "userId":  704,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0463",
+                         "studentId":  703,
+                         "userId":  705,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0464",
+                         "studentId":  704,
+                         "userId":  706,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0465",
+                         "studentId":  705,
+                         "userId":  707,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0466",
+                         "studentId":  706,
+                         "userId":  708,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0467",
+                         "studentId":  707,
+                         "userId":  709,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0468",
+                         "studentId":  708,
+                         "userId":  710,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0469",
+                         "studentId":  709,
+                         "userId":  711,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0470",
+                         "studentId":  710,
+                         "userId":  712,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0471",
+                         "studentId":  711,
+                         "userId":  713,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0472",
+                         "studentId":  712,
+                         "userId":  714,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0473",
+                         "studentId":  713,
+                         "userId":  715,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0474",
+                         "studentId":  714,
+                         "userId":  716,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0475",
+                         "studentId":  715,
+                         "userId":  717,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0476",
+                         "studentId":  716,
+                         "userId":  718,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0477",
+                         "studentId":  717,
+                         "userId":  719,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0478",
+                         "studentId":  718,
+                         "userId":  720,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0479",
+                         "studentId":  719,
+                         "userId":  721,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0480",
+                         "studentId":  720,
+                         "userId":  722,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0481",
+                         "studentId":  721,
+                         "userId":  723,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0482",
+                         "studentId":  722,
+                         "userId":  724,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0483",
+                         "studentId":  723,
+                         "userId":  725,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0484",
+                         "studentId":  724,
+                         "userId":  726,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0485",
+                         "studentId":  725,
+                         "userId":  727,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0486",
+                         "studentId":  726,
+                         "userId":  728,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0487",
+                         "studentId":  727,
+                         "userId":  729,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0488",
+                         "studentId":  728,
+                         "userId":  730,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0489",
+                         "studentId":  729,
+                         "userId":  731,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0490",
+                         "studentId":  730,
+                         "userId":  732,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0491",
+                         "studentId":  731,
+                         "userId":  733,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0492",
+                         "studentId":  732,
+                         "userId":  734,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0493",
+                         "studentId":  733,
+                         "userId":  735,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0494",
+                         "studentId":  734,
+                         "userId":  736,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0495",
+                         "studentId":  735,
+                         "userId":  737,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0496",
+                         "studentId":  736,
+                         "userId":  738,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0497",
+                         "studentId":  737,
+                         "userId":  739,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0498",
+                         "studentId":  738,
+                         "userId":  740,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0499",
+                         "studentId":  739,
+                         "userId":  741,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     },
+                     {
+                         "nim":  "EXTREME-EXT20261213220014-5811-0500",
+                         "studentId":  740,
+                         "userId":  742,
+                         "batch":  "EXT20261213220014-5811",
+                         "used":  false
+                     }
+                 ]
+}

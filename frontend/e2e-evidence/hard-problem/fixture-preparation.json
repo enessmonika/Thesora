@@ -1,0 +1,154 @@
+{
+  "database": "thesora_hard_problem_test",
+  "kaprodi_user_id": 1,
+  "created_submissions": {
+    "2023001002": 24,
+    "2023001004": 25,
+    "2023001005": 26,
+    "2022001003": 27,
+    "2024001001": 28,
+    "2024001003": 29
+  },
+  "initial_assignments_created": [
+    {
+      "student_number": "2023001002",
+      "label": "old_A+B",
+      "pair": [
+        4,
+        7
+      ],
+      "selection_id": 12,
+      "selection_status": "disetujui",
+      "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+    },
+    {
+      "student_number": "2023001004",
+      "label": "old_A+C",
+      "pair": [
+        4,
+        5
+      ],
+      "selection_id": 13,
+      "selection_status": "disetujui",
+      "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+    },
+    {
+      "student_number": "2023001005",
+      "label": "old_A+D",
+      "pair": [
+        4,
+        6
+      ],
+      "selection_id": 14,
+      "selection_status": "disetujui",
+      "review_notes": "Ditetapkan otomatis oleh sistem berdasarkan ketersediaan kuota (first-come, first-served)."
+    }
+  ],
+  "quotas": [
+    {
+      "id": 4,
+      "name": "Dr. H. Nurdin, S.Sos., M.Si.",
+      "max": 5,
+      "used": 4,
+      "reserved": 0,
+      "remaining": 1
+    },
+    {
+      "id": 5,
+      "name": "Dra. Siti Rahmawati, M.Pd.",
+      "max": 5,
+      "used": 1,
+      "reserved": 0,
+      "remaining": 4
+    },
+    {
+      "id": 6,
+      "name": "Ir. Andi Pratama, M.Kom.",
+      "max": 5,
+      "used": 1,
+      "reserved": 0,
+      "remaining": 4
+    },
+    {
+      "id": 7,
+      "name": "Dr. Maya Lestari, S.E., M.M.",
+      "max": 5,
+      "used": 2,
+      "reserved": 0,
+      "remaining": 3
+    }
+  ],
+  "assignments_total": 4,
+  "assignments": [
+    {
+      "assignment_id": 8,
+      "submission_id": 23,
+      "student_number": "2025001004",
+      "student_name": "Rendra Wijaya",
+      "p1": 4,
+      "p2": 7
+    },
+    {
+      "assignment_id": 9,
+      "submission_id": 24,
+      "student_number": "2023001002",
+      "student_name": "Nadia Putri Lestari",
+      "p1": 4,
+      "p2": 7
+    },
+    {
+      "assignment_id": 10,
+      "submission_id": 25,
+      "student_number": "2023001004",
+      "student_name": "Salsabila Aulia",
+      "p1": 4,
+      "p2": 5
+    },
+    {
+      "assignment_id": 11,
+      "submission_id": 26,
+      "student_number": "2023001005",
+      "student_name": "Fajar Maulana",
+      "p1": 4,
+      "p2": 6
+    }
+  ],
+  "test_students": [
+    {
+      "student_number": "2022001003",
+      "student_id": 14,
+      "user_id": 16,
+      "name": "Dimas Kurniawan",
+      "submission_id": 27,
+      "submission_status": "diterima",
+      "assignments": 0
+    },
+    {
+      "student_number": "2024001001",
+      "student_id": 8,
+      "user_id": 10,
+      "name": "Dewi Anggraini",
+      "submission_id": 28,
+      "submission_status": "diterima",
+      "assignments": 0
+    },
+    {
+      "student_number": "2024001003",
+      "student_id": 10,
+      "user_id": 12,
+      "name": "Intan Permata Sari",
+      "submission_id": 29,
+      "submission_status": "diterima",
+      "assignments": 0
+    }
+  ],
+  "target_ok": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "reserved_all_zero": true,
+    "assignments_4": true,
+    "test_students_unassigned": true
+  }
+}

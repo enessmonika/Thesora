@@ -1,0 +1,67 @@
+THESORA - LAPORAN RESET TRANSAKSI DATABASE ASLI
+================================================
+Status: MENUNGGU KONFIRMASI - BELUM ADA DATA YANG DIHAPUS
+
+Database target : thesora_db @ 127.0.0.1:3314 (MariaDB 10.4.32)
+Sumber konfigurasi: backend/.env (DB_NAME=thesora_db)
+
+Data master (WAJIB tetap, aktual):
+  mahasiswa (students)      : 37
+  dosen (lecturers)         : 4
+  akun (users)              : 39
+  baris kuota (lecturer_quotas): 4  (max_quota semua 5)
+
+Data transaksi yang diusulkan dihapus:
+  Tabel                        Baris   Keterangan
+  thesis_decrees               0       SK penetapan (FK ke assignment)
+  notification_recipients      6       penerima notifikasi proses
+  notifications                4       submission_created, submission_accepted,
+                                      supervisor_selection_submitted, supervisor_selection_approved
+  supervisor_selection_requests 1      selection #11 (submission #23, disetujui)
+  supervisor_assignments       1       assignment #8 (submission #23, dosen 4 & 7)
+  thesis_submissions           1       submission #23 (status ditetapkan)
+
+  Tidak dihapus: academic_card_images (0 baris, data profil), users, students, lecturers.
+
+Perubahan pada tabel kuota (UPDATE, bukan hapus baris):
+  lecturer_quotas SET used_quota = 0, reserved_quota = 0
+  Sebelum: dosen 4 used=1 reserved=0; dosen 5 used=0; dosen 6 used=0; dosen 7 used=1 reserved=0.
+  max_quota TIDAK diubah (tetap 5 untuk semua dosen).
+  Alasan: used_quota adalah penghitung transaksi dari assignment #8 yang akan dihapus.
+  Dampak: seluruh kuota dosen kembali 0/5 terpakai.
+
+Urutan penghapusan (menghormati foreign key, tanpa FOREIGN_KEY_CHECKS=0):
+  1. thesis_decrees
+  2. notification_recipients
+  3. notifications
+  4. supervisor_selection_requests
+  5. supervisor_assignments
+  6. thesis_submissions
+  7. UPDATE lecturer_quotas (used/reserved = 0)
+  Dijalankan dalam satu transaksi; rollback jika gagal.
+
+Tidak diubah:
+  - NIM, NIDN, nama, email, password hash, role, profil, foto.
+  - Jumlah dan identitas 37 mahasiswa, 4 dosen, 39 akun.
+  - Kapasitas maksimum dosen.
+  - Trigger/routine database (tidak ada).
+
+Backup lengkap sebelum reset:
+  scripts/extreme-challenge-output/backups/thesora_db-20261214-000936.sql
+  Ukuran 37.214 byte, 11 tabel, dump exit 0.
+
+Snapshot pembanding sebelum reset:
+  scripts/extreme-challenge-output/reset-before-snapshot.txt
+  CHECKSUM TABLE students=3305627149 lecturers=280773785 users=1673447425
+
+Verifikasi yang akan dilakukan setelah reset:
+  - COUNT students/lecturers/users/lecturer_quotas tetap 37/4/39/4.
+  - CHECKSUM TABLE ketiga tabel master identik dengan snapshot.
+  - max_quota keempat dosen tetap 5.
+  - 0 submission, 0 selection, 0 assignment, 0 decree, 0 notifikasi proses.
+  - SUM(reserved_quota) = 0 dan SUM(used_quota) = 0.
+  - Tidak ada relasi yatim.
+
+Persetujuan yang diminta:
+  Balas "SETUJU RESET" untuk menjalankan penghapusan di atas.
+  Tanpa persetujuan tertulis tersebut, tidak ada data yang dihapus.

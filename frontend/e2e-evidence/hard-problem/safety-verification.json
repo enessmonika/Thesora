@@ -1,0 +1,114 @@
+{
+  "captured_at": "2026-12-13T09:11:00.206014+00:00",
+  "production": {
+    "database": "thesora_db",
+    "checksums_before": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 4261285598,
+      "supervisor_assignments": 2335506832,
+      "thesis_submissions": 3290407814,
+      "supervisor_selection_requests": 678300081,
+      "notifications": 1832155506,
+      "notification_recipients": 148560354
+    },
+    "checksums_after": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 4261285598,
+      "supervisor_assignments": 2335506832,
+      "thesis_submissions": 3290407814,
+      "supervisor_selection_requests": 678300081,
+      "notifications": 1832155506,
+      "notification_recipients": 148560354
+    },
+    "counts_after": {
+      "users": 39,
+      "students": 37,
+      "lecturers": 4,
+      "lecturer_quotas": 4,
+      "supervisor_assignments": 1,
+      "thesis_submissions": 1,
+      "supervisor_selection_requests": 1,
+      "notifications": 4,
+      "notification_recipients": 6
+    },
+    "unchanged": true
+  },
+  "existing_fixture": {
+    "database": "thesora_quota_test",
+    "checksums_before": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 251580338,
+      "supervisor_assignments": 3281143752,
+      "thesis_submissions": 3965701523,
+      "supervisor_selection_requests": 3865161076,
+      "notifications": 462982314,
+      "notification_recipients": 1280751384
+    },
+    "checksums_after": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 251580338,
+      "supervisor_assignments": 3281143752,
+      "thesis_submissions": 3965701523,
+      "supervisor_selection_requests": 3865161076,
+      "notifications": 462982314,
+      "notification_recipients": 1280751384
+    },
+    "counts_after": {
+      "users": 39,
+      "students": 37,
+      "lecturers": 4,
+      "lecturer_quotas": 4,
+      "supervisor_assignments": 10,
+      "thesis_submissions": 12,
+      "supervisor_selection_requests": 10,
+      "notifications": 28,
+      "notification_recipients": 42
+    },
+    "unchanged": true,
+    "note": "Fixture ini sudah berbeda dari validasi tugas sebelumnya (10 assignment, A/B/C/D=5/5/5/5) sebelum tugas ini dimulai; tidak diubah oleh tugas ini."
+  },
+  "new_test_database": {
+    "database": "thesora_hard_problem_test",
+    "checksums": {
+      "users": 1673447425,
+      "students": 3305627149,
+      "lecturers": 280773785,
+      "lecturer_quotas": 2174385993,
+      "supervisor_assignments": 2658060799,
+      "thesis_submissions": 1567461542,
+      "supervisor_selection_requests": 837531347,
+      "notifications": 659544547,
+      "notification_recipients": 1826265470
+    },
+    "counts": {
+      "users": 39,
+      "students": 37,
+      "lecturers": 4,
+      "lecturer_quotas": 4,
+      "supervisor_assignments": 5,
+      "thesis_submissions": 7,
+      "supervisor_selection_requests": 5,
+      "notifications": 12,
+      "notification_recipients": 18
+    }
+  },
+  "backups": {
+    "backup-before-changes.sql": 75848,
+    "backup-before-simulation.sql": 88298
+  },
+  "rules": {
+    "production_untouched": true,
+    "existing_fixture_untouched": true,
+    "max_quota_never_changed": true,
+    "no_account_password_changed": true,
+    "no_business_code_changed_during_test": true
+  }
+}

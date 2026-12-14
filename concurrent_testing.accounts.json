@@ -1,0 +1,11 @@
+{
+  "_note": "Pool akun testing concurrent_testing.py. Password TIDAK disimpan di sini: diturunkan dari tanggal lahir mahasiswa di database (mekanisme resmi create_kaprodi_student) saat runtime. Urutan = prioritas; script berhenti bila pool habis, tidak berburu akun lain.",
+  "student_nims": [
+    "2022001003",
+    "2022001004",
+    "2022001006",
+    "2022001007",
+    "2022001008",
+    "2023001007"
+  ]
+}

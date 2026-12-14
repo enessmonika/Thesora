@@ -1,0 +1,149 @@
+{
+  "captured_at": "2026-12-13T09:09:22.347604+00:00",
+  "database": "thesora_hard_problem_test",
+  "probe_type": "post-simulation single retry probe",
+  "not_a_rerun_of_the_3way_race": true,
+  "student_number": "2022001003",
+  "payload": {
+    "supervisor_1_id": 4,
+    "supervisor_2_id": 7
+  },
+  "http_status": 409,
+  "duration_ms": 19.6,
+  "response_body": {
+    "detail": "Ditolak karena kuota penuh. Kuota Dosen pembimbing 1 sudah penuh."
+  },
+  "before": {
+    "quotas": [
+      {
+        "lecturer_id": 4,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "max_quota": 5
+      },
+      {
+        "lecturer_id": 5,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "max_quota": 5
+      },
+      {
+        "lecturer_id": 6,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "max_quota": 5
+      },
+      {
+        "lecturer_id": 7,
+        "used_quota": 3,
+        "reserved_quota": 0,
+        "max_quota": 5
+      }
+    ],
+    "assignments": [
+      {
+        "id": 8
+      },
+      {
+        "id": 9
+      },
+      {
+        "id": 10
+      },
+      {
+        "id": 11
+      },
+      {
+        "id": 12
+      }
+    ],
+    "selections": [
+      {
+        "id": 11
+      },
+      {
+        "id": 12
+      },
+      {
+        "id": 13
+      },
+      {
+        "id": 14
+      },
+      {
+        "id": 15
+      }
+    ]
+  },
+  "after": {
+    "quotas": [
+      {
+        "lecturer_id": 4,
+        "used_quota": 5,
+        "reserved_quota": 0,
+        "max_quota": 5
+      },
+      {
+        "lecturer_id": 5,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "max_quota": 5
+      },
+      {
+        "lecturer_id": 6,
+        "used_quota": 1,
+        "reserved_quota": 0,
+        "max_quota": 5
+      },
+      {
+        "lecturer_id": 7,
+        "used_quota": 3,
+        "reserved_quota": 0,
+        "max_quota": 5
+      }
+    ],
+    "assignments": [
+      {
+        "id": 8
+      },
+      {
+        "id": 9
+      },
+      {
+        "id": 10
+      },
+      {
+        "id": 11
+      },
+      {
+        "id": 12
+      }
+    ],
+    "selections": [
+      {
+        "id": 11
+      },
+      {
+        "id": 12
+      },
+      {
+        "id": 13
+      },
+      {
+        "id": 14
+      },
+      {
+        "id": 15
+      }
+    ]
+  },
+  "checks": {
+    "rejected_not_assigned": true,
+    "no_new_selection_row": true,
+    "no_reserved_left": true,
+    "used_quota_unchanged": true,
+    "quota_A_still_5_of_5": true,
+    "http_409_quota_full": true
+  },
+  "note": "JWT dan password tidak disimpan."
+}
